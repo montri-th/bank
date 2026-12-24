@@ -1,0 +1,2840 @@
+{
+ "version": "2026-12-25-r1",
+ "createdOn": "2026-12-25",
+ "count": 100,
+ "files": 100,
+ "publicationBasis": {
+  "kind": "brand_identity_display_at_the_owners_request",
+  "scope": "Identify brands on pins, lists and details of this demo.",
+  "rightsStatement": "Brand marks remain the property of their owners. Collecting a file and showing it to identify a brand in this demo is not a trademark licence and implies no endorsement."
+ },
+ "rule": "Each mark is a rendition of the file the research register records for the brand (SHA-256 checked): scaled down uniformly to at most 160 px on its longer side, never enlarged, cropped, recoloured or traced; WebP or PNG, whichever is smaller; an SVG of at most 30,000 bytes is carried as it is. Backing plates: 68 on LDS surface-soft stone #E5E9E6, 25 on white #FFFFFF, 7 on dark #182327.",
+ "renditionRule": "r3-side160-svg30000-q90-ceil12000",
+ "masterExportSha256": "c4dee3ee20fbeda36b39ba16b640cddf163e2f826788d614d040215da140f891",
+ "outputs": [
+  {
+   "path": "assets/brand-logos.svg",
+   "sha256": "1ff9baad7899c40f8cc6a2e221c66776e4420878f20c6dd7736f3fc89c1797af",
+   "bytes": 858316,
+   "symbols": 100
+  }
+ ],
+ "coverage": {
+  "brandsOnPage": 100,
+  "brandsInRegisterTab": 100,
+  "marksShown": 100,
+  "ownMark": 97,
+  "otherPartyMark": 3,
+  "byRole": {
+   "brand": 97,
+   "historical": 3
+  },
+  "notShown": {},
+  "brandsWithoutRegisterRow": 0,
+  "registerBrandsWithoutListing": 10,
+  "sourceLinksWithheld": {}
+ },
+ "inputs": [
+  {
+   "originalSHA256": "022f6539caf8d0d6581e88af60198e5b1a1497fd50d8bfd2b261ca181d340157",
+   "originalBytes": 20518,
+   "originalMime": "image/png",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "11d65af3521ec57a93bf2fc77bc52030cbf91f0c31ec17a357d88ed7e6ea218a",
+   "renditionBytes": 7700,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-022f6539caf8d0d6-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0071",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "02bb6e8b41483362b48aebd1989b559adf33b24e50b1f7df6487883b63e07f66",
+   "originalBytes": 4394,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "d91670ec0a59506598731ee8d735d6885e3329ed1a75ad544dc69b3f00a64084",
+   "renditionBytes": 4978,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-02bb6e8b41483362-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0637",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "03c788e0f81b704c90f3c75ce257ead12775434db890d2e9bc9fce90a96302ad",
+   "originalBytes": 44450,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "20cb5b445e580fb6143cbde87a3194914c1cbe97176c38ae4ff4c5a9cbd5be4d",
+   "renditionBytes": 11904,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-03c788e0f81b704c-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0896",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "08dbd04643ab2e1694da1c7acd901748b852195c63b154cecb321dc4fe8cc164",
+   "originalBytes": 4652,
+   "originalMime": "image/png",
+   "originalWidth": 184,
+   "originalHeight": 53,
+   "renditionSHA256": "fa2e284b9cb3b14f7b3f510737614e10cc5db51462adfbfd5434df7133df38d9",
+   "renditionBytes": 6020,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 46,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-08dbd04643ab2e16-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0893",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "0a9ec7da02c0632933d2a884189ad9d0ec5cc9c09e4af72655dc516163bb67fd",
+   "originalBytes": 10352,
+   "originalMime": "image/jpeg",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "56b65c0ce134727d056de8d0d16e4b38ccde243a7b7eb0847abaebe5835d4338",
+   "renditionBytes": 2334,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossy-q90",
+   "symbols": [
+    {
+     "id": "logo-0a9ec7da02c06329-w",
+     "file": "assets/brand-logos.svg",
+     "background": "#FFFFFF",
+     "backgroundBasis": "opaque_white_edge"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0665",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "0defa171d034248b30b1623d29de0afde5d0dfe1987873ddcf971eb5c7c85ceb",
+   "originalBytes": 6473,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "777231f21680b72930b6562792bbbb718cdbfb03b1d3cfc398d82938bb3c83b2",
+   "renditionBytes": 4556,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-0defa171d034248b-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0654",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "124e532d572f078b05b4a17f7e42b89fb212de4fc7d613db54e9cc5fcd6b9b67",
+   "originalBytes": 23214,
+   "originalMime": "image/svg+xml",
+   "originalWidth": 400.2,
+   "originalHeight": 100.8,
+   "renditionSHA256": "124e532d572f078b05b4a17f7e42b89fb212de4fc7d613db54e9cc5fcd6b9b67",
+   "renditionBytes": 23214,
+   "renditionMime": "image/svg+xml",
+   "renditionWidth": 400.2,
+   "renditionHeight": 100.8,
+   "rendition": "original",
+   "encoding": "original",
+   "symbols": [
+    {
+     "id": "logo-124e532d572f078b-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0066",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "154c92f847b5b72f81f8e56e6d1213e14cfc051dbe41e851389df19d94003cc3",
+   "originalBytes": 10341,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "6126a541103655a5106e98b421247db8006d5a200669ca06fddd57a03ec6d14e",
+   "renditionBytes": 3456,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-154c92f847b5b72f-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0870",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "156a71ab293709a615606f082a37ffd863f1731f72077efca3a9a5ae617e4b91",
+   "originalBytes": 22053,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "00a6b78e3489c372f8c26d1473972b493cf699d99173ebc8d75134cae1ffc721",
+   "renditionBytes": 6554,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-156a71ab293709a6-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0002",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "16ed481106312f541d5b8ab625712df1a8c7b3546cef90a898ee96357153884e",
+   "originalBytes": 5713,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "a7078080620077f7e9f07ea949a9f8b666c0892101f04a2234452bf9f7915e72",
+   "renditionBytes": 4038,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-16ed481106312f54-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0885",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "192edd4281026772361dd94bd349d33c1ff81849d3fa08e126d9d5afd4db2209",
+   "originalBytes": 8805,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "ecf2a2a309d4f14c52db9ea78d575d51ef917a210dff9e125c9582cc47f000b1",
+   "renditionBytes": 4042,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-192edd4281026772-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0882",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "1b5128063787383a6343811777ed5309629dec16bc0cc9215994053d454d0def",
+   "originalBytes": 14901,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "9e1f1f0d3923358d4a350068ff81bc2e4e212b7aa7fcc0f0f1e1c75a598e717f",
+   "renditionBytes": 6198,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-1b5128063787383a-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0887",
+     "role": "historical"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "1b9d184d643209b6db2ba75fce73118a01255a3f81265e9940c5f9f394e9bbc5",
+   "originalBytes": 9575,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "ae6380a8b6d35d8ee2f802c2a7b5e1384b2879a99206c58c96d48197bf95c994",
+   "renditionBytes": 4990,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-1b9d184d643209b6-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0638",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "23fae1bb239a5f05242e8ef3875d8b761a7438fa02427c9ad41e7d24b0700f82",
+   "originalBytes": 37293,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "5419f4c027168b059dcf6dab016b79d1dcabca0849ffc7b2f2da5cf7cf503e43",
+   "renditionBytes": 10492,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossy-q90",
+   "symbols": [
+    {
+     "id": "logo-23fae1bb239a5f05-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0052",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "246bf546b6d9c9057136f3985f558670e527211e025d0c168e732f5a14593fb3",
+   "originalBytes": 52389,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "615b81d7c99d75764837ebd906c016f04345deb52a521e840537ecf0e3aa420c",
+   "renditionBytes": 3880,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossy-q90",
+   "symbols": [
+    {
+     "id": "logo-246bf546b6d9c905-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0006",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "263e8dab1c4d301a232e6860cb78def8a77c49a36aa289532bbd30cc84023946",
+   "originalBytes": 15364,
+   "originalMime": "image/jpeg",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "98bd72d0ec81c735e2300c7469930c6cf38cdb27851ed00b2b7e5b67e64c6a8f",
+   "renditionBytes": 4130,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossy-q90",
+   "symbols": [
+    {
+     "id": "logo-263e8dab1c4d301a-w",
+     "file": "assets/brand-logos.svg",
+     "background": "#FFFFFF",
+     "backgroundBasis": "opaque_white_edge"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0663",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "2e0bd23293922b36965fd02972f711ed0de0cc983644597470d1a358fb5399d5",
+   "originalBytes": 18049,
+   "originalMime": "image/png",
+   "originalWidth": 396,
+   "originalHeight": 100,
+   "renditionSHA256": "2ccd1d1dcf544a07ac738a6ef80895bc307cd61fa75d9e3bdd844a902c49c9c2",
+   "renditionBytes": 5404,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 40,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-2e0bd23293922b36-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0653",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "2e64ffad12a249bddf98025468bbdadb3852f31c4f956afc5fb950da685c3347",
+   "originalBytes": 6671,
+   "originalMime": "image/png",
+   "originalWidth": 452,
+   "originalHeight": 92,
+   "renditionSHA256": "6ed43784dedd858a7fbbad8ec6f7063128e55efcebd84c61e0b5c2e517501ddb",
+   "renditionBytes": 3626,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 33,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-2e64ffad12a249bd-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0647",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "3080a455b8134437d68327987152f55aaf3d16af09935d354b6c134aabfa1296",
+   "originalBytes": 77530,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "036e6d22ca960a01e1d3ca279705d51d5dea0e794762d0b55ab6492c83f65730",
+   "renditionBytes": 3750,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossy-q90",
+   "symbols": [
+    {
+     "id": "logo-3080a455b8134437-w",
+     "file": "assets/brand-logos.svg",
+     "background": "#FFFFFF",
+     "backgroundBasis": "opaque_white_edge"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0026",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "35da4a27d90a5e14072e532f81c484ac9237ea61bad9fd34778787053f1b4022",
+   "originalBytes": 17375,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "c8609b47bb7287404e619c7992b4ce7cca8805da5083cfda146e296dcc46c080",
+   "renditionBytes": 7060,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-35da4a27d90a5e14-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0898",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "3af811cdb51d4f799bedfac3df65d5ee9a146cbb560f082fd3094cadb8f717bb",
+   "originalBytes": 22085,
+   "originalMime": "image/jpeg",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "be187accb3104cf0afdcdad92f96e19697721bb8713f65e7b51f5793c5041c66",
+   "renditionBytes": 5482,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossy-q90",
+   "symbols": [
+    {
+     "id": "logo-3af811cdb51d4f79-w",
+     "file": "assets/brand-logos.svg",
+     "background": "#FFFFFF",
+     "backgroundBasis": "opaque_white_edge"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0664",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "3b7cd9d6e915489ac08befe4b2e23ebd1c0580338c07b7d15cdf9a4bd40d943c",
+   "originalBytes": 17670,
+   "originalMime": "image/jpeg",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "6968eae8a0895482d5394133ddc94a037288357645b7402bd682143f75e79c8c",
+   "renditionBytes": 4574,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossy-q90",
+   "symbols": [
+    {
+     "id": "logo-3b7cd9d6e915489a-w",
+     "file": "assets/brand-logos.svg",
+     "background": "#FFFFFF",
+     "backgroundBasis": "opaque_white_edge"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0610",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "3b9d737684214d00ad678d14c470d19d97e45b929b653db926b95e88043b215b",
+   "originalBytes": 40472,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "8eb291dac1b4ee7a1c65b65ccc4642f7991d43d63c94faa2c1004bf14b305b3e",
+   "renditionBytes": 14434,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossy-q90",
+   "symbols": [
+    {
+     "id": "logo-3b9d737684214d00-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0093",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "3d28940cb6654d7bfdae9bcd4987d48a78d5166bb8bdee836f32ffc832f9f571",
+   "originalBytes": 13600,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "eb95f0c3461dd471262f8e756bef004ba8a899f38540941dc9fcb60b0389e8f2",
+   "renditionBytes": 3576,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-3d28940cb6654d7b-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0069",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "42167428b5d73868179812482832d868b4a63d827bba2bd7d0c152c33cbe8a26",
+   "originalBytes": 6848,
+   "originalMime": "image/jpeg",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "a95a5c08a7dc76c04d74af7b8507620ac87b7726304601bdeb3bd1049e0405b7",
+   "renditionBytes": 1504,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossy-q90",
+   "symbols": [
+    {
+     "id": "logo-42167428b5d73868-w",
+     "file": "assets/brand-logos.svg",
+     "background": "#FFFFFF",
+     "backgroundBasis": "opaque_white_edge"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0657",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "44414c3f29cdd16b7b7af359eea41eb491f3ea5d18d372c4d7f91d4c75058eef",
+   "originalBytes": 12031,
+   "originalMime": "image/jpeg",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "68b27a71fb36cc03c4708f7a640282290865066781b2bcded24a96ae2a27b32c",
+   "renditionBytes": 2602,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossy-q90",
+   "symbols": [
+    {
+     "id": "logo-44414c3f29cdd16b-w",
+     "file": "assets/brand-logos.svg",
+     "background": "#FFFFFF",
+     "backgroundBasis": "opaque_white_edge"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0668",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "44f249b714b7ee9d455b1c9c6bf3f2861d2f731ac23e1ac302ce7494ae273543",
+   "originalBytes": 23344,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "8c8986d3fc8783b1e40e41fe14e373cb4917684f42a52b330491fe842c552f02",
+   "renditionBytes": 6304,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-44f249b714b7ee9d-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0004",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "464db8961ff321a46d9ea43e077e080cb84e900f0dc71c5380a933b12fb7f574",
+   "originalBytes": 15570,
+   "originalMime": "image/svg+xml",
+   "originalWidth": 290.0,
+   "originalHeight": 64.0,
+   "renditionSHA256": "464db8961ff321a46d9ea43e077e080cb84e900f0dc71c5380a933b12fb7f574",
+   "renditionBytes": 15570,
+   "renditionMime": "image/svg+xml",
+   "renditionWidth": 290.0,
+   "renditionHeight": 64.0,
+   "rendition": "original",
+   "encoding": "original",
+   "symbols": [
+    {
+     "id": "logo-464db8961ff321a4-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0658",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "4927a8e2c9d9b5af871ac0b74cbdbe2f715047da339891ec25c7645f30b42a48",
+   "originalBytes": 7726,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "400c5e2db390d8c628c1b9b17545d56497b1acb571de7a38a9c242e7e3066473",
+   "renditionBytes": 4074,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-4927a8e2c9d9b5af-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0008",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "4a672d14f50272a74aae0d72366cb00c9123dc283bcb2951f214459ae4f21f33",
+   "originalBytes": 32705,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "6e153318520b78ecbb80d95467075f650a92b45e106c34d7fdb8e7f2adfa9604",
+   "renditionBytes": 5434,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossy-q90",
+   "symbols": [
+    {
+     "id": "logo-4a672d14f50272a7-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0865",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "4b8f52fe7557ab0749b292981b771f0e27f752a8e352193ef72699da0c1abec9",
+   "originalBytes": 2424,
+   "originalMime": "image/svg+xml",
+   "originalWidth": 576.0,
+   "originalHeight": 158.0,
+   "renditionSHA256": "4b8f52fe7557ab0749b292981b771f0e27f752a8e352193ef72699da0c1abec9",
+   "renditionBytes": 2424,
+   "renditionMime": "image/svg+xml",
+   "renditionWidth": 576.0,
+   "renditionHeight": 158.0,
+   "rendition": "original",
+   "encoding": "original",
+   "symbols": [
+    {
+     "id": "logo-4b8f52fe7557ab07-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0651",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "4c4478b0a5e14c13df8b23e5d014cfe3d0d72c3c4fe8b2d53b3bf36496b59565",
+   "originalBytes": 2222,
+   "originalMime": "image/svg+xml",
+   "originalWidth": 174.1,
+   "originalHeight": 28.8,
+   "renditionSHA256": "4c4478b0a5e14c13df8b23e5d014cfe3d0d72c3c4fe8b2d53b3bf36496b59565",
+   "renditionBytes": 2222,
+   "renditionMime": "image/svg+xml",
+   "renditionWidth": 174.1,
+   "renditionHeight": 28.8,
+   "rendition": "original",
+   "encoding": "original",
+   "symbols": [
+    {
+     "id": "logo-4c4478b0a5e14c13-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0648",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "4cd11704f48a04fdfe930c2105d0512f0bc38425fb601e9cf6397f7e3624b0f4",
+   "originalBytes": 90333,
+   "originalMime": "image/svg+xml",
+   "originalWidth": 266.0,
+   "originalHeight": 48.0,
+   "renditionSHA256": "9d8b3ca1567b78c1db4798e86ea20eb99bd7e85e301293b257d485fa0950c4d8",
+   "renditionBytes": 2776,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 29,
+   "rendition": "rasterised",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-4cd11704f48a04fd-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0076",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "4ead3a8b5a6cb657405033505f10743a8719815b8e10614a5b68a0df04cf8b57",
+   "originalBytes": 31605,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "bebb0064a128845f7dfe5ce943a43041d8f520e2e123d4130d8c945a2c75277b",
+   "renditionBytes": 12746,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-4ead3a8b5a6cb657-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0029",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "4fa21650ce068d229468815066cc06e51965c9949b513c7fdab5d6fb6b5cf015",
+   "originalBytes": 7596,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "078fb9d4ced6135ebaa7b707db43344f92423f227a2eaee82095a7e7e713364d",
+   "renditionBytes": 4872,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-4fa21650ce068d22-w",
+     "file": "assets/brand-logos.svg",
+     "background": "#FFFFFF",
+     "backgroundBasis": "opaque_white_edge"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0009",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "52b8b83abc49ee161c502926b858a6a0280b4224f8a84f2f5caaed80c10a01b4",
+   "originalBytes": 19209,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "a5a989a10f332153662a71d0ba3c0d7a31de95ed86ea207fe1c72392d06f0ba8",
+   "renditionBytes": 9718,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossy-q90",
+   "symbols": [
+    {
+     "id": "logo-52b8b83abc49ee16-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0890",
+     "role": "historical"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "587386f70f3e6c514cfdd18dab6538d7bc0dfef17c5adaabfccd9f3a876d9dfa",
+   "originalBytes": 3106,
+   "originalMime": "image/webp",
+   "originalWidth": 120,
+   "originalHeight": 120,
+   "renditionSHA256": "587386f70f3e6c514cfdd18dab6538d7bc0dfef17c5adaabfccd9f3a876d9dfa",
+   "renditionBytes": 3106,
+   "renditionMime": "image/webp",
+   "renditionWidth": 120,
+   "renditionHeight": 120,
+   "rendition": "original",
+   "encoding": "original",
+   "symbols": [
+    {
+     "id": "logo-587386f70f3e6c51-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0034",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "59974acf37f7c2a7d692259e2414e651b03db247c15d93b1f502299b5d20b820",
+   "originalBytes": 4795,
+   "originalMime": "image/png",
+   "originalWidth": 200,
+   "originalHeight": 27,
+   "renditionSHA256": "5dc531433ee1951b230a75efe8fdc2593876a7f799fb0aab0a02017f5bf22f83",
+   "renditionBytes": 3492,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 22,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-59974acf37f7c2a7-w",
+     "file": "assets/brand-logos.svg",
+     "background": "#FFFFFF",
+     "backgroundBasis": "opaque_white_edge"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0452",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "5bfb9bd669c8ff270c130d3ec0df77f4f86a773721a5dc038e604d2c4e4e3b97",
+   "originalBytes": 34735,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "5360b27743010e11fe9499b0f39a1c4179f66d05dadbbdcdfe7902d492e4626c",
+   "renditionBytes": 9098,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossy-q90",
+   "symbols": [
+    {
+     "id": "logo-5bfb9bd669c8ff27-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0873",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "6412174216beb86906deb4f5c69be4b3e53908f2453630b0cda74c5ddea4aa60",
+   "originalBytes": 26646,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "2bb5ab21f69b291cca0d730266f186315cf8908e3febdd223d30dc04f80e76c7",
+   "renditionBytes": 8114,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-6412174216beb869-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0045",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "66a653e5a8cb69a935cc193301927933849b757f54fe78951328b7dd2b1a8f92",
+   "originalBytes": 10313,
+   "originalMime": "image/jpeg",
+   "originalWidth": 180,
+   "originalHeight": 50,
+   "renditionSHA256": "fd4e344999b8a869abd86d2a72f79cb7966f2b40829e3d91daefc0cc5337a492",
+   "renditionBytes": 3130,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 44,
+   "rendition": "scaled",
+   "encoding": "lossy-q90",
+   "symbols": [
+    {
+     "id": "logo-66a653e5a8cb69a9-w",
+     "file": "assets/brand-logos.svg",
+     "background": "#FFFFFF",
+     "backgroundBasis": "opaque_white_edge"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0074",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "69a5af04491726af44d70d64dc00e25fd78ffe455c6f52733552a124ed3e93dc",
+   "originalBytes": 17457,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "653ddf651d5c2c3604cacc94c8752d7b67c17c793617d85577559a25b2245f9f",
+   "renditionBytes": 5866,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-69a5af04491726af-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0014",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "6afb643a112471be6a9d3bdb05982828cb47a782f4e2328fe12a829143559c24",
+   "originalBytes": 10925,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "91ba2e93a341123d167710c578f7e5d659b5462110c80eb129e17463ea388c53",
+   "renditionBytes": 5420,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-6afb643a112471be-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0023",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "6c2f5447e2944cc57682858bed937ead177f9b18bbdfe3400c29995d2c37ef5d",
+   "originalBytes": 8144,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "e377288caebc4df941809b7f248b55b25dcd9b5b049ccd3bcc24059e0cfdcb23",
+   "renditionBytes": 2882,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-6c2f5447e2944cc5-w",
+     "file": "assets/brand-logos.svg",
+     "background": "#FFFFFF",
+     "backgroundBasis": "opaque_white_edge"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0031",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "6ca6fc10327242cb0b34c725d5a7818bd1cd26f517cadd74d277d65cef1e70ac",
+   "originalBytes": 47530,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "93af481daa82ebaf9c46f65c9d4d559cd4844f1e197c596ac5f304481b9aa987",
+   "renditionBytes": 5970,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossy-q90",
+   "symbols": [
+    {
+     "id": "logo-6ca6fc10327242cb-d",
+     "file": "assets/brand-logos.svg",
+     "background": "#182327",
+     "backgroundBasis": "light_artwork_measured"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0030",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "7ab7fc6b317d3a50339219a5e66833f9ea18fce8e94f2134185ad92800412948",
+   "originalBytes": 19076,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "18bcd4e8cb26ab8f3a4379e832fb4d1143e6fde5291c39b7079d47efdbd5ebc3",
+   "renditionBytes": 5230,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-7ab7fc6b317d3a50-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0897",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "7b5c5efcaaf3724dcf1261f6e925eb5249d25b5c18a3c2d77b8dee6c94f2ebed",
+   "originalBytes": 13940,
+   "originalMime": "image/jpeg",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "c106586fee7992c88ad9e7d73122f53020bf4b20bfa0fe5fa2e1931bbc437608",
+   "renditionBytes": 3358,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossy-q90",
+   "symbols": [
+    {
+     "id": "logo-7b5c5efcaaf3724d-w",
+     "file": "assets/brand-logos.svg",
+     "background": "#FFFFFF",
+     "backgroundBasis": "opaque_white_edge"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0661",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "7b95c836fe364579fd4f97a382bce702c63b49d6a34149c8f80be363b2037a47",
+   "originalBytes": 34360,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "13987b2d00da6543d0e11dc0fb6f43e86cbe1729ccee76700f75b2a5b2fd41bd",
+   "renditionBytes": 11496,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-7b95c836fe364579-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0643",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "8020fb97a82cceca2fa93f3d7eed951e8c354862c37379341155083a8f332e88",
+   "originalBytes": 15389,
+   "originalMime": "image/jpeg",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "fa29d11fe171eaf1b19df8c02c87517f29807dffcba3117ba39f58eb298d9d06",
+   "renditionBytes": 3998,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossy-q90",
+   "symbols": [
+    {
+     "id": "logo-8020fb97a82cceca-w",
+     "file": "assets/brand-logos.svg",
+     "background": "#FFFFFF",
+     "backgroundBasis": "opaque_white_edge"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0067",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "80cda034f0b8f133bee346e72b953b4cc006ae39b8685682afb1cfd8e409b88c",
+   "originalBytes": 12283,
+   "originalMime": "image/jpeg",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "516d9984d90163c50197cbcf1e37cd58a084de236ba5e06a5a593226b37ee86e",
+   "renditionBytes": 3434,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossy-q90",
+   "symbols": [
+    {
+     "id": "logo-80cda034f0b8f133-w",
+     "file": "assets/brand-logos.svg",
+     "background": "#FFFFFF",
+     "backgroundBasis": "opaque_white_edge"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0613",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "83ed2321a8a80f890849375db25ec9caaa53a4b72c87df7590607de855ead1b1",
+   "originalBytes": 12920,
+   "originalMime": "image/jpeg",
+   "originalWidth": 447,
+   "originalHeight": 36,
+   "renditionSHA256": "c874417959a1423c073e3570d3c90d8e49ab30db18462b1c94e68a5c1d6ccd83",
+   "renditionBytes": 1570,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 13,
+   "rendition": "scaled",
+   "encoding": "lossy-q90",
+   "symbols": [
+    {
+     "id": "logo-83ed2321a8a80f89-w",
+     "file": "assets/brand-logos.svg",
+     "background": "#FFFFFF",
+     "backgroundBasis": "opaque_white_edge"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0080",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "858f09007a01ef955350eabdf6bd57c5b0d9087c6dd88b46617903f31ada45ce",
+   "originalBytes": 6704,
+   "originalMime": "image/png",
+   "originalWidth": 510,
+   "originalHeight": 150,
+   "renditionSHA256": "565a95d137837f603383b8236fd0a384aa57c81863fc79326472f5b7b6623aaf",
+   "renditionBytes": 2680,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 47,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-858f09007a01ef95-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0075",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "86c658f8970375191079c787a3222799ee4b029691bdb4fedf0ed12ac4d206ad",
+   "originalBytes": 3029,
+   "originalMime": "image/svg+xml",
+   "originalWidth": 177.0,
+   "originalHeight": 41.0,
+   "renditionSHA256": "86c658f8970375191079c787a3222799ee4b029691bdb4fedf0ed12ac4d206ad",
+   "renditionBytes": 3029,
+   "renditionMime": "image/svg+xml",
+   "renditionWidth": 177.0,
+   "renditionHeight": 41.0,
+   "rendition": "original",
+   "encoding": "original",
+   "symbols": [
+    {
+     "id": "logo-86c658f897037519-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0666",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "8a7afd847f337d850e1a6b5b1c2233e3e8523130a51add557219f8bca825cc7a",
+   "originalBytes": 31707,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "067d8fd83b3651b8ff4fc3412c95464a45118ff0fe992a8a4ce113258debbc9a",
+   "renditionBytes": 10666,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossy-q90",
+   "symbols": [
+    {
+     "id": "logo-8a7afd847f337d85-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0639",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "8bfe53c6861c4651d413daec37746920ec4c3ccd6765af26b025de5ce3bcafb5",
+   "originalBytes": 45339,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "31d9b3cc8addfd70bbd743ccdb46fa33332ebee8d0360a6e8d051352ef4cd36b",
+   "renditionBytes": 10910,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-8bfe53c6861c4651-d",
+     "file": "assets/brand-logos.svg",
+     "background": "#182327",
+     "backgroundBasis": "light_artwork_measured"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0635",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "8ea50f879e581ca248b44fee6afb97714db659618f68b402f88013e278e812e8",
+   "originalBytes": 15402,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "39eae4725158a36f97623c546e7757b35c5cf05e4a4ab943a891f47edee4e78b",
+   "renditionBytes": 9540,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-8ea50f879e581ca2-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0829",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "90779715d34e9e2200ba763c2d5adb9471979382ae809678e7e5bb986bd097ef",
+   "originalBytes": 8058,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "94370d3d52c447cc4901ae10d346e1aaa3168d74741d5c6c8f04ebc99a6a1d87",
+   "renditionBytes": 3996,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-90779715d34e9e22-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0039",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "96451ae036cb55216c9ad3ea07bfd001a34ce4a312ecab7e5c9339e5014ea3a0",
+   "originalBytes": 24927,
+   "originalMime": "image/svg+xml",
+   "originalWidth": 283.0,
+   "originalHeight": 48.0,
+   "renditionSHA256": "96451ae036cb55216c9ad3ea07bfd001a34ce4a312ecab7e5c9339e5014ea3a0",
+   "renditionBytes": 24927,
+   "renditionMime": "image/svg+xml",
+   "renditionWidth": 283.0,
+   "renditionHeight": 48.0,
+   "rendition": "original",
+   "encoding": "original",
+   "symbols": [
+    {
+     "id": "logo-96451ae036cb5521-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0084",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "986c9e62a9f4d56f2213ede89c8e5157c13f166b6553ce10a1403d42ee21571b",
+   "originalBytes": 33720,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "add07427de78584ae06cf6f106e9c44ca3216eb813d1eaa77e1171558ec55e1a",
+   "renditionBytes": 7980,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-986c9e62a9f4d56f-d",
+     "file": "assets/brand-logos.svg",
+     "background": "#182327",
+     "backgroundBasis": "light_artwork_measured"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0838",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "9aa126d32650b3f8db92f790ad84586445dd947c0ce9a36a0ac45b40016c16af",
+   "originalBytes": 6633,
+   "originalMime": "image/svg+xml",
+   "originalWidth": 253.0,
+   "originalHeight": 39.1,
+   "renditionSHA256": "9aa126d32650b3f8db92f790ad84586445dd947c0ce9a36a0ac45b40016c16af",
+   "renditionBytes": 6633,
+   "renditionMime": "image/svg+xml",
+   "renditionWidth": 253.0,
+   "renditionHeight": 39.1,
+   "rendition": "original",
+   "encoding": "original",
+   "symbols": [
+    {
+     "id": "logo-9aa126d32650b3f8-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0652",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "9c57e0f0b260b925939f5f1d4e21ac6a538f4aa0709d4940844e77a8a2f4efab",
+   "originalBytes": 36052,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "0923f1a15ebb37e94f22b76b0d38c30db02ef5e19b93cc43523f583951c46590",
+   "renditionBytes": 7834,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-9c57e0f0b260b925-d",
+     "file": "assets/brand-logos.svg",
+     "background": "#182327",
+     "backgroundBasis": "light_artwork_measured"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0025",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "9f39b6ba628073b893a9e78bf5f5f895cb1383b2228603a39cb5b6e6367bba4d",
+   "originalBytes": 11801,
+   "originalMime": "image/png",
+   "originalWidth": 301,
+   "originalHeight": 43,
+   "renditionSHA256": "f1c95cdbf3b3b89234fc0a3e34f27644fd88aea8199b44a90b78b0da962dbc72",
+   "renditionBytes": 3384,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 23,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-9f39b6ba628073b8-w",
+     "file": "assets/brand-logos.svg",
+     "background": "#FFFFFF",
+     "backgroundBasis": "opaque_white_edge"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0649",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "a2df02faf7858f9364b04aeb587df20c5b87b835660443a6e1b52992aa387b58",
+   "originalBytes": 8550,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "038d8c53eb35ea12e7285596477f953e66721f80f88eab6fa98e3bbeb6589ed1",
+   "renditionBytes": 5872,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-a2df02faf7858f93-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0070",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "a35a509d6426db652faa6a80083f3ca1439cae3473c5c4eec45561d3a9089b30",
+   "originalBytes": 17952,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "c20459579c5022eb04d0910f524fc03ecbe13a677f60c216d53da59ee85d7b8f",
+   "renditionBytes": 9686,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-a35a509d6426db65-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0641",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "a6e58593229576ba28ecbd21a1cce594d8443965e902685859127b28f2b87e5b",
+   "originalBytes": 8781,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "d1c42bc5922e9d64025ccb07a440db2ef553fa27035b92c641eb7a92a09ec3d8",
+   "renditionBytes": 4286,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-a6e58593229576ba-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0035",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "a70d0f71729e12f08f8a6e2392562534ef9a3373c7e09f72498311b6dab02fe3",
+   "originalBytes": 8006,
+   "originalMime": "image/jpeg",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "e818a43e113970cc029ecdddd8b019d6b15e6b6e80fa443d5de9ff0fbd390b95",
+   "renditionBytes": 2246,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossy-q90",
+   "symbols": [
+    {
+     "id": "logo-a70d0f71729e12f0-w",
+     "file": "assets/brand-logos.svg",
+     "background": "#FFFFFF",
+     "backgroundBasis": "opaque_white_edge"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0660",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "a9a25ec016485d160085b235045e0bf169e9c35e37566ee86f411e70f09128ad",
+   "originalBytes": 10564,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "7a3ea5ab22e210466a752f5f0555e6b97f70827d422075b2b3e11cb4bf6cbb91",
+   "renditionBytes": 4344,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-a9a25ec016485d16-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0073",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "ae699eb4651c4dcca2a80f5647180872cec51f442877942200bbee609b928554",
+   "originalBytes": 23871,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "72da7d493c5f5b99978c1cbf08687a96e40854240e311da2f6e10a24037bb254",
+   "renditionBytes": 9058,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-ae699eb4651c4dcc-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0033",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "b007dd328a833a87ab452899bd8a105516f587ac081438c87a373fef2163efb8",
+   "originalBytes": 19476,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "c1de91133475aa70e40e60fb6fa99307da3561dae9acc92780f601c2c4b0c67c",
+   "renditionBytes": 5528,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-b007dd328a833a87-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0022",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "b13b7b35c3aa35386819cef453bb5b9b41077be6a4b51d1b6438355c503d4cc0",
+   "originalBytes": 16265,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "6c73053e5b60307e6d5364d8d32280d1939ec8724a6fc3ab76a1a69517a2a316",
+   "renditionBytes": 9896,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-b13b7b35c3aa3538-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0020",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "b3b4b15d484321c0ce606b583b76e500c4398c5b0cfcabaaf2100aab28820e87",
+   "originalBytes": 10786,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "89c5c28db1f44bd7a4253e5e37361d955ff86446643fb47265dbc5eb92a59b52",
+   "renditionBytes": 5560,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-b3b4b15d484321c0-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0018",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "b5a74b8544a95f933528a9c3384c3ef10b44a655e978db19965d0af788d53072",
+   "originalBytes": 6805,
+   "originalMime": "image/jpeg",
+   "originalWidth": 258,
+   "originalHeight": 62,
+   "renditionSHA256": "7f522b47a9b1635fe571546dafecfa6cae9c50ee00a42748bdb756bdd5de8da4",
+   "renditionBytes": 2230,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 38,
+   "rendition": "scaled",
+   "encoding": "lossy-q90",
+   "symbols": [
+    {
+     "id": "logo-b5a74b8544a95f93-w",
+     "file": "assets/brand-logos.svg",
+     "background": "#FFFFFF",
+     "backgroundBasis": "opaque_white_edge"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0646",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "b7e5094244ec29e5b7bfc06d730bad243b3a31ef71b3ba28614493b1238d0109",
+   "originalBytes": 36601,
+   "originalMime": "image/jpeg",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "b3b3b62d7385b3e3a2a6daecc5e4c65257b008776b8de5a44465d58b04c38ba6",
+   "renditionBytes": 2320,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossy-q90",
+   "symbols": [
+    {
+     "id": "logo-b7e5094244ec29e5-w",
+     "file": "assets/brand-logos.svg",
+     "background": "#FFFFFF",
+     "backgroundBasis": "opaque_white_edge"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0862",
+     "role": "historical"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "bed92c41cd5ceb9ec20f3a5ec5a4e516b287fb59690f670c5e0a7589a94dcb7d",
+   "originalBytes": 10972,
+   "originalMime": "image/jpeg",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "b7898a79de68b53a0f8dc07c1c44c18279932c3b6f23ea79e60312de7d062bf0",
+   "renditionBytes": 2786,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossy-q90",
+   "symbols": [
+    {
+     "id": "logo-bed92c41cd5ceb9e-w",
+     "file": "assets/brand-logos.svg",
+     "background": "#FFFFFF",
+     "backgroundBasis": "opaque_white_edge"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0024",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "c2961a6e72c18089057808eef52f573004439c30e1f767c931a1b0a44cbae04f",
+   "originalBytes": 38367,
+   "originalMime": "image/png",
+   "originalWidth": 948,
+   "originalHeight": 107,
+   "renditionSHA256": "5fa8d6b7f305ee53501e1c638b78421e6805a3538a6e1925f2a51273961f83b1",
+   "renditionBytes": 3166,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 18,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-c2961a6e72c18089-w",
+     "file": "assets/brand-logos.svg",
+     "background": "#FFFFFF",
+     "backgroundBasis": "opaque_white_edge"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0659",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "c31015aad8d0b36683461f0cc37e1a56ddd132567e80d547cb20cfa8d2dd385d",
+   "originalBytes": 10708,
+   "originalMime": "image/jpeg",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "ee49d3ae1d14ba5015052f81ed34b3edc02eededa7ab938cddaf336345479dd3",
+   "renditionBytes": 2378,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossy-q90",
+   "symbols": [
+    {
+     "id": "logo-c31015aad8d0b366-w",
+     "file": "assets/brand-logos.svg",
+     "background": "#FFFFFF",
+     "backgroundBasis": "opaque_white_edge"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0650",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "c511f0e1c882d20f9ddcf11dd9ba29f28dae18e0299baa511991d55050d9aaad",
+   "originalBytes": 3724,
+   "originalMime": "image/svg+xml",
+   "originalWidth": 144.6,
+   "originalHeight": 25.0,
+   "renditionSHA256": "c511f0e1c882d20f9ddcf11dd9ba29f28dae18e0299baa511991d55050d9aaad",
+   "renditionBytes": 3724,
+   "renditionMime": "image/svg+xml",
+   "renditionWidth": 144.6,
+   "renditionHeight": 25.0,
+   "rendition": "original",
+   "encoding": "original",
+   "symbols": [
+    {
+     "id": "logo-c511f0e1c882d20f-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0670",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "c6d4f03db100e19b704ec8ecb3777178bdcbe12ff7915c0a47cd5369545c77a8",
+   "originalBytes": 14571,
+   "originalMime": "image/jpeg",
+   "originalWidth": 230,
+   "originalHeight": 90,
+   "renditionSHA256": "010153ed22e8b7c2d42b07cfd3aa442447c7e378a0b7fed8203a67852b26e0be",
+   "renditionBytes": 2318,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 63,
+   "rendition": "scaled",
+   "encoding": "lossy-q90",
+   "symbols": [
+    {
+     "id": "logo-c6d4f03db100e19b-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0078",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "d10fbd9c1a63c222d9e5a621d4166a333c8c8cc0c0227733ab1b0fabb2ef682b",
+   "originalBytes": 28678,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "d58cec5e48e8e1af22b4ea179c5b869c40fa44811ec13ecaf7d6d4cf5c610119",
+   "renditionBytes": 6610,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossy-q90",
+   "symbols": [
+    {
+     "id": "logo-d10fbd9c1a63c222-d",
+     "file": "assets/brand-logos.svg",
+     "background": "#182327",
+     "backgroundBasis": "light_artwork_measured"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0640",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "d54b80c6708dcbe6ec147351af120b59103ebac9e4a4a0940f5c2725339d3d17",
+   "originalBytes": 83064,
+   "originalMime": "image/png",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "dcc297bbc8af9f1638271575efff2ae5183949f064935f800bb1035c95ca3a21",
+   "renditionBytes": 11936,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossy-q90",
+   "symbols": [
+    {
+     "id": "logo-d54b80c6708dcbe6-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0608",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "dac8514c74bc047a09fc878a2ee901fca985f53a55331060b89e6dda6acda8c1",
+   "originalBytes": 3124,
+   "originalMime": "image/png",
+   "originalWidth": 135,
+   "originalHeight": 181,
+   "renditionSHA256": "2dc352e0eddf1e3eefb26ddd44dca7772e5151fdfae67b8170b460df25ccaf80",
+   "renditionBytes": 9160,
+   "renditionMime": "image/webp",
+   "renditionWidth": 119,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-dac8514c74bc047a-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0098",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "dc586e102d9127d374d89e8f9f8fd307a8c36edf66da7280fe05cf86b0951732",
+   "originalBytes": 22612,
+   "originalMime": "image/jpeg",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "e2609f540b27be8552aa5bf89940f74fbd54d2648d2590a0163c1a7642986575",
+   "renditionBytes": 2194,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossy-q90",
+   "symbols": [
+    {
+     "id": "logo-dc586e102d9127d3-w",
+     "file": "assets/brand-logos.svg",
+     "background": "#FFFFFF",
+     "backgroundBasis": "opaque_white_edge"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0671",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "dcb512f7c01dd953835c23176dd438b1f2856808e4f2c88b238b9a8ca20c2462",
+   "originalBytes": 14834,
+   "originalMime": "image/png",
+   "originalWidth": 672,
+   "originalHeight": 80,
+   "renditionSHA256": "5e5b93315940e9d787d86a4eca8be9fd2d507366bf53c3e627b834f568c7271f",
+   "renditionBytes": 1792,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 19,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-dcb512f7c01dd953-d",
+     "file": "assets/brand-logos.svg",
+     "background": "#182327",
+     "backgroundBasis": "register_dark_surface"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0669",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "de75d1ecf34f724ecec672f5ba5485e47e609fe73e0cfc0324b9f906d5a7799b",
+   "originalBytes": 25133,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "b1051551320c4c29d35223f5f44941fef57821e0116750a526ec6465881be993",
+   "renditionBytes": 10268,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-de75d1ecf34f724e-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0642",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "e0fa59d4fb8db89a557a5139dece2a99e4f97b40cced8833a07d243c493b8ebf",
+   "originalBytes": 5404,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "4076ca3e196bdcedf30e28d02cb2fd2454ab17b6025d70e5a601da5fa2c81734",
+   "renditionBytes": 1842,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-e0fa59d4fb8db89a-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0032",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "e2baa78b458c73e912ca800558f3386c8b922d922b5a51b96f900c1b9602069c",
+   "originalBytes": 12589,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "b3a22bcfb17c9bc38446891b686c7007f2d3a46d310225464c730dbef9feb246",
+   "renditionBytes": 5814,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-e2baa78b458c73e9-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0017",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "e3d91457c7312bea7d1faba48f262a68a9db436400d9315768d668d4b2cf843b",
+   "originalBytes": 21234,
+   "originalMime": "image/png",
+   "originalWidth": 300,
+   "originalHeight": 76,
+   "renditionSHA256": "c438b8ee82432d41e87b1568202f90561469c017d083e04b6e8430a87c88df0e",
+   "renditionBytes": 9048,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 41,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-e3d91457c7312bea-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0667",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "e97cacbaf3d19efcbc4fd12e8c2143239dceb28deb05eac0c698ee64a673f78f",
+   "originalBytes": 6587,
+   "originalMime": "image/png",
+   "originalWidth": 286,
+   "originalHeight": 64,
+   "renditionSHA256": "00389e1071a67c14e5a0768a90113d3c47b2c73a1b2c11814e73e6a3b9d9a3a8",
+   "renditionBytes": 4456,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 36,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-e97cacbaf3d19efc-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0672",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "ea2ed520b0e5fd1dc46b7762e7ef9139947727ea5f1d4deff5a1c52254f4d025",
+   "originalBytes": 31350,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "70ac234486caa26be0c95a063e34c8ed8d04f7c327ad515070a84cf2ce94a389",
+   "renditionBytes": 9362,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossy-q90",
+   "symbols": [
+    {
+     "id": "logo-ea2ed520b0e5fd1d-d",
+     "file": "assets/brand-logos.svg",
+     "background": "#182327",
+     "backgroundBasis": "light_artwork_measured"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0886",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "eec58929c531a912bcd08fcb511c773c91444e8fbe96d1caca25fe9e99cb096f",
+   "originalBytes": 11310,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "37e95fb805d2ec889a89feb6eb4aaffa82e993b55aa1419ed72a9a867493dc8f",
+   "renditionBytes": 6894,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-eec58929c531a912-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0027",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "f03743aa54451c46fed7cd7bba1aa4a3dd79d322cbf5b2fd64428e37e1b3be64",
+   "originalBytes": 36729,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "b004881c16aa5c4978c2310eb172d3137ef2964518166c4846f02365036ca783",
+   "renditionBytes": 8752,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-f03743aa54451c46-w",
+     "file": "assets/brand-logos.svg",
+     "background": "#FFFFFF",
+     "backgroundBasis": "opaque_white_edge"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0636",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "f0b5e4a50fe51bad981cf74f7e6ad3fb976e85c7e69268792311300c698f31a3",
+   "originalBytes": 26325,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "595b64d94815d66bb6b3fe81de5b9c31e9aeb7f0e2b711fba043f901f25f024c",
+   "renditionBytes": 11538,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-f0b5e4a50fe51bad-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0662",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "f58ae1036175bdc9b37f2de7ef3925da481d2e5973798b33be7492614ee184f5",
+   "originalBytes": 5993,
+   "originalMime": "image/png",
+   "originalWidth": 190,
+   "originalHeight": 59,
+   "renditionSHA256": "56519155682d043ca63b175dd64231e29a4e78959c5634dcfe33988153534355",
+   "renditionBytes": 5618,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 50,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-f58ae1036175bdc9-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0656",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "f852dc70fdf15e50076611b4eb540a7031513c32e759f01f47488e6f1818ad7f",
+   "originalBytes": 8392,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "0a8035a1608ad6a576520d71f5a74a13257ffd50908ea94392cc413695bb37ce",
+   "renditionBytes": 5244,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-f852dc70fdf15e50-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0011",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "f9562582a74856ba0547469ef1a03a364666a18d9488ca9fa2d2b0a38834acda",
+   "originalBytes": 35395,
+   "originalMime": "image/png",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "578ae603bb1ece38d420dbbcec46d29891faab8e8620a0f54e5dd967c193cea0",
+   "renditionBytes": 4978,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-f9562582a74856ba-w",
+     "file": "assets/brand-logos.svg",
+     "background": "#FFFFFF",
+     "backgroundBasis": "opaque_white_edge"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0088",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "f998047efaeba41196183bdc8ab8a891d30ba5a3eb411df97ea82c6a52a02997",
+   "originalBytes": 17974,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "49ddf14bc8184c2fa35541de14acb2d80f8d1c924974d3407eb21023e937883e",
+   "renditionBytes": 8400,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-f998047efaeba411-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0857",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "fae9222ce49f7f3110cafaaca78d6d1ddd133c7cec2b23e3d6965467832a5b03",
+   "originalBytes": 9103,
+   "originalMime": "image/png",
+   "originalWidth": 430,
+   "originalHeight": 88,
+   "renditionSHA256": "587a43412e0eb47c4c83e402ff47916f0f6883757d36d3f6276f61f0904afd76",
+   "renditionBytes": 3758,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 33,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-fae9222ce49f7f31-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0655",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "fd40697599e5c614c5216aab0d8cf7580f7058bc93fe63ed8a829aa646268634",
+   "originalBytes": 31352,
+   "originalMime": "image/gif",
+   "originalWidth": 500,
+   "originalHeight": 500,
+   "renditionSHA256": "981ee3a7f946d30bc683c4f581c4d00c181fa5c97993d62fea29ff518b222d30",
+   "renditionBytes": 7276,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 160,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-fd40697599e5c614-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0883",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "fd4c8d31599c6a8e99c9b0aa7bf5df2f1b4224f8699b8403b2ab0921850e122e",
+   "originalBytes": 9028,
+   "originalMime": "image/svg+xml",
+   "originalWidth": 284.0,
+   "originalHeight": 84.0,
+   "renditionSHA256": "fd4c8d31599c6a8e99c9b0aa7bf5df2f1b4224f8699b8403b2ab0921850e122e",
+   "renditionBytes": 9028,
+   "renditionMime": "image/svg+xml",
+   "renditionWidth": 284.0,
+   "renditionHeight": 84.0,
+   "rendition": "original",
+   "encoding": "original",
+   "symbols": [
+    {
+     "id": "logo-fd4c8d31599c6a8e-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0645",
+     "role": "brand"
+    }
+   ]
+  },
+  {
+   "originalSHA256": "fe1e9c7b8b0ee9d8bd9777eb9aa71826b38a57efe07ec7129ac9749bd4edcf8a",
+   "originalBytes": 5800,
+   "originalMime": "image/png",
+   "originalWidth": 253,
+   "originalHeight": 35,
+   "renditionSHA256": "9f1c0c6dac6b13e6982e5342b8f20bb42f40bdfcc7e060021ac196ab018e96c5",
+   "renditionBytes": 3290,
+   "renditionMime": "image/webp",
+   "renditionWidth": 160,
+   "renditionHeight": 22,
+   "rendition": "scaled",
+   "encoding": "lossless",
+   "symbols": [
+    {
+     "id": "logo-fe1e9c7b8b0ee9d8-s",
+     "file": "assets/brand-logos.svg",
+     "background": "#E5E9E6",
+     "backgroundBasis": "default"
+    }
+   ],
+   "brands": [
+    {
+     "id": "BANK-0644",
+     "role": "brand"
+    }
+   ]
+  }
+ ],
+ "notShown": []
+}

@@ -2,8 +2,8 @@
   "schemaVersion": "1.3.0",
   "documentType": "product-brief",
   "productId": "citymeter-bank",
-  "productVersion": "0.1.0",
-  "updatedOn": "2026-12-24",
+  "productVersion": "0.2.0",
+  "updatedOn": "2026-12-25",
   "language": "th-TH",
   "languages": [
     "th",
@@ -13,13 +13,13 @@
   "repository": "https://github.com/montri-th/bank",
   "liveUrl": "https://montri-th.github.io/bank/",
   "citymeterPagesUrl": "https://citymeter.pages.dev/bank/",
-  "releaseTag": "20261224-r1",
+  "releaseTag": "20261225-r1",
   "delivery": {
-    "cacheTag": "?v=20261224-r1"
+    "cacheTag": "?v=20261225-r1"
   },
   "shell": {
     "name": "citymeter-shell",
-    "version": "0.7.7"
+    "version": "0.7.8"
   },
   "builtFrom": {
     "repository": "https://github.com/montri-th/opticalshops",
@@ -40,11 +40,22 @@
     "rows": "the focused selection: pins, counters, table",
     "scopeRows": "filters before any area selection: the first finding's denominator, the choropleth, the charts, exclusive/shared",
     "cohorts": {
-      "listed": 6975,
-      "review": 305,
-      "default": "listed"
-    }
+      "all": 7280,
+      "listed": 6977,
+      "review": 303,
+      "default": "all"
+    },
+    "totals": "area totals, brand counts and the first finding leave out duplicates and parts of a listed place (nonAdditive)"
   },
+  "everyListing": {
+    "rule": "every listing of the research register is shown with its status (at the owner's request, release 0.2.0)",
+    "records": 7280,
+    "passTheCountRule": 6977,
+    "withoutAProvince": 9,
+    "outOfTotals": 0,
+    "positionNotVerified": 0
+  },
+  "areaMeasure": "brands; one brand's outlets when the filters leave exactly one brand (at the owner's request, release 0.2.0); an area at zero gets no map label",
   "firstAha": {
     "rule": "share of distinct brands held by the three registry neighbourhoods with most brands (union, a brand counted once), per selection",
     "fixtures": {
@@ -59,18 +70,36 @@
         "สวนหลวง ร.9"
       ],
       "brands": 14,
-      "totalBrands": 40,
-      "outlets": 62,
-      "totalOutlets": 6975
+      "totalBrands": 100,
+      "listings": 62,
+      "totalListings": 7280
     },
     "camera": "city preset (pitch 56, bearing 28) framing the three, the bottom edge above the legend (pitchedPadding)"
+  },
+  "venueCampus": {
+    "rule": "a listing in a mall shows every building of the mall's checked site (at the owner's request, release 0.2.0)",
+    "module": "js/shell/venue-campus.js",
+    "ownedBy": "the shared shell (citymeter-shell 0.7.8): never edited in one repository",
+    "sites": {
+      "path": "../shoppingcenter/data/venue-sites.json",
+      "from": "CityMETER · Shopping Center",
+      "count": 394,
+      "checked": [
+        "2026-11-06",
+        "2026-12-16"
+      ]
+    },
+    "buildings": "the basemap's OpenStreetMap buildings; CityMETER's own only where OpenStreetMap has none",
+    "heights": "basemap or modelled heights, for the picture: not a measurement",
+    "notDrawn": "a shop's unit inside the mall",
+    "withoutASite": "the building the mall's own point stands in"
   },
   "data": {
     "master": {
       "title": "CityMETER Bank Thailand — BOT Registry & Venue Research Master",
       "tab": "02_VENUES",
-      "exportSha256": "f65afa0d7d70ba1e48ad28552be53cdfe2c52f79b57f75b9b20fe83d5cdcd7be",
-      "exportedOn": "2026-12-24",
+      "exportSha256": "c4dee3ee20fbeda36b39ba16b640cddf163e2f826788d614d040215da140f891",
+      "exportedOn": "2026-12-25",
       "rows": 7280
     },
     "countRule": {
@@ -78,47 +107,54 @@
       "en": "One count per customer-serving branch or office of a bank, from the Bank of Thailand's branch list and the banks' own locators, with a province; mobile service stops, service points, representative offices and closed or temporarily closed branches are not counted."
     },
     "files": {
-      "data/shops.json": "44dde6f2ca188c5e791e1c7bcc23666631734cdcf6d29b2a5427f1b475b09507",
-      "data/neighborhoods.geojson": "a8820d276375e1ef41a7b639497191ec8e33ea5d0b56cbf2caa031265f688d79",
-      "data/provinces.geojson": "0a8a515616bc343e7298d7c7172b47c823906bd7a07e3beee4973a2822debe69",
-      "data/venue-buildings.geojson": "87b15e759dd796f860b506fc54029f03d5616d945a2889b4cfd9b4d7b3330834",
-      "data/brand-logos.json": "441c9787fa94d9d0b81616d7eb06fc1b1904bc81a3ce5c74c8fba97024dd8905",
-      "data/venue-logos.json": "cca92a0f51b0cce79bf5e2a31414e4e471b762bbafb9591859ba3ad7686e2e0e"
+      "data/shops.json": "9dbf80273c3667abb1eda4687fd44be690ce7f0ef2b56729d41abcfe87dd9d83",
+      "data/neighborhoods.geojson": "a18e42e048de664b74ca842a6f844b7f7e6723aa144cd315499fde5be3b927c7",
+      "data/provinces.geojson": "4402ac8a11e804e19785db36f01ec362dee808b31b4ed7727f065a9a6be7cf1c",
+      "data/venue-buildings.geojson": "084f2af23f6c1104c9791df41f6bb5c0728b5b98e35f1ddc26b47a145a90c6d4",
+      "data/brand-logos.json": "2c8f9263703120e0a174dc8c001b9517170c2d0b94417bd63a11c4ffe76b2827",
+      "data/venue-logos.json": "7ce2af5d95ff0fcd0136de40871dc5aad830de02eeb55cda31863a677c24fb24",
+      "assets/brand-logos.svg": "1ff9baad7899c40f8cc6a2e221c66776e4420878f20c6dd7736f3fc89c1797af",
+      "assets/venue-logos.svg": "f3a9d153241ef0d201da29118e3b93c77fb881cf45282873f07dd78436f281d2",
+      "assets/brand-logos-manifest.json": "f36b302f22b10257164e6b927e7363fdb470b9d1d8e6ca717c8dc936211157f7"
     },
     "counts": {
       "records": 7280,
-      "listed": 6975,
-      "review": {
-        "scope": 295,
-        "closed": 5,
-        "no_province": 2,
-        "held": 3
-      },
-      "listedPlaced": 6306,
+      "listed": 6977,
+      "waiting": 303,
+      "withProvince": 7271,
+      "outOfTotals": 0,
+      "placed": 6552,
       "placedBy": {
-        "own": 6282,
+        "own": 6528,
         "host": 7,
         "venue": 17
       },
-      "brands": 40,
+      "brands": 100,
+      "listedBrands": 40,
       "provinces": 77,
       "venues": 81,
       "neighbourhoods": 419,
-      "listedInNeighbourhoods": 1633,
+      "inNeighbourhoods": 1674,
       "segments": {
-        "ghb": 185,
-        "baac": 969,
-        "other_state": 202,
-        "other": 4,
-        "commercial": 4590,
-        "gsb": 1025
+        "ghb": 186,
+        "baac": 970,
+        "other_state": 207,
+        "other": 64,
+        "commercial": 4638,
+        "gsb": 1215
+      },
+      "review": {
+        "scope": 295,
+        "closed": 5,
+        "held": 3
       }
     },
+    "sourceLinksWithheld": {},
     "checkedRange": [
       "2026-10-22",
       "2026-10-22"
     ],
-    "exportedOn": "2026-12-24"
+    "exportedOn": "2026-12-25"
   },
   "areaContext": {
     "measure": "population",
@@ -128,18 +164,34 @@
     "en": "Registered population",
     "rule": "context for the area, never a number of customers; no forecast; one definition per line"
   },
+  "logos": {
+    "brands": {
+      "onPage": 100,
+      "withMark": 100,
+      "ownMark": 97,
+      "markOfAnotherParty": 3,
+      "notShown": {},
+      "spriteBytes": 858316
+    },
+    "venues": {
+      "withMark": 48,
+      "of": 81
+    },
+    "rights": "marks belong to their owners; collecting a file is not a trademark licence"
+  },
   "notPublished": [
     "telephone numbers",
     "street addresses",
+    "e-mail addresses",
+    "LINE accounts and personal accounts, also inside a source link (the site is named instead)",
     "personal names",
     "researcher notes",
-    "links into the research workspace",
-    "brand and venue logos (this release)"
+    "links into the research workspace"
   ],
   "limitations": [
     "Listings are source observations (banks' own branch locators and the Bank of Thailand's branch register), not field-verified operating bank branches.",
     "Coverage is what the research collected, not a census of every one of the bank branches in Thailand.",
-    "A point is the one the research master selected for the listing from its source, or the reference point of the place the listing stands in — not a surveyed entrance or unit.",
+    "A point is the one the research master selected for the listing from its source, the reference point of the place the listing stands in, or a point the master records without having selected it (drawn as “position not verified”) — never a surveyed entrance or unit.",
     "A province read from the linked venue, the point or the address, when the master records no province label, is marked on the row.",
     "Public access to a listing does not establish a redistribution or commercial reuse right; brand marks belong to their owners.",
     "Do not infer sales, footfall, income or demand from presence."

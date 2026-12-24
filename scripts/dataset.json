@@ -150,7 +150,6 @@
   }
  ],
  "point": {
-  "strict": true,
   "own": [
    "provider_coordinates",
    "coordinates_in_official_map_link",
@@ -159,6 +158,9 @@
   ],
   "host": [
    "host_place_point"
+  ],
+  "rejected": [
+   "provider_coordinate_address_conflict_held"
   ],
   "notWhen": [
    {
@@ -178,6 +180,18 @@
    ]
   }
  ],
+ "logos": {
+  "status": {
+   "verified_bot_registry_asset": "own",
+   "verified_official_website_asset": "own",
+   "verified_secondary_asset_primary_identity": "own",
+   "verified_visual_identity_secondary_source": "own",
+   "verified_official_shared_banner": "shared",
+   "historical_closed_bot_registry_asset": "historical",
+   "historical_legacy_brand_asset": "historical"
+  },
+  "darkPattern": "display background: dark|requires dark background"
+ },
  "personLabel": "สาขาธนาคาร (ไม่แสดงชื่อบุคคล)",
  "grain": "one listing of the research master (02_VENUES): a branch or office a bank's own locator lists, or the Bank of Thailand's branch register lists — not a field-verified branch",
  "countRuleTh": "นับหนึ่งรายการต่อสาขาหรือสำนักงานของธนาคารที่ให้บริการลูกค้า ตามรายชื่อสาขาของธนาคารแห่งประเทศไทยและตัวค้นหาสาขาของธนาคาร ที่ระบุจังหวัดได้ ไม่รวมรถบริการเคลื่อนที่ จุดบริการ สำนักงานผู้แทน และสาขาที่ปิดหรือปิดชั่วคราว",
@@ -185,7 +199,7 @@
  "limitations": [
   "Listings are source observations (banks' own branch locators and the Bank of Thailand's branch register), not field-verified operating bank branches.",
   "Coverage is what the research collected, not a census of every one of the bank branches in Thailand.",
-  "A point is the one the research master selected for the listing from its source, or the reference point of the place the listing stands in — not a surveyed entrance or unit.",
+  "A point is the one the research master selected for the listing from its source, the reference point of the place the listing stands in, or a point the master records without having selected it (drawn as “position not verified”) — never a surveyed entrance or unit.",
   "A province read from the linked venue, the point or the address, when the master records no province label, is marked on the row.",
   "Public access to a listing does not establish a redistribution or commercial reuse right; brand marks belong to their owners.",
   "Do not infer sales, footfall, income or demand from presence."
