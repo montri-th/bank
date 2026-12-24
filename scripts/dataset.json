@@ -1,0 +1,193 @@
+{
+ "registryId": "research.TH.bank",
+ "datasetKey": "bank",
+ "datasetName": "CityMETER Bank Thailand",
+ "nameTh": "ธนาคาร",
+ "masterTitle": "CityMETER Bank Thailand — BOT Registry & Venue Research Master",
+ "tabs": {
+  "stores": "02_VENUES",
+  "brands": "01_BRANDS",
+  "venues": "07_HOST_VENUES"
+ },
+ "id": {
+  "store": "venue_id",
+  "brand": "brand_id"
+ },
+ "columns": {
+  "store_name": "venue_name",
+  "venue": "host_venue",
+  "store_format": "venue_type",
+  "source_type": "record_origin"
+ },
+ "listed": [
+  {
+   "venue_type": [
+    "branch",
+    "retail_loan_branch",
+    "business_service_center",
+    "international_trade_service_center",
+    "head_office",
+    "regional_office",
+    "registered_or_head_office",
+    "head_office_and_branch",
+    "loan_office",
+    "micro_sme_loan_center",
+    "wealth_service_center",
+    "service_center",
+    "office_service_unit"
+   ],
+   "operating_status": [
+    "listed_on_official_booking_directory_not_field_verified",
+    "listed_on_official_directory_not_field_verified",
+    "listed_on_official_locator_not_field_verified",
+    "listed_on_official_website_not_field_verified",
+    "official_locator_and_bot_registry_listed_not_field_verified",
+    "official_locator_only_not_in_current_bot_registry_review",
+    "registry_listed_not_field_verified",
+    "relocated_on_official_locator",
+    "status_recheck_required_after_temporary_notice",
+    "temporary_relocation_on_official_locator"
+   ]
+  }
+ ],
+ "reviewFrom": [
+  "venue_type",
+  "operating_status"
+ ],
+ "reviewWords": {
+  "mobile_service_stop": "scope",
+  "service_point": "scope",
+  "financial_counter": "scope",
+  "investment_center": "scope",
+  "representative_office": "scope",
+  "overseas_representative_office": "scope",
+  "overseas_financial_institution_office": "scope",
+  "temporary_closure_on_official_notice": "held"
+ },
+ "segments": [
+  {
+   "key": "commercial",
+   "th": "ธนาคารพาณิชย์",
+   "short": "พาณิชย์",
+   "en": "Commercial banks",
+   "shortEn": "Commercial",
+   "when": [
+    {
+     "category_th": [
+      "ธนาคารพาณิชย์ที่เป็นบริษัทลูกของธนาคารต่างประเทศ",
+      "ธนาคารพาณิชย์ไทย",
+      "สาขาธนาคารต่างประเทศ"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "gsb",
+   "th": "ธนาคารออมสิน",
+   "short": "ออมสิน",
+   "en": "Government Savings Bank",
+   "shortEn": "GSB",
+   "when": [
+    {
+     "category_th": [
+      "ธนาคารออมสิน"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "baac",
+   "th": "ธนาคารเพื่อการเกษตรและสหกรณ์การเกษตร",
+   "short": "ธ.ก.ส.",
+   "en": "Bank for Agriculture and Agricultural Cooperatives",
+   "shortEn": "BAAC",
+   "when": [
+    {
+     "category_th": [
+      "ธนาคารเพื่อการเกษตรและสหกรณ์การเกษตร"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ghb",
+   "th": "ธนาคารอาคารสงเคราะห์",
+   "short": "ธอส.",
+   "en": "Government Housing Bank",
+   "shortEn": "GHB",
+   "when": [
+    {
+     "category_th": [
+      "ธนาคารอาคารสงเคราะห์"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "other_state",
+   "th": "สถาบันการเงินเฉพาะกิจอื่น",
+   "short": "เฉพาะกิจอื่น",
+   "en": "Other state financial institutions",
+   "shortEn": "Other state",
+   "when": [
+    {
+     "category_th": [
+      "ธนาคารพัฒนาวิสาหกิจขนาดกลางและขนาดย่อมแห่งประเทศไทย",
+      "ธนาคารอิสลามแห่งประเทศไทย",
+      "ธนาคารเพื่อการส่งออกและนำเข้าแห่งประเทศไทย",
+      "บรรษัทประกันสินเชื่ออุตสาหกรรมขนาดย่อม"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "other",
+   "th": "สถาบันอื่น",
+   "short": "อื่น ๆ",
+   "en": "Other institutions",
+   "shortEn": "Other",
+   "rest": true
+  }
+ ],
+ "point": {
+  "strict": true,
+  "own": [
+   "provider_coordinates",
+   "coordinates_in_official_map_link",
+   "official_linked_google_map_destination",
+   "destination_DMS_label_in_official_map_embed"
+  ],
+  "host": [
+   "host_place_point"
+  ],
+  "notWhen": [
+   {
+    "count_level_reason": [
+     "point_held"
+    ]
+   }
+  ]
+ },
+ "venueLinks": [
+  {
+   "id": "common_retail_venue_ids",
+   "status": "common_retail_venue_link_status",
+   "ok": [
+    "linked_primary_located_in_evidence",
+    "source_qualified_named_host_identity"
+   ]
+  }
+ ],
+ "personLabel": "สาขาธนาคาร (ไม่แสดงชื่อบุคคล)",
+ "grain": "one listing of the research master (02_VENUES): a branch or office a bank's own locator lists, or the Bank of Thailand's branch register lists — not a field-verified branch",
+ "countRuleTh": "นับหนึ่งรายการต่อสาขาหรือสำนักงานของธนาคารที่ให้บริการลูกค้า ตามรายชื่อสาขาของธนาคารแห่งประเทศไทยและตัวค้นหาสาขาของธนาคาร ที่ระบุจังหวัดได้ ไม่รวมรถบริการเคลื่อนที่ จุดบริการ สำนักงานผู้แทน และสาขาที่ปิดหรือปิดชั่วคราว",
+ "countRuleEn": "One count per customer-serving branch or office of a bank, from the Bank of Thailand's branch list and the banks' own locators, with a province; mobile service stops, service points, representative offices and closed or temporarily closed branches are not counted.",
+ "limitations": [
+  "Listings are source observations (banks' own branch locators and the Bank of Thailand's branch register), not field-verified operating bank branches.",
+  "Coverage is what the research collected, not a census of every one of the bank branches in Thailand.",
+  "A point is the one the research master selected for the listing from its source, or the reference point of the place the listing stands in — not a surveyed entrance or unit.",
+  "A province read from the linked venue, the point or the address, when the master records no province label, is marked on the row.",
+  "Public access to a listing does not establish a redistribution or commercial reuse right; brand marks belong to their owners.",
+  "Do not infer sales, footfall, income or demand from presence."
+ ]
+}
