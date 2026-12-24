@@ -2,31 +2,31 @@
  "meta": {
   "asOf": "2026-12-25",
   "version": "2026-12-25-r1",
-  "count": 48,
+  "count": 73,
   "sprites": [
    {
     "url": "assets/venue-logos.svg",
-    "sha256": "f3a9d153241ef0d201da29118e3b93c77fb881cf45282873f07dd78436f281d2",
-    "revision": "f3a9d153241e",
-    "bytes": 294490,
-    "symbols": 48
+    "sha256": "83079fc157c2e7c2f2a39c7e99d85c1f5104a877df3ae72b32225853cd396ba0",
+    "revision": "83079fc157c2",
+    "bytes": 443203,
+    "symbols": 73
    }
   ],
-  "delivery": "renditions at most 160 px on the longer side (scripts/logo_sprite.py, rule r3-side160-svg30000-q90-ceil12000); never enlarged, cropped, recoloured or traced",
-  "registry": "CityMETER · Shopping Center demo, data/venue-logos.json (montri-th/shoppingcenter@1dd01bf), matched by venue id only",
+  "delivery": "renditions at most 160 px on the longer side (scripts/logo_sprite.py, rule r5-side160-svg30000-q90-ceil12000); never enlarged, recoloured or traced; a wide blank margin round a small mark is left out (shownBox)",
+  "registry": "CityMETER · Shopping Center demo, data/venue-logos.json (montri-th/shoppingcenter@89c6bcb), matched by venue id only",
   "masterTab": "The research master of this demo collects no venue mark.",
-  "centersWithLogo": 48,
-  "centers": 81,
+  "centersWithLogo": 73,
+  "centers": 225,
   "roles": {
    "shared_chain_banner": 1,
    "shared_department_store_banner": 1,
-   "venue_specific": 46
+   "venue_specific": 71
   },
   "sourceLinksWithheld": {
    "line_id": 3
   },
   "status": "complete",
-  "coverage": "48 of 81 venues have a mark in the CityMETER · Shopping Center demo; the others show their names.",
+  "coverage": "73 of 225 venues have a mark in the CityMETER · Shopping Center demo; the others show their names.",
   "rights": "Venue marks remain the property of their owners; collecting a file is not a trademark licence.",
   "licenseNote": "โลโก้สถานที่เป็นของเจ้าของเครื่องหมาย การเก็บไฟล์ไว้แสดงในเดโมไม่ใช่ใบอนุญาตใช้เครื่องหมายการค้า"
  },
@@ -46,7 +46,7 @@
    "background": "#182327",
    "sourcePage": "https://shoppingcenter.centralpattana.co.th/branch/central-udon/",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-1b39cffe4ab6c770",
@@ -63,7 +63,7 @@
    "background": "#182327",
    "sourcePage": "https://shoppingcenter.centralpattana.co.th/branch/central-salaya/",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-1ed9cfc96f7d3e57",
@@ -80,7 +80,24 @@
    "background": "#182327",
    "sourcePage": "https://shoppingcenter.centralpattana.co.th/branch/central-pattaya/",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
+  },
+  {
+   "key": "VL-23d26775dffb6c50",
+   "spriteId": "vlogo-23d26775dffb6c50-s",
+   "file": "assets/venue-logos.svg",
+   "sourceSHA256": "23d26775dffb6c5015ab40810622702f0ea757c1aeef2252a0f82ed7e4650504",
+   "sourceBytes": 9927,
+   "renditionSHA256": "23d26775dffb6c5015ab40810622702f0ea757c1aeef2252a0f82ed7e4650504",
+   "renditionBytes": 9927,
+   "rendition": "original",
+   "mime": "image/svg+xml",
+   "width": 179.0,
+   "height": 113.0,
+   "background": "#E5E9E6",
+   "sourcePage": "https://www.siamparagon.co.th/?lang=en",
+   "checkedOn": "2026-10-22",
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-24c15d6d64ba6d33",
@@ -97,7 +114,7 @@
    "background": "#E5E9E6",
    "sourcePage": "https://www.centralpinklao.com/en",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-27246fa82872e4f6",
@@ -113,7 +130,7 @@
    "height": 50,
    "background": "#182327",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-27d8f3562a7d8e4c",
@@ -129,8 +146,40 @@
    "height": 50,
    "background": "#182327",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf",
+   "from": "montri-th/shoppingcenter@89c6bcb",
    "familyKey": "BVL-27d8f3562a7d8e4c"
+  },
+  {
+   "key": "VL-2b255adc23d3247f",
+   "spriteId": "vlogo-2b255adc23d3247f-s",
+   "file": "assets/venue-logos.svg",
+   "sourceSHA256": "2b255adc23d3247f7259d94e66fcc78af5794ba03f2e084c0308ac4f3093d2fc",
+   "sourceBytes": 3884,
+   "renditionSHA256": "2b255adc23d3247f7259d94e66fcc78af5794ba03f2e084c0308ac4f3093d2fc",
+   "renditionBytes": 3884,
+   "rendition": "original",
+   "mime": "image/svg+xml",
+   "width": 304.0,
+   "height": 57.0,
+   "background": "#E5E9E6",
+   "checkedOn": "2026-10-22",
+   "from": "montri-th/shoppingcenter@89c6bcb"
+  },
+  {
+   "key": "VL-2c74555b81bc3894",
+   "spriteId": "vlogo-2c74555b81bc3894-s",
+   "file": "assets/venue-logos.svg",
+   "sourceSHA256": "2c74555b81bc38943c1dd49d7e792172442eea2f683fe425222b73f929910469",
+   "sourceBytes": 8125,
+   "renditionSHA256": "864aafe9adfc5348caa95d3d52d256ea1d7230533bcc8b998a20673f81d94f5f",
+   "renditionBytes": 4854,
+   "rendition": "scaled",
+   "mime": "image/webp",
+   "width": 160,
+   "height": 45,
+   "background": "#E5E9E6",
+   "checkedOn": "2026-10-22",
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-2d5edcb653d30fd4",
@@ -146,7 +195,41 @@
    "height": 160,
    "background": "#FFFFFF",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
+  },
+  {
+   "key": "VL-30a48c241e543d34",
+   "spriteId": "vlogo-30a48c241e543d34-d",
+   "file": "assets/venue-logos.svg",
+   "sourceSHA256": "30a48c241e543d3429f68ecbd0551c5652a663ca5f87805a63b24c1b6b8ca69d",
+   "sourceBytes": 8882,
+   "renditionSHA256": "7954842c9c0783a7984602d35fc8820262f7b3e84223ce5efccf0ee048b72478",
+   "renditionBytes": 2506,
+   "rendition": "scaled",
+   "mime": "image/webp",
+   "width": 160,
+   "height": 36,
+   "background": "#182327",
+   "sourcePage": "https://www.centralembassy.com/",
+   "checkedOn": "2026-10-22",
+   "from": "montri-th/shoppingcenter@89c6bcb"
+  },
+  {
+   "key": "VL-3777db826c685e0d",
+   "spriteId": "vlogo-3777db826c685e0d-d",
+   "file": "assets/venue-logos.svg",
+   "sourceSHA256": "3777db826c685e0de5e5cbbb207d63a0cc839a28b9c809524c92276f30b2aa93",
+   "sourceBytes": 1964,
+   "renditionSHA256": "70f3f7052bb9a3d73fa7e39d5eadb3a46fc0afe5d178db6563b1f4631f525aa5",
+   "renditionBytes": 4858,
+   "rendition": "scaled",
+   "mime": "image/webp",
+   "width": 160,
+   "height": 79,
+   "background": "#182327",
+   "sourcePage": "https://www.silomcomplex.co.th/en/home",
+   "checkedOn": "2026-10-22",
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-4224f1181abdf19c",
@@ -164,7 +247,31 @@
    "sourceSite": "page.line.me",
    "sourceWithheld": "line_id",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
+  },
+  {
+   "key": "VL-4242edf7b179953d",
+   "spriteId": "vlogo-4242edf7b179953d-s",
+   "file": "assets/venue-logos.svg",
+   "sourceSHA256": "4242edf7b179953dbe7a0c6098788fc3379cfa8ff5cb27d5c41190d8b3bd0909",
+   "sourceBytes": 8088,
+   "renditionSHA256": "051b645b9b0c2d79b5d985b99dfeea23dde7fb9a0efdf97c8b328c8808951763",
+   "renditionBytes": 8084,
+   "rendition": "scaled",
+   "mime": "image/webp",
+   "width": 160,
+   "height": 72,
+   "background": "#E5E9E6",
+   "shownBox": [
+    8,
+    51,
+    186,
+    131
+   ],
+   "originalWidth": 194,
+   "originalHeight": 182,
+   "checkedOn": "2026-10-22",
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-45edcb7d24732ff4",
@@ -182,7 +289,7 @@
    "sourceSite": "page.line.me",
    "sourceWithheld": "line_id",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-48cc1ab9b18e83f3",
@@ -198,7 +305,23 @@
    "height": 74,
    "background": "#182327",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
+  },
+  {
+   "key": "VL-4ced966d078d65ea",
+   "spriteId": "vlogo-4ced966d078d65ea-s",
+   "file": "assets/venue-logos.svg",
+   "sourceSHA256": "4ced966d078d65eaf4730ca8e30908777e7894ac96c3b3932bd5437e8bde0551",
+   "sourceBytes": 11684,
+   "renditionSHA256": "4ced966d078d65eaf4730ca8e30908777e7894ac96c3b3932bd5437e8bde0551",
+   "renditionBytes": 11684,
+   "rendition": "original",
+   "mime": "image/svg+xml",
+   "width": 240.0,
+   "height": 91.12,
+   "background": "#E5E9E6",
+   "checkedOn": "2026-10-22",
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-59179ce7e39f1837",
@@ -214,7 +337,23 @@
    "height": 50,
    "background": "#182327",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
+  },
+  {
+   "key": "VL-6369e2e564920e0d",
+   "spriteId": "vlogo-6369e2e564920e0d-s",
+   "file": "assets/venue-logos.svg",
+   "sourceSHA256": "6369e2e564920e0d57301d5c07ea602503cf6ae52c8e70407e2afc0d1bf880c7",
+   "sourceBytes": 5164,
+   "renditionSHA256": "c9451d33b68ff385a8406f20e80a067879c0dbba80c17ac3ffe45e1faf9900f2",
+   "renditionBytes": 3622,
+   "rendition": "scaled",
+   "mime": "image/webp",
+   "width": 160,
+   "height": 62,
+   "background": "#E5E9E6",
+   "checkedOn": "2026-10-22",
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-65108860287355cd",
@@ -230,7 +369,7 @@
    "height": 50,
    "background": "#182327",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf",
+   "from": "montri-th/shoppingcenter@89c6bcb",
    "familyKey": "BVL-65108860287355cd"
   },
   {
@@ -248,7 +387,7 @@
    "background": "#182327",
    "sourcePage": "https://shoppingcenter.centralpattana.co.th/branch/central-chaengwattana/",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-68ef52be5690270f",
@@ -265,7 +404,7 @@
    "background": "#E5E9E6",
    "sourcePage": "https://themalllifestore.com/branch/thapra",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-6de57f80a77409ee",
@@ -282,7 +421,7 @@
    "background": "#182327",
    "sourcePage": "https://shoppingcenter.centralpattana.co.th/branch/central-westgate/",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-70d04c26cd9ea94d",
@@ -299,7 +438,7 @@
    "background": "#E5E9E6",
    "sourcePage": "https://www.central.co.th/en/store",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-70d16b7422c4464d",
@@ -316,7 +455,7 @@
    "background": "#182327",
    "sourcePage": "https://shoppingcenter.centralpattana.co.th/branch/central-rama-9/",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-7237b47ac4bd7f68",
@@ -333,7 +472,23 @@
    "background": "#E5E9E6",
    "sourcePage": "https://www.fashionisland.co.th/",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
+  },
+  {
+   "key": "VL-7d4863b7859f9ea9",
+   "spriteId": "vlogo-7d4863b7859f9ea9-s",
+   "file": "assets/venue-logos.svg",
+   "sourceSHA256": "7d4863b7859f9ea968ceeadb712b288db1b5bb71a2c3bef9eb72c96685eb20a7",
+   "sourceBytes": 11501,
+   "renditionSHA256": "f669d23c10b02031b4fde8d369271f00f0736d230bfab503b786fa3d5a75250b",
+   "renditionBytes": 3798,
+   "rendition": "scaled",
+   "mime": "image/webp",
+   "width": 160,
+   "height": 72,
+   "background": "#E5E9E6",
+   "checkedOn": "2026-10-22",
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-7d4d4aebc089a1fd",
@@ -350,7 +505,24 @@
    "background": "#182327",
    "sourcePage": "https://shoppingcenter.centralpattana.co.th/branch/central-rama-3/",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
+  },
+  {
+   "key": "VL-7dd80f34276c58b5",
+   "spriteId": "vlogo-7dd80f34276c58b5-s",
+   "file": "assets/venue-logos.svg",
+   "sourceSHA256": "7dd80f34276c58b51f10c36a915f56d4eee3b1bd04430ebba30e62d305a61d4c",
+   "sourceBytes": 1279,
+   "renditionSHA256": "54b8cf3f2510d0db9386ba8e3bef92e2e782203b63336c61aba12ca270fd3a2f",
+   "renditionBytes": 1826,
+   "rendition": "scaled",
+   "mime": "image/webp",
+   "width": 160,
+   "height": 19,
+   "background": "#E5E9E6",
+   "sourcePage": "https://www.onebangkok.com/en/",
+   "checkedOn": "2026-10-22",
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-7e4917bb38535b17",
@@ -366,7 +538,47 @@
    "height": 50,
    "background": "#182327",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
+  },
+  {
+   "key": "VL-87829648ac540f2b",
+   "spriteId": "vlogo-87829648ac540f2b-w",
+   "file": "assets/venue-logos.svg",
+   "sourceSHA256": "87829648ac540f2b2a325155e4fbf76d7fb724e9b35e6224b17bc2f4ccf66b58",
+   "sourceBytes": 21583,
+   "renditionSHA256": "81eb5612be4da71a9a822665b12837c88230b394aab637f0dee5de2b207c5ab1",
+   "renditionBytes": 4142,
+   "rendition": "scaled",
+   "mime": "image/webp",
+   "width": 160,
+   "height": 127,
+   "background": "#FFFFFF",
+   "shownBox": [
+    87,
+    127,
+    633,
+    559
+   ],
+   "originalWidth": 720,
+   "originalHeight": 720,
+   "checkedOn": "2026-10-22",
+   "from": "montri-th/shoppingcenter@89c6bcb"
+  },
+  {
+   "key": "VL-88b809400ca1deec",
+   "spriteId": "vlogo-88b809400ca1deec-w",
+   "file": "assets/venue-logos.svg",
+   "sourceSHA256": "88b809400ca1deec4391ceb8aca2943971dacddf5939d112f4fc88de6f5449dc",
+   "sourceBytes": 4235,
+   "renditionSHA256": "0e54ac4162717378ef0b92fbdb12809b738b0bd60e213ee4f91ff688f3493f4a",
+   "renditionBytes": 2362,
+   "rendition": "scaled",
+   "mime": "image/webp",
+   "width": 160,
+   "height": 160,
+   "background": "#FFFFFF",
+   "checkedOn": "2026-10-22",
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-894e587d0e540718",
@@ -383,7 +595,24 @@
    "background": "#182327",
    "sourcePage": "https://shoppingcenter.centralpattana.co.th/branch/central-chiangmai/",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
+  },
+  {
+   "key": "VL-8a8cd8d752f15540",
+   "spriteId": "vlogo-8a8cd8d752f15540-d",
+   "file": "assets/venue-logos.svg",
+   "sourceSHA256": "8a8cd8d752f15540657a4f921d2ab4812d368fc0c23af2d2db99b32c0fcb8b6c",
+   "sourceBytes": 3409,
+   "renditionSHA256": "8a8cd8d752f15540657a4f921d2ab4812d368fc0c23af2d2db99b32c0fcb8b6c",
+   "renditionBytes": 3409,
+   "rendition": "original",
+   "mime": "image/svg+xml",
+   "width": 128.0,
+   "height": 101.54,
+   "background": "#182327",
+   "sourcePage": "https://dusitcentralpark.com/",
+   "checkedOn": "2026-10-22",
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-8d0862e76043aca6",
@@ -401,7 +630,23 @@
    "sourceSite": "page.line.me",
    "sourceWithheld": "line_id",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
+  },
+  {
+   "key": "VL-8d31b8c822586880",
+   "spriteId": "vlogo-8d31b8c822586880-d",
+   "file": "assets/venue-logos.svg",
+   "sourceSHA256": "8d31b8c822586880c4d61872dab4bb4f7f53e833e82ecdc5b16c14a6d353953a",
+   "sourceBytes": 10754,
+   "renditionSHA256": "fa89231243f2deec28551381f496fe94ae69a57c3960494d094e9a6f40578418",
+   "renditionBytes": 2966,
+   "rendition": "scaled",
+   "mime": "image/webp",
+   "width": 160,
+   "height": 50,
+   "background": "#182327",
+   "checkedOn": "2026-10-22",
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-8e348311ce7f2c40",
@@ -417,7 +662,7 @@
    "height": 44,
    "background": "#E5E9E6",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-8f1f55871709826c",
@@ -433,7 +678,7 @@
    "height": 34,
    "background": "#182327",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-8f8f3cb838c228cc",
@@ -450,7 +695,7 @@
    "background": "#182327",
    "sourcePage": "https://shoppingcenter.centralpattana.co.th/branch/central-bangna/",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-912a70b5a14fb704",
@@ -467,7 +712,7 @@
    "background": "#182327",
    "sourcePage": "https://shoppingcenter.centralpattana.co.th/branch/central-ladprao/",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-964e9772a643cc1a",
@@ -484,7 +729,7 @@
    "background": "#E5E9E6",
    "sourcePage": "https://www.centralworld.co.th/en",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-96b134a4f6fc55f6",
@@ -501,7 +746,7 @@
    "background": "#E5E9E6",
    "sourcePage": "https://www.centralwestville.com/en",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-97c53ca279a2aea1",
@@ -517,7 +762,7 @@
    "height": 120.0,
    "background": "#182327",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-98b18935c14e8f23",
@@ -534,7 +779,24 @@
    "background": "#E5E9E6",
    "sourcePage": "https://www.centralphuket.com/en",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
+  },
+  {
+   "key": "VL-9cb3ef869b85148c",
+   "spriteId": "vlogo-9cb3ef869b85148c-s",
+   "file": "assets/venue-logos.svg",
+   "sourceSHA256": "9cb3ef869b85148c1fe313fbfe01994b446eebe60c37cba4bd652cdc3c446e0d",
+   "sourceBytes": 4393,
+   "renditionSHA256": "e188c1cf773ac255cbd2e25e82f935f87bd66adeabbbc5ff785c1c5bf9cd5ba4",
+   "renditionBytes": 2236,
+   "rendition": "scaled",
+   "mime": "image/webp",
+   "width": 160,
+   "height": 27,
+   "background": "#E5E9E6",
+   "sourcePage": "https://www.emquartier.co.th/",
+   "checkedOn": "2026-10-22",
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-a3085cf548599cae",
@@ -551,7 +813,7 @@
    "background": "#E5E9E6",
    "sourcePage": "https://www.iconsiam.com/en",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-a398f7f941968e7f",
@@ -567,7 +829,7 @@
    "height": 50,
    "background": "#182327",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-aa091822ffce94a3",
@@ -583,7 +845,7 @@
    "height": 50,
    "background": "#182327",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf",
+   "from": "montri-th/shoppingcenter@89c6bcb",
    "familyKey": "BVL-aa091822ffce94a3"
   },
   {
@@ -600,7 +862,7 @@
    "height": 66.0,
    "background": "#E5E9E6",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-acef56ffd907acfa",
@@ -616,7 +878,7 @@
    "height": 45,
    "background": "#E5E9E6",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-b30c3d3f340a25ed",
@@ -632,7 +894,7 @@
    "height": 54.0,
    "background": "#E5E9E6",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-b6325adda59668cc",
@@ -648,7 +910,7 @@
    "height": 50,
    "background": "#182327",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf",
+   "from": "montri-th/shoppingcenter@89c6bcb",
    "familyKey": "BVL-b6325adda59668cc"
   },
   {
@@ -665,7 +927,7 @@
    "height": 45,
    "background": "#E5E9E6",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-bce9861b01941e1e",
@@ -681,8 +943,24 @@
    "height": 50,
    "background": "#182327",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf",
+   "from": "montri-th/shoppingcenter@89c6bcb",
    "familyKey": "BVL-bce9861b01941e1e"
+  },
+  {
+   "key": "VL-be23389cdc05277a",
+   "spriteId": "vlogo-be23389cdc05277a-s",
+   "file": "assets/venue-logos.svg",
+   "sourceSHA256": "be23389cdc05277a4319834b015396203e8c6fb195ff4aebf2cf2d6b3ae9457d",
+   "sourceBytes": 3861,
+   "renditionSHA256": "be23389cdc05277a4319834b015396203e8c6fb195ff4aebf2cf2d6b3ae9457d",
+   "renditionBytes": 3861,
+   "rendition": "original",
+   "mime": "image/svg+xml",
+   "width": 268.0,
+   "height": 66.0,
+   "background": "#E5E9E6",
+   "checkedOn": "2026-10-22",
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-c17dd33ce8df782c",
@@ -699,7 +977,7 @@
    "background": "#E5E9E6",
    "sourcePage": "https://www.mega-bangna.com/",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-c1aa205e740f0d7e",
@@ -715,7 +993,23 @@
    "height": 98,
    "background": "#E5E9E6",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
+  },
+  {
+   "key": "VL-c912f33c179598d8",
+   "spriteId": "vlogo-c912f33c179598d8-d",
+   "file": "assets/venue-logos.svg",
+   "sourceSHA256": "c912f33c179598d80993a27063507fea46769ca06f750774fb61e990509fcec0",
+   "sourceBytes": 1081594,
+   "renditionSHA256": "a45d941b3068ea4242225328f45b6e5dcebc1d831d1d4eadb61219ec52578c57",
+   "renditionBytes": 3512,
+   "rendition": "scaled",
+   "mime": "image/webp",
+   "width": 134,
+   "height": 160,
+   "background": "#182327",
+   "checkedOn": "2026-10-22",
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-ca80ead13190595d",
@@ -731,7 +1025,7 @@
    "height": 104.0,
    "background": "#182327",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-cdd4538ef0e0aaed",
@@ -748,7 +1042,23 @@
    "background": "#182327",
    "sourcePage": "https://shoppingcenter.centralpattana.co.th/branch/central-korat/",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
+  },
+  {
+   "key": "VL-d024b6597fad66f5",
+   "spriteId": "vlogo-d024b6597fad66f5-w",
+   "file": "assets/venue-logos.svg",
+   "sourceSHA256": "d024b6597fad66f5e51a7536f2e7b325c2a3d8dc6e57fcc902b3a61c20689d89",
+   "sourceBytes": 4003,
+   "renditionSHA256": "a9e0fa9917dc4adbf2a64778340c611c0a484bd2c697259dad344abedcd23759",
+   "renditionBytes": 2496,
+   "rendition": "scaled",
+   "mime": "image/webp",
+   "width": 160,
+   "height": 160,
+   "background": "#FFFFFF",
+   "checkedOn": "2026-10-22",
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-d39b6051df36a55a",
@@ -765,7 +1075,111 @@
    "background": "#182327",
    "sourcePage": "https://shoppingcenter.centralpattana.co.th/branch/central-rama-2/",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
+  },
+  {
+   "key": "VL-d4cd92657354d209",
+   "spriteId": "vlogo-d4cd92657354d209-s",
+   "file": "assets/venue-logos.svg",
+   "sourceSHA256": "d4cd92657354d209a9f113598db0e1eb3725016dcc6da19ac600a5a8da47ac0d",
+   "sourceBytes": 8202,
+   "renditionSHA256": "96fd3bdd7133e3b4902d29c4f18ac3435f1cd36f8cd959a7aa093874a7ea2dea",
+   "renditionBytes": 3540,
+   "rendition": "scaled",
+   "mime": "image/webp",
+   "width": 160,
+   "height": 19,
+   "background": "#E5E9E6",
+   "checkedOn": "2026-10-22",
+   "from": "montri-th/shoppingcenter@89c6bcb"
+  },
+  {
+   "key": "VL-dd51f18280b2d679",
+   "spriteId": "vlogo-dd51f18280b2d679-d",
+   "file": "assets/venue-logos.svg",
+   "sourceSHA256": "dd51f18280b2d679f6dae5874296dd5f939d50c34460f50c8b801d1347ff985d",
+   "sourceBytes": 11448,
+   "renditionSHA256": "4fe6ff884a0e59bb9499f57c0540bb3fe5a51aa5df4666500c2c9f6050e70c34",
+   "renditionBytes": 2668,
+   "rendition": "scaled",
+   "mime": "image/webp",
+   "width": 160,
+   "height": 40,
+   "background": "#182327",
+   "checkedOn": "2026-10-22",
+   "from": "montri-th/shoppingcenter@89c6bcb"
+  },
+  {
+   "key": "VL-e32cbca6413c2ea9",
+   "spriteId": "vlogo-e32cbca6413c2ea9-w",
+   "file": "assets/venue-logos.svg",
+   "sourceSHA256": "e32cbca6413c2ea9e2d752b474a88258045571e803a1ffc7013c4c87bda1a809",
+   "sourceBytes": 3902,
+   "renditionSHA256": "bd55a2fa21ad5c00341b0e12cb74c0449073a49455e94f519f9db9998f8b0f2b",
+   "renditionBytes": 2364,
+   "rendition": "scaled",
+   "mime": "image/webp",
+   "width": 160,
+   "height": 65,
+   "background": "#FFFFFF",
+   "checkedOn": "2026-10-22",
+   "from": "montri-th/shoppingcenter@89c6bcb"
+  },
+  {
+   "key": "VL-e58054ac6d586e5d",
+   "spriteId": "vlogo-e58054ac6d586e5d-s",
+   "file": "assets/venue-logos.svg",
+   "sourceSHA256": "e58054ac6d586e5d8b7817feee71405d65b1332574e8250f1a031c731f325937",
+   "sourceBytes": 7183,
+   "renditionSHA256": "e58054ac6d586e5d8b7817feee71405d65b1332574e8250f1a031c731f325937",
+   "renditionBytes": 7183,
+   "rendition": "original",
+   "mime": "image/svg+xml",
+   "width": 578.0,
+   "height": 110.7,
+   "background": "#E5E9E6",
+   "checkedOn": "2026-10-22",
+   "from": "montri-th/shoppingcenter@89c6bcb"
+  },
+  {
+   "key": "VL-e5a1daa40afc724d",
+   "spriteId": "vlogo-e5a1daa40afc724d-w",
+   "file": "assets/venue-logos.svg",
+   "sourceSHA256": "e5a1daa40afc724d11efff53ced7eb51a34367af66c03e14db8a9426d01b079c",
+   "sourceBytes": 27834,
+   "renditionSHA256": "04ff09c0c93f35dda8f5536d222ad8e7e6df3171f9eca51969728a3e45cc84cd",
+   "renditionBytes": 5200,
+   "rendition": "scaled",
+   "mime": "image/webp",
+   "width": 160,
+   "height": 137,
+   "background": "#FFFFFF",
+   "shownBox": [
+    84,
+    121,
+    637,
+    596
+   ],
+   "originalWidth": 720,
+   "originalHeight": 720,
+   "checkedOn": "2026-10-22",
+   "from": "montri-th/shoppingcenter@89c6bcb"
+  },
+  {
+   "key": "VL-e70eeac4cb1c2d24",
+   "spriteId": "vlogo-e70eeac4cb1c2d24-d",
+   "file": "assets/venue-logos.svg",
+   "sourceSHA256": "e70eeac4cb1c2d24b4116b30f32f3b93edc1c36c51299d9f8cbf828a11198c47",
+   "sourceBytes": 3324,
+   "renditionSHA256": "21727e8af4f385d17f0b09318d671fbb567d24f04f3f8064d84266b53a3e5f35",
+   "renditionBytes": 1996,
+   "rendition": "scaled",
+   "mime": "image/webp",
+   "width": 160,
+   "height": 27,
+   "background": "#182327",
+   "checkedOn": "2026-10-22",
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-ec32d46869918c89",
@@ -781,7 +1195,7 @@
    "height": 50,
    "background": "#182327",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf",
+   "from": "montri-th/shoppingcenter@89c6bcb",
    "familyKey": "BVL-ec32d46869918c89"
   },
   {
@@ -799,7 +1213,7 @@
    "background": "#182327",
    "sourcePage": "https://shoppingcenter.centralpattana.co.th/branch/central-eastville/",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-fa30b03f8494a745",
@@ -815,8 +1229,25 @@
    "height": 50,
    "background": "#182327",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf",
+   "from": "montri-th/shoppingcenter@89c6bcb",
    "familyKey": "BVL-fa30b03f8494a745"
+  },
+  {
+   "key": "VL-fe0d35ecaf8544da",
+   "spriteId": "vlogo-fe0d35ecaf8544da-d",
+   "file": "assets/venue-logos.svg",
+   "sourceSHA256": "fe0d35ecaf8544da3c45765274dff2fe5a795c1b706ff09afb4411fa14eede9e",
+   "sourceBytes": 1857,
+   "renditionSHA256": "fe0d35ecaf8544da3c45765274dff2fe5a795c1b706ff09afb4411fa14eede9e",
+   "renditionBytes": 1857,
+   "rendition": "original",
+   "mime": "image/svg+xml",
+   "width": 177.0,
+   "height": 21.0,
+   "background": "#182327",
+   "sourcePage": "https://emsphere.co.th/",
+   "checkedOn": "2026-10-22",
+   "from": "montri-th/shoppingcenter@89c6bcb"
   },
   {
    "key": "VL-ffc18a96ed5c9ca6",
@@ -832,7 +1263,7 @@
    "height": 50,
    "background": "#182327",
    "checkedOn": "2026-10-22",
-   "from": "montri-th/shoppingcenter@1dd01bf"
+   "from": "montri-th/shoppingcenter@89c6bcb"
   }
  ],
  "centers": [
@@ -851,6 +1282,27 @@
    "from": "shoppingcenter"
   },
   {
+   "id": "SC-000289",
+   "name": "เอ็มสเฟียร์",
+   "key": "VL-fe0d35ecaf8544da",
+   "role": "venue_specific",
+   "from": "shoppingcenter"
+  },
+  {
+   "id": "SC-000322",
+   "name": "ศูนย์การค้าเกทเวย์ เอกมัย",
+   "key": "VL-d024b6597fad66f5",
+   "role": "venue_specific",
+   "from": "shoppingcenter"
+  },
+  {
+   "id": "SC-000327",
+   "name": "เดอะ พรอมานาด",
+   "key": "VL-6369e2e564920e0d",
+   "role": "venue_specific",
+   "from": "shoppingcenter"
+  },
+  {
    "id": "SC-000337",
    "name": "แฟชั่นไอส์แลนด์",
    "key": "VL-7237b47ac4bd7f68",
@@ -861,6 +1313,20 @@
    "id": "SC-000401",
    "name": "เซ็นทรัล ลาดพร้าว",
    "key": "VL-912a70b5a14fb704",
+   "role": "venue_specific",
+   "from": "shoppingcenter"
+  },
+  {
+   "id": "SC-000573",
+   "name": "ฟอร์จูนทาวน์",
+   "key": "VL-e70eeac4cb1c2d24",
+   "role": "venue_specific",
+   "from": "shoppingcenter"
+  },
+  {
+   "id": "SC-000631",
+   "name": "เดอะเซอร์เคิล ราชพฤกษ์",
+   "key": "VL-c912f33c179598d8",
    "role": "venue_specific",
    "from": "shoppingcenter"
   },
@@ -907,9 +1373,51 @@
    "from": "shoppingcenter"
   },
   {
+   "id": "SC-001052",
+   "name": "พาร์ค สีลม",
+   "key": "VL-d4cd92657354d209",
+   "role": "venue_specific",
+   "from": "shoppingcenter"
+  },
+  {
+   "id": "SC-001066",
+   "name": "เซ็นทรัล พาร์ค",
+   "key": "VL-8a8cd8d752f15540",
+   "role": "venue_specific",
+   "from": "shoppingcenter"
+  },
+  {
+   "id": "SC-001069",
+   "name": "สีลมคอมเพล็กซ์",
+   "key": "VL-3777db826c685e0d",
+   "role": "venue_specific",
+   "from": "shoppingcenter"
+  },
+  {
+   "id": "SC-001109",
+   "name": "เซ็นทรัล รามอินทรา",
+   "key": "VL-8d31b8c822586880",
+   "role": "venue_specific",
+   "from": "shoppingcenter"
+  },
+  {
    "id": "SC-001164",
    "name": "เดอะมอลล์ไลฟ์สโตร์ บางแค",
    "key": "VL-4224f1181abdf19c",
+   "role": "venue_specific",
+   "from": "shoppingcenter"
+  },
+  {
+   "id": "SC-001237",
+   "name": "จามจุรีสแควร์",
+   "key": "VL-4ced966d078d65ea",
+   "role": "venue_specific",
+   "from": "shoppingcenter"
+  },
+  {
+   "id": "SC-001244",
+   "name": "สยามพารากอน",
+   "key": "VL-23d26775dffb6c50",
    "role": "venue_specific",
    "from": "shoppingcenter"
   },
@@ -925,6 +1433,27 @@
    "name": "เซ็นทรัล ชิดลม",
    "key": "VL-70d04c26cd9ea94d",
    "role": "shared_department_store_banner",
+   "from": "shoppingcenter"
+  },
+  {
+   "id": "SC-001283",
+   "name": "เซ็นทรัล เอ็มบาสซี",
+   "key": "VL-30a48c241e543d34",
+   "role": "venue_specific",
+   "from": "shoppingcenter"
+  },
+  {
+   "id": "SC-001299",
+   "name": "เอ็ม บี เค เซ็นเตอร์",
+   "key": "VL-e58054ac6d586e5d",
+   "role": "venue_specific",
+   "from": "shoppingcenter"
+  },
+  {
+   "id": "SC-001304",
+   "name": "สามย่านมิตรทาวน์",
+   "key": "VL-e32cbca6413c2ea9",
+   "role": "venue_specific",
    "from": "shoppingcenter"
   },
   {
@@ -956,6 +1485,13 @@
    "from": "shoppingcenter"
   },
   {
+   "id": "SC-001554",
+   "name": "เซ็นเตอร์วัน ช้อปปิ้ง พลาซ่า",
+   "key": "VL-88b809400ca1deec",
+   "role": "venue_specific",
+   "from": "shoppingcenter"
+  },
+  {
    "id": "SC-001664",
    "name": "เซ็นทรัล อีสต์วิลล์",
    "key": "VL-efd695c415e92556",
@@ -963,9 +1499,30 @@
    "from": "shoppingcenter"
   },
   {
+   "id": "SC-001701",
+   "name": "มาร์เก็ต เพลส วงศ์สว่าง",
+   "key": "VL-e5a1daa40afc724d",
+   "role": "venue_specific",
+   "from": "shoppingcenter"
+  },
+  {
+   "id": "SC-001765",
+   "name": "เอ็มควอเทียร์",
+   "key": "VL-9cb3ef869b85148c",
+   "role": "venue_specific",
+   "from": "shoppingcenter"
+  },
+  {
    "id": "SC-001783",
    "name": "เทอร์มินอล21 อโศก",
    "key": "VL-8e348311ce7f2c40",
+   "role": "venue_specific",
+   "from": "shoppingcenter"
+  },
+  {
+   "id": "SC-002006",
+   "name": "ไอทีสแควร์ หลักสี่",
+   "key": "VL-87829648ac540f2b",
    "role": "venue_specific",
    "from": "shoppingcenter"
   },
@@ -1026,6 +1583,20 @@
    "from": "shoppingcenter"
   },
   {
+   "id": "SC-006188",
+   "name": "เซ็นทรัล นครสวรรค์",
+   "key": "VL-2b255adc23d3247f",
+   "role": "venue_specific",
+   "from": "shoppingcenter"
+  },
+  {
+   "id": "SC-006349",
+   "name": "เดอะ คริสตัล เอสบี ราชพฤกษ์",
+   "key": "VL-4242edf7b179953d",
+   "role": "venue_specific",
+   "from": "shoppingcenter"
+  },
+  {
    "id": "SC-006353",
    "name": "เซ็นทรัล เวสต์วิลล์",
    "key": "VL-96b134a4f6fc55f6",
@@ -1047,9 +1618,23 @@
    "from": "shoppingcenter"
   },
   {
+   "id": "SC-006549",
+   "name": "เซ็นทรัล นอร์ทวิลล์",
+   "key": "VL-be23389cdc05277a",
+   "role": "venue_specific",
+   "from": "shoppingcenter"
+  },
+  {
    "id": "SC-006590",
    "name": "เดอะมอลล์ไลฟ์สโตร์ งามวงศ์วาน",
    "key": "VL-45edcb7d24732ff4",
+   "role": "venue_specific",
+   "from": "shoppingcenter"
+  },
+  {
+   "id": "SC-008039",
+   "name": "เซ็นทรัล อยุธยา",
+   "key": "VL-dd51f18280b2d679",
    "role": "venue_specific",
    "from": "shoppingcenter"
   },
@@ -1145,6 +1730,13 @@
    "from": "shoppingcenter"
   },
   {
+   "id": "SC-C0015",
+   "name": "วัน แบงค็อก (พื้นที่ค้าปลีก)",
+   "key": "VL-7dd80f34276c58b5",
+   "role": "venue_specific",
+   "from": "shoppingcenter"
+  },
+  {
    "id": "SC-C0221",
    "name": "เทอร์มินอล 21 โคราช",
    "key": "VL-acef56ffd907acfa",
@@ -1159,9 +1751,23 @@
    "from": "shoppingcenter"
   },
   {
+   "id": "SC-C0355",
+   "name": "เทอร์มินอล 21 พัทยา",
+   "key": "VL-2c74555b81bc3894",
+   "role": "venue_specific",
+   "from": "shoppingcenter"
+  },
+  {
    "id": "SC-C0450",
    "name": "เทอร์มินอล 21 พระราม 3",
    "key": "VL-baecd294f090e923",
+   "role": "venue_specific",
+   "from": "shoppingcenter"
+  },
+  {
+   "id": "SC-C0999",
+   "name": "อัลไล วิลเลจ ทาวน์ อิน ทาวน์",
+   "key": "VL-7d4863b7859f9ea9",
    "role": "venue_specific",
    "from": "shoppingcenter"
   },

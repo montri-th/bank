@@ -19,6 +19,7 @@
   "store_format": "venue_type",
   "source_type": "record_origin"
  },
+ "venueLinkReviewed": "candidate_confirmed_by_citymeter_review",
  "listed": [
   {
    "venue_type": [
@@ -176,7 +177,8 @@
    "status": "common_retail_venue_link_status",
    "ok": [
     "linked_primary_located_in_evidence",
-    "source_qualified_named_host_identity"
+    "source_qualified_named_host_identity",
+    "candidate_confirmed_by_citymeter_review"
    ]
   }
  ],
