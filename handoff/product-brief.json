@@ -2,7 +2,7 @@
   "schemaVersion": "1.3.0",
   "documentType": "product-brief",
   "productId": "citymeter-bank",
-  "productVersion": "0.2.0",
+  "productVersion": "0.2.1",
   "updatedOn": "2026-12-25",
   "language": "th-TH",
   "languages": [
@@ -13,9 +13,9 @@
   "repository": "https://github.com/montri-th/bank",
   "liveUrl": "https://montri-th.github.io/bank/",
   "citymeterPagesUrl": "https://citymeter.pages.dev/bank/",
-  "releaseTag": "20261225-r1",
+  "releaseTag": "20261225-r2",
   "delivery": {
-    "cacheTag": "?v=20261225-r1"
+    "cacheTag": "?v=20261225-r2"
   },
   "shell": {
     "name": "citymeter-shell",
@@ -60,18 +60,18 @@
     "rule": "share of distinct brands held by the three registry neighbourhoods with most brands (union, a brand counted once), per selection",
     "fixtures": {
       "areas": [
-        "CMN-TH-X75DE24017E",
         "CMN-TH-94F11619C5",
-        "CMN-TH-623DE3BEE5"
+        "CMN-TH-623DE3BEE5",
+        "CMN-TH-X75DE24017E"
       ],
       "names": [
-        "ย่านบางกะปิ (แกนการค้าลาดพร้าว)",
         "ศรีราชา–เกาะลอย",
-        "สวนหลวง ร.9"
+        "สวนหลวง ร.9",
+        "ย่านบางกะปิ (แกนการค้าลาดพร้าว)"
       ],
       "brands": 14,
       "totalBrands": 100,
-      "listings": 62,
+      "listings": 66,
       "totalListings": 7280
     },
     "camera": "city preset (pitch 56, bearing 28) framing the three, the bottom edge above the legend (pitchedPadding)"
@@ -94,11 +94,66 @@
     "notDrawn": "a shop's unit inside the mall",
     "withoutASite": "the building the mall's own point stands in"
   },
+  "venueLinks": {
+    "rule": "by venue id, only where the research register records the link as confirmed; never a candidate, never a name",
+    "listings": 869,
+    "passTheCountRule": 869,
+    "confirmedByTheReviewOfPublicTenantRosters": 612,
+    "onTheVenuesReferencePoint": 136,
+    "venues": 225
+  },
+  "changes": {
+    "from": "0.2.0",
+    "sheetReadOn": [
+      "2026-12-25",
+      "2026-12-25"
+    ],
+    "figures": {
+      "inVenue": [
+        257,
+        869
+      ],
+      "listedInVenue": [
+        257,
+        869
+      ],
+      "venues": [
+        81,
+        225
+      ],
+      "noPoint": [
+        728,
+        617
+      ],
+      "listedNoPoint": [
+        659,
+        548
+      ],
+      "venueMarks": [
+        48,
+        73
+      ],
+      "inHoods": [
+        1674,
+        1714
+      ],
+      "hoods": [
+        419,
+        420
+      ]
+    },
+    "ownPointFarFromTheVenue": 8,
+    "marks": {
+      "marginLeftOut": 15,
+      "notUsedBecauseThePictureShowsATelephoneNumber": 0
+    },
+    "byReview": 612
+  },
   "data": {
     "master": {
       "title": "CityMETER Bank Thailand — BOT Registry & Venue Research Master",
       "tab": "02_VENUES",
-      "exportSha256": "c4dee3ee20fbeda36b39ba16b640cddf163e2f826788d614d040215da140f891",
+      "exportSha256": "89a137b2164c339998e33199836605292df76f3a1b545935697a48b0f867a4f6",
       "exportedOn": "2026-12-25",
       "rows": 7280
     },
@@ -107,15 +162,15 @@
       "en": "One count per customer-serving branch or office of a bank, from the Bank of Thailand's branch list and the banks' own locators, with a province; mobile service stops, service points, representative offices and closed or temporarily closed branches are not counted."
     },
     "files": {
-      "data/shops.json": "9dbf80273c3667abb1eda4687fd44be690ce7f0ef2b56729d41abcfe87dd9d83",
-      "data/neighborhoods.geojson": "a18e42e048de664b74ca842a6f844b7f7e6723aa144cd315499fde5be3b927c7",
-      "data/provinces.geojson": "4402ac8a11e804e19785db36f01ec362dee808b31b4ed7727f065a9a6be7cf1c",
-      "data/venue-buildings.geojson": "084f2af23f6c1104c9791df41f6bb5c0728b5b98e35f1ddc26b47a145a90c6d4",
-      "data/brand-logos.json": "2c8f9263703120e0a174dc8c001b9517170c2d0b94417bd63a11c4ffe76b2827",
-      "data/venue-logos.json": "7ce2af5d95ff0fcd0136de40871dc5aad830de02eeb55cda31863a677c24fb24",
-      "assets/brand-logos.svg": "1ff9baad7899c40f8cc6a2e221c66776e4420878f20c6dd7736f3fc89c1797af",
-      "assets/venue-logos.svg": "f3a9d153241ef0d201da29118e3b93c77fb881cf45282873f07dd78436f281d2",
-      "assets/brand-logos-manifest.json": "f36b302f22b10257164e6b927e7363fdb470b9d1d8e6ca717c8dc936211157f7"
+      "data/shops.json": "fd715b60c4d712a1805d521d1ed51b5093137af4953151a45769023b51b7bb44",
+      "data/neighborhoods.geojson": "be854b471c0e5f22ad5cd0c5d32e8c165b15be8e6ddbca08fef6b42ef378b314",
+      "data/provinces.geojson": "136ca280e53e42bd6b2bf97ef927f52952c6b7e1fe2c97560d46d94c942562b4",
+      "data/venue-buildings.geojson": "6c83e1dbc5bb9b88a57f7f5f5c6313baad6007789a56b1388bf3b5751e5181c1",
+      "data/brand-logos.json": "e8018782378fdfdf0479a5461e77b7550648e81f58f1706506f1634b6272804c",
+      "data/venue-logos.json": "02f882133d1fc95ceaa8647c29827362a1098aab288e1a6116b19215e0d78daa",
+      "assets/brand-logos.svg": "cccaa8eb138b5e24da947ff9ecabd8ab37bbc01d63e2292a029f62752eafbf1e",
+      "assets/venue-logos.svg": "83079fc157c2e7c2f2a39c7e99d85c1f5104a877df3ae72b32225853cd396ba0",
+      "assets/brand-logos-manifest.json": "cc4e4854715a1eb0e478883a4ba45a41d6289a3380a0a36baf20d6db4454cb85"
     },
     "counts": {
       "records": 7280,
@@ -123,18 +178,18 @@
       "waiting": 303,
       "withProvince": 7271,
       "outOfTotals": 0,
-      "placed": 6552,
+      "placed": 6663,
       "placedBy": {
-        "own": 6528,
-        "host": 7,
-        "venue": 17
+        "own": 6520,
+        "venue": 136,
+        "host": 7
       },
       "brands": 100,
       "listedBrands": 40,
       "provinces": 77,
-      "venues": 81,
-      "neighbourhoods": 419,
-      "inNeighbourhoods": 1674,
+      "venues": 225,
+      "neighbourhoods": 420,
+      "inNeighbourhoods": 1714,
       "segments": {
         "ghb": 186,
         "baac": 970,
@@ -171,11 +226,12 @@
       "ownMark": 97,
       "markOfAnotherParty": 3,
       "notShown": {},
-      "spriteBytes": 858316
+      "marginLeftOut": 15,
+      "spriteBytes": 858702
     },
     "venues": {
-      "withMark": 48,
-      "of": 81
+      "withMark": 73,
+      "of": 225
     },
     "rights": "marks belong to their owners; collecting a file is not a trademark licence"
   },
