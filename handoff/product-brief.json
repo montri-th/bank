@@ -2,7 +2,7 @@
   "schemaVersion": "1.3.0",
   "documentType": "product-brief",
   "productId": "citymeter-bank",
-  "productVersion": "0.2.1",
+  "productVersion": "0.3.0",
   "updatedOn": "2026-12-25",
   "language": "th-TH",
   "languages": [
@@ -13,13 +13,13 @@
   "repository": "https://github.com/montri-th/bank",
   "liveUrl": "https://montri-th.github.io/bank/",
   "citymeterPagesUrl": "https://citymeter.pages.dev/bank/",
-  "releaseTag": "20261225-r2",
+  "releaseTag": "20261225-r3",
   "delivery": {
-    "cacheTag": "?v=20261225-r2"
+    "cacheTag": "?v=20261225-r3"
   },
   "shell": {
     "name": "citymeter-shell",
-    "version": "0.7.8"
+    "version": "0.8.0"
   },
   "builtFrom": {
     "repository": "https://github.com/montri-th/opticalshops",
@@ -55,9 +55,52 @@
     "outOfTotals": 0,
     "positionNotVerified": 0
   },
-  "areaMeasure": "brands; one brand's outlets when the filters leave exactly one brand (at the owner's request, release 0.2.0); an area at zero gets no map label",
+  "areaMeasure": "neighbourhoods and provinces count brands; districts and subdistricts count listings; one brand's outlets when the filters leave exactly one brand (at the owner's request, release 0.2.0); an area at zero gets no map label",
+  "areaLevels": {
+    "rule": "country › province › district › subdistrict (at the owner's request, release 0.3.0); a listing's district is the official name its row states, else the one its point stands in; its subdistrict comes from its point alone; a point in another district moves nothing",
+    "outlines": {
+      "path": "../administrativearea/data/subdistricts/<CODE>.json",
+      "from": "CityMETER · Administrative Area",
+      "districts": 928,
+      "subdistricts": 7436,
+      "read": "one province at a time, when it is opened"
+    },
+    "listings": {
+      "withProvince": 7271,
+      "withDistrict": 7185,
+      "withSubdistrict": 6604,
+      "withoutAUsablePoint": 608,
+      "pointInAnotherDistrict": 56,
+      "pointOutsideTheOutlines": 3
+    }
+  },
+  "pinBuildings": {
+    "rule": "a listing outside every linked mall shows the building its own point stands in (3 m at a wall), else the nearest within 25 m, said as not confirmed (at the owner's request, release 0.3.0)",
+    "module": "js/shell/venue-campus.js installPlaceBuildings",
+    "measured": {
+      "on": "2026-12-25",
+      "with": "CityMETER building footprints (V4); the page asks OpenStreetMap first, so a pin may read differently there",
+      "listingsOnTheirOwnPoint": 5794,
+      "noFootprintsThereToMeasure": 337,
+      "inside": 3361,
+      "nearestUpTo5m": 326,
+      "nearest5to10m": 599,
+      "nearest10to25m": 611,
+      "noneWithin25m": 560
+    }
+  },
   "firstAha": {
-    "rule": "share of distinct brands held by the three registry neighbourhoods with most brands (union, a brand counted once), per selection",
+    "opensOn": "provinces",
+    "provinces": {
+      "names": [
+        "Bangkok",
+        "Chon Buri",
+        "Chiang Mai"
+      ],
+      "listings": 2135,
+      "totalListings": 7280
+    },
+    "rule": "share of distinct brands held by the three registry neighbourhoods with most brands (union, a brand counted once), per selection; under 25 % the three provinces with most listings",
     "fixtures": {
       "areas": [
         "CMN-TH-94F11619C5",
@@ -79,7 +122,7 @@
   "venueCampus": {
     "rule": "a listing in a mall shows every building of the mall's checked site (at the owner's request, release 0.2.0)",
     "module": "js/shell/venue-campus.js",
-    "ownedBy": "the shared shell (citymeter-shell 0.7.8): never edited in one repository",
+    "ownedBy": "the shared shell (citymeter-shell 0.8.0): never edited in one repository",
     "sites": {
       "path": "../shoppingcenter/data/venue-sites.json",
       "from": "CityMETER · Shopping Center",
@@ -103,51 +146,17 @@
     "venues": 225
   },
   "changes": {
-    "from": "0.2.0",
-    "sheetReadOn": [
-      "2026-12-25",
-      "2026-12-25"
+    "from": "0.2.1",
+    "data": "every file under data/ has the bytes of release 0.2.1",
+    "added": [
+      "areaLevels",
+      "pinBuildings",
+      "the finding by province, district and subdistrict"
     ],
-    "figures": {
-      "inVenue": [
-        257,
-        869
-      ],
-      "listedInVenue": [
-        257,
-        869
-      ],
-      "venues": [
-        81,
-        225
-      ],
-      "noPoint": [
-        728,
-        617
-      ],
-      "listedNoPoint": [
-        659,
-        548
-      ],
-      "venueMarks": [
-        48,
-        73
-      ],
-      "inHoods": [
-        1674,
-        1714
-      ],
-      "hoods": [
-        419,
-        420
-      ]
-    },
-    "ownPointFarFromTheVenue": 8,
-    "marks": {
-      "marginLeftOut": 15,
-      "notUsedBecauseThePictureShowsATelephoneNumber": 0
-    },
-    "byReview": 612
+    "shell": [
+      "0.8.0",
+      "0.7.8"
+    ]
   },
   "data": {
     "master": {
