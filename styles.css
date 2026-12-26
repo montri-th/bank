@@ -563,3 +563,10 @@ td small { display: block; color: var(--text-metadata); font-size: 12px; margin-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0s !important; transition-duration: 0s !important; }
 }
+
+/* a branch: where its facts come from, and the neighbourhoods of its brand, one press away */
+.store-source, .store-areas { border-block: 1px solid var(--border-hairline); }
+.store-source > summary, .store-areas > summary { display: flex; align-items: center; min-block-size: 44px; font-size: 14px; color: var(--text-secondary); cursor: pointer; }
+.store-source > summary::before, .store-areas > summary::before { content: ""; inline-size: 7px; block-size: 7px; margin-inline: 2px 10px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: -45deg; }
+.store-source[open] > summary::before, .store-areas[open] > summary::before { rotate: 45deg; }
+.store-source > .links, .store-areas > p { padding-block-end: 12px; }

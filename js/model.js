@@ -50,25 +50,25 @@ export const VENUE_KINDS = Object.freeze({
  * the listings the register names no province for.
  */
 export const COHORTS = Object.freeze({
-  all: 'ทุกรายการในทะเบียนวิจัย',
-  listed: 'ผ่านเกณฑ์นับของชีต',
-  review: 'รอตรวจหรือไม่นับ',
+  all: 'ทุกสาขาและจุดบริการที่พบ',
+  listed: 'สาขาที่บริการลูกค้า',
+  review: 'จุดอื่นหรือรอยืนยัน',
   noprovince: 'ยังไม่ระบุจังหวัด',
 });
 export const DEFAULT_COHORT = 'all';
 
 /** Why a row is in the review cohort (scripts/build-data.py `review`: the master's own word, read into these kinds). */
 export const REVIEW_REASONS = Object.freeze({
-  no_province: 'ทะเบียนวิจัยยังไม่ระบุจังหวัด',
+  no_province: 'ยังไม่ทราบจังหวัด',
   closed: 'แหล่งระบุว่าปิดแล้ว',
-  held: 'ทะเบียนวิจัยพักไว้รอตรวจ',
-  duplicate: 'ซ้ำกับอีกรายการ ไม่นับเพิ่ม',
+  held: 'รอยืนยันข้อมูล',
+  duplicate: 'ซ้ำกับอีกสาขา ไม่นับเพิ่ม',
   nested: 'ส่วนย่อยของสถานที่ที่นับแล้ว',
-  scope: 'อยู่นอกขอบเขต หรือรอตัดสินขอบเขต',
+  scope: 'จุดบริการหรือสำนักงานที่ไม่ใช่สาขา',
   planned: 'ประกาศเปิด ยังไม่นับ',
-  historical: 'รายการในอดีต ไม่นับเป็นปัจจุบัน',
-  partner: 'จุดของพันธมิตร ไม่ใช่หน้าร้าน',
-  not_counted: 'ทะเบียนวิจัยยังไม่นับ',
+  historical: 'สาขาในอดีต ไม่นับเป็นปัจจุบัน',
+  partner: 'จุดของพันธมิตร ไม่ใช่สาขา',
+  not_counted: 'ยังไม่นับเป็นสาขา',
 });
 
 /** The choices of the “which listings” filter for these rows: the four above, then each reason that occurs. */
@@ -93,22 +93,22 @@ export const isUnverified = r => r?.placed === 'unverified';
  * legend, the lists, the charts and the first finding of a view, and each of them says which unit it counts.
  */
 export const MEASURES = Object.freeze({
-  brands: Object.freeze({id: 'brands', field: 'brands', unit: 'แบรนด์', other: 'pos', otherUnit: 'รายการ', rows: 'รายการ'}),
+  brands: Object.freeze({id: 'brands', field: 'brands', unit: 'แบรนด์', other: 'pos', otherUnit: 'สาขา', rows: 'สาขา'}),
   outlets: Object.freeze({id: 'outlets', field: 'pos', unit: 'สาขา', other: 'brands', otherUnit: 'แบรนด์', rows: 'สาขา'}),
   // The provinces of a country view whose finding is about provinces (js/area-insight.js summarizeProvinceInsight): the map and the list count what the finding counts.
-  listings: Object.freeze({id: 'listings', field: 'pos', unit: 'รายการ', other: 'brands', otherUnit: 'แบรนด์', rows: 'รายการ'}),
+  listings: Object.freeze({id: 'listings', field: 'pos', unit: 'สาขา', other: 'brands', otherUnit: 'แบรนด์', rows: 'สาขา'}),
 });
 export const measureOf = (rows = []) => (new Set(rows.filter(isAdditive).map(r => r.brand)).size === 1 ? MEASURES.outlets : MEASURES.brands);
 
 /** Evidence of a listing (02_STORES evidence_status). */
 export const EVIDENCE = Object.freeze({
-  official_source_listed: 'แหล่งทางการของแบรนด์หรือผู้ให้บริการ',
+  official_source_listed: 'เว็บหรือรายชื่อสาขาทางการของธนาคาร',
   registry_listed: 'ทะเบียนของหน่วยงานกำกับ',
   member_directory_listed: 'ทำเนียบสมาชิกของสมาคม',
   manufacturer_stockist_listed: 'รายชื่อตัวแทนของผู้ผลิต',
   host_directory_listed: 'รายชื่อร้านของศูนย์การค้า',
   partner_directory_listed: 'รายชื่อร้านค้าของพันธมิตร',
-  other_source_listed: 'แหล่งข้อมูลที่ทะเบียนวิจัยอ้าง',
+  other_source_listed: 'แหล่งข้อมูลอื่น',
   historical_source_listed: 'หลักฐานเก่า',
 });
 

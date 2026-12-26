@@ -30,21 +30,21 @@ export const APART_LABEL = 'ไม่รวมในยอดพื้นที�
 export function describeGeometry(row = {}) {
   const role = text(row.geometryRole), placed = text(row.placed), status = text(row.geometryStatus);
   if (!hasPoint(row)) {
-    const why = /held|conflict|quarantin|reject/.test(status) ? 'ทะเบียนวิจัยพักจุดนี้ไว้ จึงไม่แสดง' : /viewport/.test(status) ? 'แหล่งให้แค่กึ่งกลางหน้าแผนที่ ไม่ใช่จุดร้าน'
+    const why = /held|conflict|quarantin|reject/.test(status) ? 'พิกัดที่ได้ยังไม่น่าเชื่อถือ จึงไม่แสดง' : /viewport/.test(status) ? 'แหล่งให้แค่กึ่งกลางหน้าแผนที่ ไม่ใช่ที่ตั้งสาขา'
       : 'ยังไม่มีจุดที่ใช้ได้';
-    return {level: 'none', label: 'ยังไม่มีพิกัด', note: `${why} · รายการยังอยู่ในตารางและจำนวนของจังหวัด`};
+    return {level: 'none', label: 'ยังไม่มีพิกัด', note: `${why} · สาขายังอยู่ในตารางและจำนวนของจังหวัด`};
   }
-  if (placed === 'unverified') return {level: 'unverified', label: UNVERIFIED_LABEL, note: 'ทะเบียนวิจัยบันทึกจุดนี้ไว้ แต่ยังไม่ได้เลือกหรือตรวจ'};
-  if (placed === 'venue') return {level: 'venue', label: 'จุดอ้างอิงของสถานที่ที่รายการระบุ', note: 'ใช้จุดของศูนย์หรือสถานที่ ไม่ใช่ตำแหน่งร้านหรือทางเข้า'};
-  if (placed === 'host' || /host_complex|host_building|landlord_indoor/.test(role)) return {level: 'host', label: 'จุดอ้างอิงของสถานที่ที่ตั้ง', note: 'ไม่ใช่ประตูร้านหรือชั้นที่ตั้ง'};
+  if (placed === 'unverified') return {level: 'unverified', label: UNVERIFIED_LABEL, note: 'ได้พิกัดจากแหล่งข้อมูล แต่ยังไม่ได้ตรวจซ้ำ'};
+  if (placed === 'venue') return {level: 'venue', label: 'พิกัดกลางของศูนย์หรือสถานที่', note: 'เป็นจุดกลางของศูนย์ ไม่ใช่ตำแหน่งสาขาหรือทางเข้า'};
+  if (placed === 'host' || /host_complex|host_building|landlord_indoor/.test(role)) return {level: 'host', label: 'พิกัดกลางของอาคารที่ตั้ง', note: 'ไม่ใช่ประตูสาขาหรือชั้นที่ตั้ง'};
   if (/^official_retailer_locator_point$|retailer_published|official_locator/.test(role)) {
-    return {level: 'official', label: 'จุดร้านจากแหล่งทางการของร้าน', note: /unverified_precision/.test(role) ? 'ความละเอียดของจุดยังไม่ยืนยัน' : 'ตำแหน่งตามที่ร้านเผยแพร่ ยังไม่ได้ลงพื้นที่'};
+    return {level: 'official', label: 'พิกัดที่ธนาคารเผยแพร่', note: /unverified_precision/.test(role) ? 'ความละเอียดของจุดยังไม่ยืนยัน' : 'ตำแหน่งตามที่ธนาคารเผยแพร่ ยังไม่ได้ลงพื้นที่'};
   }
-  if (/association|contact_point|contact_location/.test(role)) return {level: 'provider', label: 'จุดติดต่อตามทำเนียบสมาชิก', note: 'ยังไม่ยืนยันว่าเป็นหน้าร้าน'};
-  if (/^osm_|openstreetmap/.test(role)) return {level: 'provider', label: 'จุดสถานที่จาก OpenStreetMap', note: 'ชื่อตรงกับรายการ ไม่ใช่ทางเข้า'};
-  if (/manufacturer/.test(role)) return {level: 'official', label: 'จุดร้านตามรายชื่อผู้ผลิต', note: 'ตำแหน่งตามที่ผู้ผลิตเผยแพร่ ยังไม่ได้ลงพื้นที่'};
-  if (/google|provider|source_map/.test(role)) return {level: 'provider', label: 'จุดร้านจากแผนที่ออนไลน์ที่แหล่งอ้างถึง', note: 'ชื่อและที่อยู่ตรงกับรายการ ยังไม่ได้ลงพื้นที่'};
-  return {level: 'provider', label: 'จุดร้านตามแหล่งข้อมูล', note: 'ยังไม่ได้ลงพื้นที่'};
+  if (/association|contact_point|contact_location/.test(role)) return {level: 'provider', label: 'จุดติดต่อตามทำเนียบสมาชิก', note: 'ยังไม่ยืนยันว่าเป็นสาขา'};
+  if (/^osm_|openstreetmap/.test(role)) return {level: 'provider', label: 'จุดสถานที่จาก OpenStreetMap', note: 'ชื่อตรงกับสาขานี้ ไม่ใช่ทางเข้า'};
+  if (/manufacturer/.test(role)) return {level: 'official', label: 'พิกัดตามรายชื่อผู้ผลิต', note: 'ตำแหน่งตามที่ผู้ผลิตเผยแพร่ ยังไม่ได้ลงพื้นที่'};
+  if (/google|provider|source_map/.test(role)) return {level: 'provider', label: 'พิกัดจากแผนที่ออนไลน์ที่ธนาคารลิงก์ไว้', note: 'ชื่อและที่อยู่ตรงกับสาขานี้ ยังไม่ได้ลงพื้นที่'};
+  return {level: 'provider', label: 'พิกัดจากแหล่งข้อมูล', note: 'ยังไม่ได้ลงพื้นที่'};
 }
 
 /** What the source says about the shop itself, when it says more than “a source lists it”. */
@@ -53,7 +53,7 @@ const SOURCE_STATES = Object.freeze({
   temporarily_closed: 'แหล่งระบุว่าปิดชั่วคราว',
   announced_not_open: 'แหล่งประกาศว่าจะเปิด ยังไม่ยืนยันว่าเปิดแล้ว',
   historical_current_status_unresolved: 'หลักฐานเก่า ยังไม่พบหลักฐานปัจจุบัน',
-  source_listed_temporary_format_dates_unconfirmed: 'แหล่งระบุว่าเป็นร้านชั่วคราว วันที่ยังไม่ยืนยัน',
+  source_listed_temporary_format_dates_unconfirmed: 'แหล่งระบุว่าเป็นสาขาชั่วคราว วันที่ยังไม่ยืนยัน',
 });
 
 /**
@@ -64,12 +64,12 @@ const SOURCE_STATES = Object.freeze({
 export function describeStatus(row = {}) {
   const state = SOURCE_STATES[row.status] || '', apart = !isAdditive(row);
   if (row.cohort !== 'review') {
-    return {tone: 'listed', label: 'ผ่านเกณฑ์นับ', reason: '', state, counted: true, apart,
-      detail: `${EVIDENCE[row.evidence] || 'แหล่งข้อมูล'}ยังระบุรายการนี้ · ยังไม่ได้ลงพื้นที่`};
+    return {tone: 'listed', label: 'สาขาที่บริการลูกค้า', reason: '', state, counted: true, apart,
+      detail: `${EVIDENCE[row.evidence] || 'แหล่งข้อมูล'}ยังระบุสาขานี้ · ยังไม่ได้ลงพื้นที่`};
   }
-  const reason = REVIEW_REASONS[row.review] || 'ทะเบียนวิจัยยังไม่นับ';
+  const reason = REVIEW_REASONS[row.review] || 'ยังไม่นับเป็นสาขา';
   const closed = isClosed(row) || row.review === 'closed';
-  const label = row.review === 'duplicate' ? 'รายการซ้ำ' : row.review === 'nested' ? 'ส่วนย่อย' : closed ? 'ปิดถาวร' : 'รอตรวจ';
+  const label = row.review === 'duplicate' ? 'สาขาซ้ำ' : row.review === 'nested' ? 'ส่วนย่อย' : closed ? 'ปิดถาวร' : 'รอตรวจ';
   // The reason already says it for a closed, an announced and a past listing.
   return {tone: closed ? 'closed' : 'pending', label, reason, state: ['closed', 'planned', 'historical'].includes(row.review) ? '' : state, counted: false, apart, detail: reason};
 }

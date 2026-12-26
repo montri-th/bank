@@ -82,6 +82,7 @@ import {createCodec, createNavigator} from './shell/url.js';
 import {guardRetainedTiles, mapBudget, budgetPixelRatio, reloadOnContextLoss} from './shell/maplibre-guard.js';
 import {pageTitle} from './shell/title.js';
 import {createMarket} from './shell/market.js';
+import {createBrief} from './market-brief.js';
 import {pageFreshness} from './shell/fresh-line.js';
 import {LOOK} from './look.js';
 
@@ -169,7 +170,7 @@ const placesOf = code => { if (!state.places.has(code)) state.places.set(code, p
 /** The areas on view: the districts of the chosen province, or the subdistricts of `district`; null where another view is open. */
 function levelOf(district = state.area.district) {
   const province = selectedProvinceCode();
-  return levelState() === 'ready' ? buildLevel(state.scopeRows, {store: state.subareas, places: placesOf(province), province, district, unit: state.measure.rows}) : null;
+  return levelState() === 'ready' ? buildLevel(state.scopeRows, {store: state.subareas, places: placesOf(province), province, district, unit: state.measure.rows, one: oneBrand()}) : null;
 }
 /** What the panel, the card and the title say of the open area. */
 function areaProfile() {
@@ -296,7 +297,7 @@ function update({fit = false} = {}) {
   drawChart();
   renderTable();
   saveURL();
-  announce(`พบ ${num(s.records)} รายการ ${num(s.brands)} แบรนด์`);
+  announce(`พบ ${num(s.records)} สาขา ${num(s.brands)} แบรนด์`);
 }
 
 /** Focused rows get full detail; the rest of the scope becomes quiet context dots. */
@@ -410,6 +411,8 @@ function trendCtx() {
 /* ---------- panel ---------- */
 // Reading the market (shared shell, js/shell/market.js): the area on screen, or the whole country without one, or the shop that is open.
 const market = createMarket({fetchJSON, dataset: 'bank'});
+// …and said as pictures first (js/market-brief.js): a card a finding, its sentence one press away.
+const brief = createBrief(market);
 /** The leading brands are counted over every listing that enters the page’s totals there, whatever the filters say: so is the section’s own count. */
 function marketView() {
   const {mode, id} = state.panel, r = mode === 'store' && rowById(id), open = mode === 'area' && openArea();
@@ -454,6 +457,7 @@ function renderPanel(summary = summarize(state.rows, state.data.centers)) {
   else $('map-aha').hidden = true;
   view.innerHTML = html;
   market.mount(view, marketView(), {fold: '#ctx-trend'});
+  brief.after(view, marketView());
   view.dataset.mode = mode;
   syncBuildingLine();
   const key = `${mode}:${state.panel.id}:${state.panel.venue}:${$('province').value}`;
@@ -561,8 +565,9 @@ function selectStore(id, {fly = true, showPopup = false, fromPin = false} = {}) 
       p.textContent = r.name || r.venue;
       const status = describeStatus(r), s = document.createElement('p');
       s.className = 'small';
-      s.textContent = [status.label, isUnverified(r) ? UNVERIFIED_LABEL : ''].filter(Boolean).join(' · ');
-      wrap.append(h, p, s);
+      // A branch that serves customers needs no word for it: only what the reader must know is said.
+      s.textContent = [status.counted ? '' : status.label, isUnverified(r) ? UNVERIFIED_LABEL : ''].filter(Boolean).join(' · ');
+      wrap.append(h, p, ...(s.textContent ? [s] : []));
       state.popup = new maplibregl.Popup({maxWidth: '280px', offset: 14, closeButton: true}).setLngLat([r.longitude, r.latitude]).setDOMContent(wrap).addTo(state.map);
     }
   }
@@ -759,10 +764,10 @@ function renderTable() {
       <td>${area ? esc(area.properties.name) : `<span class="hint">${hasPoint(r) ? 'นอกย่าน' : 'ไม่มีพิกัด'}</span>`}</td>
       <td>${statusPill(status)}${statusNotes(status).map(n => `<small>${esc(n)}</small>`).join('')}</td>
       <td><small class="data-number">${hasPoint(r) ? r.latitude.toFixed(5) + ', ' + r.longitude.toFixed(5) : 'ไม่มีพิกัด'}</small>${isUnverified(r) ? `<small>${esc(UNVERIFIED_LABEL)}</small>` : ''}</td>
-      <td><div class="links">${sourceLink(r, 'source', 'รายการ', {brief: true})}${sourceLink(r, 'statusSource', 'สถานะ', {brief: true})}${sourceLink(r, 'coordinateSource', 'พิกัด', {brief: true})}</div></td></tr>`;
-  }).join('') || '<tr><td colspan="6">ไม่พบรายการตามตัวกรอง</td></tr>';
+      <td><div class="links">${sourceLink(r, 'source', 'รายชื่อสาขา', {brief: true})}${sourceLink(r, 'statusSource', 'สถานะ', {brief: true})}${sourceLink(r, 'coordinateSource', 'พิกัด', {brief: true})}</div></td></tr>`;
+  }).join('') || '<tr><td colspan="6">ไม่พบสาขาตามตัวกรอง</td></tr>';
   $('apart-note').hidden = !state.rows.some(r => !isAdditive(r));
-  $('page-label').textContent = state.rows.length ? `${num(start + 1)}–${num(Math.min(start + pageSize, state.rows.length))} / ${num(state.rows.length)}` : '0 รายการ';
+  $('page-label').textContent = state.rows.length ? `${num(start + 1)}–${num(Math.min(start + pageSize, state.rows.length))} / ${num(state.rows.length)}` : '0 สาขา';
   $('prev-page').disabled = state.page === 0;
   $('next-page').disabled = start + pageSize >= state.rows.length;
   for (const b of $('result-rows').querySelectorAll('[data-id]')) b.onclick = () => { selectStore(b.dataset.id); $('panel').scrollTop = 0; };
@@ -1243,7 +1248,7 @@ function initMap() {
       onSelect: r => selectStore(r.id, {fly: false, showPopup: true, fromPin: true}),
       onLayout: stats => {
         // One number for the reader; how many marks and context dots were placed is in the overlay's data attributes (js/pins.js).
-        const text = `${num(stats.visiblePins)} รายการบนแผนที่`;
+        const text = `${num(stats.visiblePins)} สาขาบนแผนที่`;
         if (state.statusText !== text) { $('map-status').textContent = text; state.statusText = text; }
       },
     });
@@ -1471,7 +1476,7 @@ function wireEvents() {
 const PARTIAL = {
   'data/provinces.geojson': ['กรอบจังหวัด', 'แผนที่ไม่แสดงขอบจังหวัด', 'Province outlines', 'The map shows no province outlines'],
   'basemap': ['แผนที่ฐาน', 'ถนน แหล่งน้ำ และอาคารพื้นหลังอาจไม่แสดง ข้อมูลในแผงและตารางยังใช้ได้', 'Basemap', 'Roads, water and background buildings may be missing; the panel and the table still work'],
-  'trend': ['กราฟบริบทของพื้นที่', 'ไม่แสดงกราฟบริบทของพื้นที่ ตัวเลขร้านและแผนที่ยังใช้ได้', 'Area context chart', 'The area context chart is not shown; the shop figures and the map still work'],
+  'trend': ['กราฟบริบทของพื้นที่', 'ไม่แสดงกราฟบริบทของพื้นที่ ตัวเลขสาขาและแผนที่ยังใช้ได้', 'Area context chart', 'The area context chart is not shown; the shop figures and the map still work'],
   'data/brand-logos.json': ['โลโก้แบรนด์', 'แสดงชื่อแทนโลโก้', 'Brand logos', 'Names are shown instead of logos'],
   'data/venue-logos.json': ['โลโก้สถานที่', 'แสดงชื่อแทนโลโก้', 'Venue logos', 'Names are shown instead of logos'],
   'data/venue-buildings.geojson': ['อาคารของสถานที่', 'สถานที่ไม่แสดงเป็นอาคารบนแผนที่', 'Venue buildings', 'Venues are not drawn as buildings on the map'],

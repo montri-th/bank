@@ -123,15 +123,15 @@ test('a duplicate or a part is shown beside the listing it belongs to, with its 
   const parent = buildStoreDetail(rows[0], {rows, all: rows}), child = buildStoreDetail(rows[4], {rows: [], all: rows});
   assert.deepEqual(parent.parts.map(r => r.id), ['e']);
   assert.equal(child.parent.id, 'a', 'the parent is found whatever the filter');
-  assert.match(renderStore(child), /รายการหลักของรายการนี้/);
+  assert.match(renderStore(child), /สาขาหลักของสาขานี้/);
 });
 
 test('every listing says its status: it passes the count rule, or it waits with the reason', () => {
   for (const r of data.rows) {
     const s = describeStatus(r);
     assert.equal(s.counted, r.cohort === 'listed', r.id);
-    if (s.counted) { assert.equal(s.label, 'ผ่านเกณฑ์นับ'); assert.equal(s.reason, ''); }
-    else { assert.ok(['รอตรวจ', 'รายการซ้ำ', 'ส่วนย่อย', 'ปิดถาวร'].includes(s.label), `${r.id} ${s.label}`); assert.equal(s.reason, REVIEW_REASONS[r.review], r.id); }
+    if (s.counted) { assert.equal(s.label, 'สาขาที่บริการลูกค้า'); assert.equal(s.reason, ''); }
+    else { assert.ok(['รอตรวจ', 'สาขาซ้ำ', 'ส่วนย่อย', 'ปิดถาวร'].includes(s.label), `${r.id} ${s.label}`); assert.equal(s.reason, REVIEW_REASONS[r.review], r.id); }
     assert.equal(s.apart, !isAdditive(r));
     assert.doesNotMatch(`${s.label} ${s.reason} ${s.state}`, /เปิดอยู่|เปิดให้บริการ|ยืนยันแล้ว|ทางการว่าเปิด/, `${r.id}: never read as open or confirmed`);
   }
@@ -140,11 +140,11 @@ test('every listing says its status: it passes the count rule, or it waits with 
 test('the headline gives both numbers in the register\'s own unit, and no wording reads as a census', () => {
   const line = registerLine(summarize(data.rows, []));
   const format = n => new Intl.NumberFormat('th-TH', {maximumFractionDigits: 0}).format(n);
-  assert.ok(line.includes(`${format(data.meta.records)}</strong> <span>รายการในทะเบียนวิจัย`), 'N listings in the research register');
-  assert.ok(line.includes(`${format(data.meta.listed)}</span> <span>ผ่านเกณฑ์นับของชีต`), 'M of them pass the sheet\'s count rule');
+  assert.ok(line.includes(`${format(data.meta.records)}</strong> <span>สาขาและจุดบริการที่พบ`), 'N listings in the research register');
+  assert.ok(line.includes(`${format(data.meta.listed)}</span> <span>สาขาที่บริการลูกค้า`), 'M of them pass the sheet\'s count rule');
   const html = read('index.html');
   const description = html.match(/<meta name="description" content="([^"]*)"/)[1];
-  assert.match(description, /ในทะเบียนวิจัย/);
+  assert.match(description, /ที่ CityMETER พบ/);
   assert.doesNotMatch(description.replace('3 มิติ', ''), /\d/, 'no count in the description');
   const text = renderOverview({insight: {areas: [], brands: 0, totalBrands: 0, share: 0, pos: 0, totalPos: 0}, overview: {ranking: [], areaCount: 0, outsidePos: 0, mostExclusive: null}, summary: summarize(data.rows, []), asOf: data.meta.asOf, readOn: data.meta.readOn});
   assert.match(text, /อ่านชีต \d+ \S+ \d{4}/, 'the page states the day the sheet was read');
@@ -159,7 +159,7 @@ test('a point the register has not selected or checked carries the unverified cu
     assert.equal(describeGeometry(r).label, UNVERIFIED_LABEL, r.id);
   }
   for (const r of data.rows.filter(x => hasPoint(x) && !isUnverified(x))) assert.ok(!pinWords(r).includes(UNVERIFIED_LABEL), r.id);
-  for (const r of data.rows.filter(x => x.placed === 'venue')) assert.match(describeGeometry(r).label, /^จุดอ้างอิง/, r.id);
+  for (const r of data.rows.filter(x => x.placed === 'venue')) assert.match(describeGeometry(r).label, /^พิกัดกลาง/, r.id);
   assert.match(renderStore(buildStoreDetail(rows[2], {rows, all: rows})), new RegExp(UNVERIFIED_LABEL));
   const css = read('styles.css');
   assert.match(css, /\.store-pin\.is-unverified \.pin-dot \{[^}]*border: 2px solid var\(--pin-fill\)/, 'a hollow ring in the group\'s own colour');
@@ -197,7 +197,7 @@ test('a listing stands in a venue only by a confirmed link, and then nothing abo
 
 test('a withheld source link shows the site and the reason, never a dead link', () => {
   const html = sourceLink({sourceSite: 'example.org', sourceWithheld: 'telephone'}, 'source', 'หลักฐาน');
-  assert.match(html, /example\.org/); assert.match(html, /ชื่อเว็บไซต์ของแหล่งที่ทะเบียนอ้าง/); assert.match(html, /ไม่แสดงลิงก์ เพราะที่อยู่ของหน้านั้นมีข้อมูลติดต่อ/);
+  assert.match(html, /example\.org/); assert.match(html, /ชื่อเว็บไซต์ของแหล่งข้อมูล/); assert.match(html, /ไม่แสดงลิงก์ เพราะที่อยู่ของหน้านั้นมีข้อมูลติดต่อ/);
   assert.doesNotMatch(html, /<a /);
   assert.match(sourceLink({source: 'https://example.org/x'}, 'source', 'หลักฐาน'), /<a [^>]*href="https:\/\/example\.org\/x"/);
   assert.equal(sourceLink({}, 'source', 'หลักฐาน'), '');

@@ -119,9 +119,9 @@ export function renderInsightChart({elementId, view = 'centers', rows = [], segm
   const select = typeof onSelect === 'function' ? onSelect : () => {};
   element.replaceChildren();
   if (theme) element.dataset.chartTheme = theme;
-  const labels = {centers: `ย่านเรียงตามจำนวน${measure.unit}`, mix: 'กลุ่มร้านในแต่ละย่าน', compare: 'แบรนด์เฉพาะย่านและแบรนด์ที่พบร่วมกัน'};
+  const labels = {centers: `ย่านเรียงตามจำนวน${measure.unit}`, mix: 'ประเภทธนาคารในแต่ละย่าน', compare: 'แบรนด์เฉพาะย่านและแบรนด์ที่พบร่วมกัน'};
   element.setAttribute('aria-label', labels[view] || labels.centers);
-  if (!Array.isArray(rows) || !rows.length) { empty(element, 'ไม่พบรายการตามตัวกรอง'); return () => element.replaceChildren(); }
+  if (!Array.isArray(rows) || !rows.length) { empty(element, 'ไม่พบสาขาตามตัวกรอง'); return () => element.replaceChildren(); }
   const model = buildNeighborhoodChartModel(rows, neighborhoods, segments);
   if (view === 'compare' && measure.id === 'outlets') { empty(element, 'มุมมองนี้เทียบหลายแบรนด์ ตอนนี้ตัวกรองเหลือแบรนด์เดียว'); return () => element.replaceChildren(); }
   if (view === 'compare' && model.areaCount < 2) { empty(element, 'เลือกอย่างน้อย 2 ย่านเพื่อเปรียบเทียบ', 'ดูทุกย่าน', () => select({type: 'resetAreas'})); return () => element.replaceChildren(); }

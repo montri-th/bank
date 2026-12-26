@@ -129,15 +129,15 @@ test('one listing left: the finding names its place — the venue when there is 
   const words = r => outletSentence(summarizeOutletInsight([r], neighborhoods));
   assert.equal(words(row('Mall One', 'Phuket')), 'สาขาเดียวในตัวกรองนี้อยู่ที่ Mall One · ภูเก็ต');
   assert.equal(words(row('', 'Phuket')), 'สาขาเดียวในตัวกรองนี้อยู่ใน ภูเก็ต');
-  assert.equal(words(row('', '')), 'สาขาเดียวในตัวกรองนี้ · ทะเบียนวิจัยยังไม่ระบุจังหวัด');
-  assert.equal(words(row('Mall One', '')), 'สาขาเดียวในตัวกรองนี้อยู่ที่ Mall One · ทะเบียนวิจัยยังไม่ระบุจังหวัด');
+  assert.equal(words(row('', '')), 'สาขาเดียวในตัวกรองนี้ · ยังไม่ทราบจังหวัด');
+  assert.equal(words(row('Mall One', '')), 'สาขาเดียวในตัวกรองนี้อยู่ที่ Mall One · ยังไม่ทราบจังหวัด');
   const singles = [...byBrand.values()].filter(list => list.length === 1).map(([r]) => r);
   const picks = [singles.find(r => r.venue), singles.find(r => !r.venue && r.province), singles.find(r => !r.province)].filter(Boolean);
   for (const r of picks.length ? picks : [data.rows.find(isAdditive)]) {
     const v = overview([r]), finding = v.html.slice(0, v.html.indexOf('</section>', v.html.indexOf('is-outlets'))).replace(/<[^>]+>/g, ' ');
     assert.equal(v.outlets.kind, 'one');
     assert.doesNotMatch(finding, /%|\d จาก \d/, r.id);
-    const place = r.venue || provinceByName(r.province)?.th || 'ทะเบียนวิจัยยังไม่ระบุจังหวัด';
+    const place = r.venue || provinceByName(r.province)?.th || 'ยังไม่ทราบจังหวัด';
     assert.ok(finding.includes(place.replace(/&/g, '&amp;').replace(/'/g, '&#39;')), `${r.id}: ${place}`);
     assert.ok(v.html.includes(`data-action="select-store" data-id="${r.id}"`), 'and the listing opens from it');
   }
@@ -152,13 +152,13 @@ test('the labels change from provinces to neighbourhoods where the colours and t
 });
 
 test('the line under the legend carries one number: the listings on the map', () => {
-  assert.match(app, /const text = `\$\{num\(stats\.visiblePins\)\} รายการบนแผนที่`;/);
+  assert.match(app, /const text = `\$\{num\(stats\.visiblePins\)\} สาขาบนแผนที่`;/);
   assert.doesNotMatch(app, /โลโก้ \$\{num\(stats/, 'no count of marks: “0/250” reads as if there were none');
   assert.match(readFileSync(new URL('../js/pins.js', import.meta.url), 'utf8'), /visibleLogos: String\(labels\.size\)/, 'it stays in the overlay\'s data attributes');
 });
 
 test('the words for both units are there in Thai and English', () => {
-  for (const [th, en] of [['จังหวัด · จำนวนแบรนด์', 'Provinces · brands'], ['จังหวัด · จำนวนสาขา', 'Provinces · outlets'], ['ย่าน · จำนวนแบรนด์', 'Neighbourhoods · brands'], ['ย่าน · จำนวนสาขา', 'Neighbourhoods · outlets']]) {
+  for (const [th, en] of [['จังหวัด · จำนวนแบรนด์', 'Provinces · brands'], ['จังหวัด · จำนวนสาขา', 'Provinces · branches'], ['ย่าน · จำนวนแบรนด์', 'Neighbourhoods · brands'], ['ย่าน · จำนวนสาขา', 'Neighbourhoods · branches']]) {
     assert.equal(DEMO_EN.exact[th], en);
   }
 });

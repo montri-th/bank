@@ -2,6 +2,14 @@
 
 Newest first. Figures are listings in the research register on the day it was read, not a count of every shop in Thailand.
 
+## 0.4.0 — 2026-12-26
+
+- The market is said in pictures first, at the owner's request: one card a finding (`js/market-brief.js`, `market-brief.css`) — its number, a few words and one small chart: a pin on the 41-sample scale of its peers, a line of the measured years with a broken one for the projection, the range of similar areas, columns by price or by day, a share. A card opens on its sentence, the comparison in numbers and the way to that part of the section. The rivals have a card of their own when no finding is about them. The analysis is unchanged: it is the shell's (`js/shell/market.js`).
+- In the section under it, the people and places around a branch stand on the same scale, each row opening its own demo; the lines about sources and counting are folded, a press away. “มากกว่าเพียง 35%” reads “น้อยกว่า 65%”.
+- No word of the research register on the page: a branch that serves customers carries no status, and the page says สาขา, ประเภทธนาคาร, อาคารที่ตั้งสาขา, พิกัดที่ธนาคารเผยแพร่. What the reader must know (closed, to be confirmed, a duplicate, a position not verified) is still said, with its reason.
+- A branch opens with its place, its building and its area; where the facts come from, and the neighbourhoods of its brand, open on a press.
+- No data file changes: every figure is that of release 0.3.5. The shared shell stays citymeter-shell 0.10.0.
+
 ## 0.3.5 — 2026-12-26
 
 - Open any province, district, subdistrict, shopping centre, neighbourhood or shop and read its market in one section: who is there, the price level, how many shops of the same kind there are, the hours likely to be busy, and how many people it gains or loses by 2030, with the opportunities, obstacles and risks.
