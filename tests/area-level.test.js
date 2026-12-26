@@ -32,7 +32,7 @@ const segment = data.rows[0].segment;
 let k = 0;
 const row = (brand, i, district = '', more = {}) => ({id: `r${++k}`, brand, brandId: brand, name: `${brand} ${k}`, venue: '', mallId: '', province: 'Bangkok', district, segment, cohort: 'listed', placed: i == null ? '' : 'own', ...(i == null ? {} : {longitude: 100.505 + i * 0.01, latitude: 13.705}), ...more});
 /** Bangkok under the filters: `rows`, the open district. */
-const scene = async (rows, district = '', unit = 'รายการ') => { const store = await outlines(), places = placeListings(rows, store, 'BKK'); return {store, places, rows, level: buildLevel(rows, {store, places, province: 'BKK', district, unit}), over: buildLevel(rows, {store, places, province: 'BKK', unit})}; };
+const scene = async (rows, district = '', one = false) => { const store = await outlines(), places = placeListings(rows, store, 'BKK'); return {store, places, rows, level: buildLevel(rows, {store, places, province: 'BKK', district, one}), over: buildLevel(rows, {store, places, province: 'BKK', one})}; };
 const profileOf = (s, code) => buildAreaProfile({area: s.store.find(code), rows: s.rows, places: s.places, level: s.level, overProvince: s.over});
 
 test('a district is read from its official name only: Thai, English, with or without its word, and “เมือง” for the capital', () => {
@@ -56,7 +56,7 @@ test('a level counts listings that enter totals, and every one of them is in an 
   const rows = [row('A', 0), row('A', 0, '', {nonAdditive: true}), row('B', 1), row('B', 2), row('C', null)], {level, over, places} = await scene(rows, '1039');
   assert.deepEqual([over.total, over.n('1039'), over.n('1047'), over.lost], [4, 2, 1, 1]);
   for (const l of [level, over]) assert.equal([...l.counts.values()].reduce((a, b) => a + b, 0) + l.lost, l.total);
-  assert.equal(over.classes.unit, 'รายการ'); assert.ok(over.colorOf('1039') && over.colorOf('1039') !== over.colorOf('1047'));
+  assert.equal(over.classes.unit, 'สาขา'); assert.ok(over.colorOf('1039') && over.colorOf('1039') !== over.colorOf('1047'));
   assert.equal(listingsIn(rows, places, '1039').length, 3, 'a duplicate is shown, and not counted');
   assert.equal(buildLevel([], {store: createSubareaStore({fetchJSON: async () => FILE}), places: new Map(), province: 'BKK'}), null, 'no outlines, no level');
 });
@@ -69,21 +69,21 @@ test('the register’s own listings: every row of a province is in exactly one p
 
 test('the first finding: where the listings gather, never cut inside a tie; a fraction under ten; what is lost is said', async () => {
   const many = (brand, i, n) => Array.from({length: n}, () => row(brand, i));
-  const at = async (rows, d = '1039', unit) => { const s = await scene(rows, d, unit); return {f: levelFinding(s.level), th: levelWords(s.level), en: levelWords(s.level, 'en')}; };
+  const at = async (rows, d = '1039', one) => { const s = await scene(rows, d, one); return {f: levelFinding(s.level), th: levelWords(s.level), en: levelWords(s.level, 'en')}; };
   const lead = await at([...many('A', 0, 9), ...many('B', 1, 3)]);
   assert.equal(lead.f.kind, 'lead'); assert.deepEqual([lead.th.number, lead.th.areas.map(a => [a.short, a.n])], ['75%', [['คลองเตยเหนือ', 9]]]);
-  assert.equal(lead.th.text, `ของ${DATASET.nounTh}ที่พบในเขตวัฒนาอยู่ในแขวงเดียว`); assert.equal(lead.th.under, '9 จาก 12 รายการ');
-  assert.equal(lead.en.text, `of the ${DATASET.nounEn} found in Vadhana are in one subdistrict`); assert.equal(lead.en.under, '9 of 12 listings');
+  assert.equal(lead.th.text, `ของ${DATASET.nounTh}ที่พบในเขตวัฒนาอยู่ในแขวงเดียว`); assert.equal(lead.th.under, '9 จาก 12 สาขา');
+  assert.equal(lead.en.text, `of the ${DATASET.nounEn} found in Vadhana are in one subdistrict`); assert.equal(lead.en.under, '9 of 12 branches');
   const few = await at([...many('A', 0, 3), ...many('B', 1, 1)]);
-  assert.deepEqual([few.th.number, few.th.text, few.en.number], ['3 จาก 4', 'รายการในเขตวัฒนาอยู่ในแขวงเดียว', '3 of 4']); assert.ok(few.f.total < SHARE_MIN);
+  assert.deepEqual([few.th.number, few.th.text, few.en.number], ['3 จาก 4', 'สาขาในเขตวัฒนาอยู่ในแขวงเดียว', '3 of 4']); assert.ok(few.f.total < SHARE_MIN);
   const both = await at([...many('A', 0, 2), ...many('B', 1, 2)]);
-  assert.deepEqual([both.f.kind, both.th.number, both.th.text], ['lead', '4', 'รายการในเขตวัฒนาทั้งหมดอยู่ใน 2 แขวง'], 'two equal areas are named together');
+  assert.deepEqual([both.f.kind, both.th.number, both.th.text], ['lead', '4', 'สาขาในเขตวัฒนาทั้งหมดอยู่ใน 2 แขวง'], 'two equal areas are named together');
   const lost = await at([row('A', null, 'วัฒนา'), row('B', 3, 'วัฒนา')]);
-  assert.deepEqual([lost.f.kind, lost.th.number, lost.th.text], ['lost', '2', 'รายการในเขตวัฒนายังไม่ระบุแขวง']);
+  assert.deepEqual([lost.f.kind, lost.th.number, lost.th.text], ['lost', '2', 'สาขาในเขตวัฒนายังไม่ระบุแขวง']);
   const none = await at([row('A', 2)]);
-  assert.deepEqual([none.f.kind, none.th.text], ['none', 'ไม่พบรายการในเขตวัฒนาตามตัวกรองนี้']);
-  const outlets = await at([...many('A', 0, 9), ...many('A', 1, 3)], '1039', 'สาขา');
-  assert.equal(outlets.th.text, 'ของสาขาที่พบในเขตวัฒนาอยู่ในแขวงเดียว'); assert.match(outlets.en.text, /^of the outlets found/);
+  assert.deepEqual([none.f.kind, none.th.text], ['none', 'ไม่พบสาขาในเขตวัฒนาตามตัวกรองนี้']);
+  const outlets = await at([...many('A', 0, 9), ...many('A', 1, 3)], '1039', true);
+  assert.equal(outlets.th.text, 'ของสาขาที่พบในเขตวัฒนาอยู่ในแขวงเดียว'); assert.match(outlets.en.text, /^of the branches found/);
   for (const w of [lead, few, both, lost, none, outlets]) assert.doesNotMatch(JSON.stringify([w.en.number, w.en.text, w.en.under]), THAI);
 });
 
@@ -102,14 +102,14 @@ test('an open district and an open subdistrict say their share, their brands, th
   assert.deepEqual([district.n, district.total, district.rank, district.of, district.records], [13, 14, 1, 2, 13]); assert.deepEqual([sub.n, sub.total, sub.rank, sub.of], [11, 13, 1, 2]);
   assert.deepEqual(brandMix(rows).map(b => [b.brand, b.n]), [['Alpha', 8], ['Beta', 3], ['Gamma', 2], ['Delta', 1]]);
   const th = renderArea({profile: district, foot: 'FOOT'}), en = renderArea({profile: district, lang: 'en'});
-  assert.match(text(th), /เขตวัฒนา .* 13 รายการ .* 93% ของจังหวัด/); assert.match(text(th), /แขวงในเขตวัฒนา 2\/2 แขวง 1 คลองเตยเหนือ/); assert.match(text(th), /ไม่ระบุแขวง 1 รายการ พิกัดอยู่คนละเขต 1/);
+  assert.match(text(th), /เขตวัฒนา .* 13 สาขา .* 93% ของจังหวัด/); assert.match(text(th), /แขวงในเขตวัฒนา 2\/2 แขวง 1 คลองเตยเหนือ/); assert.match(text(th), /ไม่ระบุแขวง 1 สาขา พิกัดอยู่คนละเขต 1/);
   for (const brand of ['Alpha', 'Beta', 'Gamma']) assert.ok(th.includes(`data-action="search-brand" data-value="${brand}"`), brand); assert.ok(!th.includes('data-value="Delta"'), 'a brand of another district is not named');
   assert.match(text(th), /ขอบเขตเขต: วัฒนา กรุงเทพมหานคร, CityMETER · FOOT$/); assert.match(th, /data-action="select-subarea" data-id="103901"/);
   assert.match(text(en), /District boundary: Vadhana, Bangkok, CityMETER$/);
   const inside = renderArea({profile: sub}), insideEn = renderArea({profile: sub, lang: 'en'});
-  assert.match(text(inside), /85% ของ.*ที่พบในเขตวัฒนาอยู่ในแขวงนี้ 11 จาก 13 รายการ · อันดับ 1 จาก 2 แขวง/); assert.equal(topBrandWords(sub), 'แบรนด์ที่มีมากที่สุด: Alpha 8'); assert.match(inside, /data-action="select-district" data-id="1039"/);
+  assert.match(text(inside), /85% ของ.*ที่พบในเขตวัฒนาอยู่ในแขวงนี้ 11 จาก 13 สาขา · อันดับ 1 จาก 2 แขวง/); assert.equal(topBrandWords(sub), 'แบรนด์ที่มีมากที่สุด: Alpha 8'); assert.match(inside, /data-action="select-district" data-id="1039"/);
   assert.match(text(inside), /ขอบเขตแขวง: คลองเตยเหนือ เขตวัฒนา กรุงเทพมหานคร, CityMETER$/); assert.doesNotMatch(inside, /subarea-list/, 'a subdistrict holds no smaller area');
-  assert.equal(subareaWords(empty).text, 'ยังไม่พบรายการที่ระบุแขวงนี้ได้'); assert.match(subareaWords(empty).under, /อีก 1 รายการของเขตวัฒนายังไม่ระบุแขวง/); assert.match(subareaWords(empty, 'en').under, /^1 listing of Vadhana has no known subdistrict$/);
+  assert.equal(subareaWords(empty).text, 'ยังไม่พบสาขาที่ระบุแขวงนี้ได้'); assert.match(subareaWords(empty).under, /อีก 1 สาขาของเขตวัฒนายังไม่ระบุแขวง/); assert.match(subareaWords(empty, 'en').under, /^1 branch of Vadhana has no known subdistrict$/);
   for (const html of [en, insideEn, levelLoadingHtml('BKK', 'en'), levelFindingHtml(s.level, {lang: 'en'}), levelListHtml(s.level, {lang: 'en'})]) {
     // Thai is left only where a name has no English, or stands beside its English; both are marked. Group names and the register line go through the page's dictionary.
     const left = html.replace(/<(\w+)[^>]*lang="th"[^>]*>[^<]*<\/\1>/g, '').replace(/<section class="panel-section"><div class="section-heading"><h3>.*?Shop groups.*?<\/section>/s, '').replace(/<div class="register-line">.*?<\/div>/s, '').replace(/<li><button type="button" class="brand-row".*?<\/li>/gs, '').replace(/ (?:aria-label|title)="[^"]*"/g, '');

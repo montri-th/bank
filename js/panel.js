@@ -9,10 +9,10 @@
  *
  * Copy is Thai, short and natural (Luxury Brands owner instruction 2026-10-22, kept here: no caveats on screen —
  * provenance lives in the data section, help and docs). Units: แบรนด์ = distinct brand labels (a chain, or one
- * independent shop under its own name), รายการ = one listing in the research register (รายการในทะเบียนวิจัย), สาขา = the
+ * independent shop under its own name), สาขา = one listing in the research register (สาขาและจุดบริการที่พบ), สาขา = the
  * listings of one brand when the filters leave only that brand (js/model.js MEASURES), สถานที่ = a CityMETER retail
  * venue, ย่าน = a neighbourhood of the CityMETER central neighbourhood registry. Missing is never zero.
- * Every listing is shown with its status: ผ่านเกณฑ์นับ (it passes the sheet's count rule) or รอตรวจ with the reason.
+ * Every listing is shown with its status: สาขาที่บริการลูกค้า (it passes the sheet's count rule) or รอตรวจ with the reason.
  * Metric tiles and section headings carry pictograms (Material Symbols Rounded
  * subset, js/navigation.js PICTOGRAM_CONTRACT) so labels can stay one word; the
  * text is the meaning, the pictogram is decorative.
@@ -51,8 +51,9 @@ export function thaiDate(iso) {
   return `${d} ${months[m - 1]} ${y + 543}`;
 }
 
+/** Only what the reader must know: closed, waiting to be confirmed, a duplicate. A branch that serves customers carries no word (at the owner's request, 2026-12-26). */
 export function statusPill(status) {
-  if (!status) return '';
+  if (!status || status.counted) return '';
   return `<span class="status-pill tone-${esc(status.tone)}" title="${esc(status.detail)}">${esc(status.label)}</span>`;
 }
 /** The reason beside a pill, what the source says of the shop, and that a duplicate or a part enters no total. */
@@ -66,8 +67,8 @@ export function sourceLink(row, field, label, {brief = false} = {}) {
   const site = row?.[`${field}Site`];
   if (row?.[field]) return link(row[field], label);
   if (!site) return '';
-  const name = `<span title="ชื่อเว็บไซต์ของแหล่งที่ทะเบียนอ้าง"><span class="source-site" translate="no">${esc(site)}</span></span>`;
-  return brief ? `${name}<small>ไม่แสดงลิงก์</small>` : `<span class="source-withheld">${name} <span class="hint">ชื่อเว็บไซต์ของแหล่งที่ทะเบียนอ้าง</span><br><span class="hint">ไม่แสดงลิงก์ เพราะที่อยู่ของหน้านั้นมีข้อมูลติดต่อ</span></span>`;
+  const name = `<span title="ชื่อเว็บไซต์ของแหล่งข้อมูล"><span class="source-site" translate="no">${esc(site)}</span></span>`;
+  return brief ? `${name}<small>ไม่แสดงลิงก์</small>` : `<span class="source-withheld">${name} <span class="hint">ชื่อเว็บไซต์ของแหล่งข้อมูล</span><br><span class="hint">ไม่แสดงลิงก์ เพราะที่อยู่ของหน้านั้นมีข้อมูลติดต่อ</span></span>`;
 }
 
 /**
@@ -78,9 +79,9 @@ export function registerLine({records = 0, listed = 0, apart = 0}, {cohort = DEF
   if (!records) return '';
   const waiting = records - listed, all = !cohort || cohort === DEFAULT_COHORT;
   const go = (value, html) => (press && all ? `<button type="button" class="link-button" data-action="filter-cohort" data-value="${value}">${html}</button>` : `<span>${html}</span>`);
-  return `<div class="register-line"><p><strong class="data-number">${num(records)}</strong> <span>รายการในทะเบียนวิจัย</span></p>
-    <p class="register-split">${go('listed', `<span class="data-number">${num(listed)}</span> <span>ผ่านเกณฑ์นับของชีต</span>`)}${waiting ? ` · ${go('review', `<span class="data-number">${num(waiting)}</span> <span>รอตรวจหรือไม่นับ</span>`)}` : ''}</p>
-    ${apart ? `<p class="hint">รายการซ้ำและส่วนย่อย ${num(apart)} รายการแสดงไว้ แต่ไม่รวมในยอดพื้นที่</p>` : ''}</div>`;
+  return `<div class="register-line"><p><strong class="data-number">${num(records)}</strong> <span>สาขาและจุดบริการที่พบ</span></p>
+    <p class="register-split">${go('listed', `<span class="data-number">${num(listed)}</span> <span>สาขาที่บริการลูกค้า</span>`)}${waiting ? ` · ${go('review', `<span class="data-number">${num(waiting)}</span> <span>จุดอื่นหรือรอยืนยัน</span>`)}` : ''}</p>
+    ${apart ? `<p class="hint">สาขาซ้ำและส่วนย่อย ${num(apart)} สาขาแสดงไว้ แต่ไม่รวมในยอดพื้นที่</p>` : ''}</div>`;
 }
 
 /**
@@ -98,10 +99,10 @@ export const heading = (kind, text, id = '') => `<h3${id ? ` id="${esc(id)}"` : 
 export function segmentBars(segmentMix) {
   if (!segmentMix.length) return '<p class="hint">ไม่มี</p>';
   const max = Math.max(1, ...segmentMix.map(s => s.brands));
-  return `<ul class="mix-list" aria-label="กลุ่มร้าน (แบรนด์ / รายการ)">${segmentMix.map(s => `
+  return `<ul class="mix-list" aria-label="ประเภทธนาคาร (แบรนด์ / สาขา)">${segmentMix.map(s => `
     <li><span class="mix-label"><i class="category-swatch category-${s.index}" aria-hidden="true"></i>${esc(s.name)}</span>
       <span class="mix-track" aria-hidden="true"><span class="mix-fill category-${s.index}" style="width:${Math.max(3, Math.round((s.brands / max) * 100))}%"></span></span>
-      <span class="mix-value data-number" aria-label="${num(s.brands)} แบรนด์ ${num(s.pos)} รายการ" title="${num(s.brands)} แบรนด์ · ${num(s.pos)} รายการ">${num(s.brands)}<small>/${num(s.pos)}</small></span></li>`).join('')}</ul>`;
+      <span class="mix-value data-number" aria-label="${num(s.brands)} แบรนด์ ${num(s.pos)} สาขา" title="${num(s.brands)} แบรนด์ · ${num(s.pos)} สาขา">${num(s.brands)}<small>/${num(s.pos)}</small></span></li>`).join('')}</ul>`;
 }
 
 /* ---------- Overview ---------- */
@@ -114,7 +115,7 @@ export function brandHead(brand) {
     <div><p class="eyebrow">แบรนด์ในตัวกรองนี้</p><h2>${esc(brand)}</h2>${logo?.roleLabel ? `<p class="hint">${esc(logo.roleLabel)}</p>` : ''}</div></section>`;
 }
 
-const NO_PROVINCE = 'ทะเบียนวิจัยยังไม่ระบุจังหวัด';
+const NO_PROVINCE = 'ยังไม่ทราบจังหวัด';
 const OUTLET_AREAS = {province: {noun: 'จังหวัด', action: 'select-province'}, neighborhood: {noun: 'ย่าน', action: 'select-area'}};
 /**
  * The first finding when one brand is left, in words (js/area-insight.js summarizeOutletInsight): the number it opens
@@ -127,7 +128,7 @@ export function outletWords(o) {
     case 'one': return {lead: 0, of: 0, text: `สาขาเดียวในตัวกรองนี้${o.venue ? 'อยู่ที่' : o.province ? 'อยู่ใน' : ''}`, place: o.venue || o.province?.name || '',
       under: !o.province ? NO_PROVINCE : o.venue ? o.province.name : ''};
     case 'list': return {lead: o.total, of: 0, text: 'สาขาในตัวกรองนี้', under: ''};
-    case 'place': return {lead: o.total, of: 0, text: o.province ? `สาขาอยู่ใน${o.province.name}` : 'สาขา ทะเบียนวิจัยยังไม่ระบุจังหวัด', under: ''};
+    case 'place': return {lead: o.total, of: 0, text: o.province ? `สาขาอยู่ใน${o.province.name}` : 'สาขา ยังไม่ทราบจังหวัด', under: ''};
     case 'all': return {lead: o.total, of: 0, text: `สาขา${within}ทั้งหมดอยู่ใน ${num(o.areas.length)} ${noun}`, under: ''};
     case 'spread': return {lead: o.pos, of: o.pos === o.total ? 0 : o.total, text: `สาขา${within}กระจายอยู่ใน ${num(o.areaCount)} ${noun}`, under: `${o.even ? '' : 'มากที่สุด'}${noun}ละ ${num(o.most)} สาขา`};
     default: return {lead: o.pos, of: o.total, text: `สาขา${within}อยู่ใน ${num(o.areas.length)} ${noun}`, under: ''};
@@ -195,29 +196,29 @@ export function renderOverview({trend = {html: '', source: ''}, insight, outlets
   const clear = '<button type="button" data-action="clear-filter" data-id="all" class="btn quiet">ล้างตัวกรอง</button>';
   let aha;
   if (!register.records) {
-    aha = `<section class="aha" aria-label="ข้อค้นพบ"><p class="eyebrow">ข้อค้นพบแรก</p><h2>ไม่พบรายการตามตัวกรองนี้</h2>
+    aha = `<section class="aha" aria-label="ข้อค้นพบ"><p class="eyebrow">ข้อค้นพบแรก</p><h2>ไม่พบสาขาตามตัวกรองนี้</h2>
       <div class="aha-actions"><button type="button" data-action="clear-filter" data-id="all" class="btn">ล้างตัวกรอง</button></div></section>`;
   } else if (!register.pos) {
-    aha = `<section class="aha" aria-label="ข้อค้นพบ"><p class="eyebrow">ข้อค้นพบแรก</p><h2>เหลือเฉพาะรายการซ้ำหรือส่วนย่อย ${num(register.records)} รายการ</h2>
-      <p class="aha-copy">เป็นสถานที่เดียวกับรายการอื่น จึงแสดงไว้แต่ไม่รวมในยอดพื้นที่</p>
-      <div class="aha-actions"><button type="button" data-action="open-table" class="btn">ดูรายการ</button>${clear}</div></section>`;
+    aha = `<section class="aha" aria-label="ข้อค้นพบ"><p class="eyebrow">ข้อค้นพบแรก</p><h2>เหลือเฉพาะสาขาซ้ำหรือส่วนย่อย ${num(register.records)} สาขา</h2>
+      <p class="aha-copy">เป็นสถานที่เดียวกับสาขาอื่น จึงแสดงไว้แต่ไม่รวมในยอดพื้นที่</p>
+      <div class="aha-actions"><button type="button" data-action="open-table" class="btn">ดูสาขา</button>${clear}</div></section>`;
   } else if (mode === 'explicit' && count) {
     aha = `<section class="aha is-focused" aria-label="ข้อค้นพบ"><p class="eyebrow">กำลังสำรวจ ${num(count)} ย่าน</p>
       <h2>${names.map(n => `<span>${esc(n)}</span>`).join(' · ')}</h2>
       <p class="aha-copy">${one ? '' : `<strong class="data-number">${num(insight.brands)}</strong> แบรนด์ · `}<strong class="data-number">${num(insight.pos)}</strong> ${measure.rows}</p>
       <div class="aha-actions"><button type="button" data-action="clear-focus" class="btn">ดูทุกย่าน</button><button type="button" data-action="open-charts" class="btn quiet">เปรียบเทียบย่าน</button></div></section>`;
   } else if (finding) {
-    aha = finding(`${hoods}<button type="button" data-action="open-table" class="btn${hoods ? ' quiet' : ''}">ดูรายการ</button>`);
+    aha = finding(`${hoods}<button type="button" data-action="open-table" class="btn${hoods ? ' quiet' : ''}">ดูสาขา</button>`);
   } else if (one && outlets) {
-    aha = outletFinding(outlets, `${toggle}<button type="button" data-action="open-table" class="btn${toggle ? ' quiet' : ''}">ดูรายการ</button>`);
+    aha = outletFinding(outlets, `${toggle}<button type="button" data-action="open-table" class="btn${toggle ? ' quiet' : ''}">ดูสาขา</button>`);
   } else if (!count) {
     const top = venues.slice(0, 3);
-    aha = `<section class="aha" aria-label="ข้อค้นพบ"><p class="eyebrow">ข้อค้นพบแรก</p><h2>${num(summary.pos)} รายการอยู่นอก ${num(areaModel?.areas.length || 0)} ย่านที่นิยามไว้</h2>${top.length ? `<p class="aha-copy">สถานที่ที่มีแบรนด์มากที่สุด: ${top.map(c => `<strong>${esc(c.name)}</strong> <span class="data-number">${num(c.brands)}</span>`).join(' · ')}</p>` : ''}
-      <div class="aha-actions"><button type="button" data-action="open-table" class="btn">ดูรายการ</button>${clear}</div></section>`;
+    aha = `<section class="aha" aria-label="ข้อค้นพบ"><p class="eyebrow">ข้อค้นพบแรก</p><h2>${num(summary.pos)} สาขาอยู่นอก ${num(areaModel?.areas.length || 0)} ย่านที่นิยามไว้</h2>${top.length ? `<p class="aha-copy">สถานที่ที่มีแบรนด์มากที่สุด: ${top.map(c => `<strong>${esc(c.name)}</strong> <span class="data-number">${num(c.brands)}</span>`).join(' · ')}</p>` : ''}
+      <div class="aha-actions"><button type="button" data-action="open-table" class="btn">ดูสาขา</button>${clear}</div></section>`;
   } else {
     aha = `<section class="aha${mode === 'auto' ? ' is-auto' : ''}" aria-label="ข้อค้นพบ"><p class="eyebrow">ข้อค้นพบแรก</p>
       <h2><span class="aha-number data-number">${num(share)}%</span><span class="aha-headline">ของแบรนด์อยู่ใน ${num(count)} ย่านนี้</span></h2>
-      <p class="aha-copy">${names.map(n => `<button type="button" class="link-button" data-action="select-area" data-id="${esc(insight.areas[names.indexOf(n)].id)}">${esc(n)}</button>`).join(' · ')}<br><strong class="data-number">${num(insight.brands)}</strong> จาก ${num(insight.totalBrands)} แบรนด์ · <strong class="data-number">${num(insight.pos)}</strong> จาก ${num(insight.totalPos)} รายการ</p>
+      <p class="aha-copy">${names.map(n => `<button type="button" class="link-button" data-action="select-area" data-id="${esc(insight.areas[names.indexOf(n)].id)}">${esc(n)}</button>`).join(' · ')}<br><strong class="data-number">${num(insight.brands)}</strong> จาก ${num(insight.totalBrands)} แบรนด์ · <strong class="data-number">${num(insight.pos)}</strong> จาก ${num(insight.totalPos)} สาขา</p>
       ${overview.mostExclusive ? `<p class="aha-secondary">แบรนด์เฉพาะย่านมากที่สุด: <button type="button" class="link-button" data-action="select-area" data-id="${esc(overview.mostExclusive.id)}">${esc(overview.mostExclusive.name)}</button> <span class="data-number">${num(overview.mostExclusive.exclusiveBrands)}</span>/${num(overview.mostExclusive.brands)}</p>` : ''}
       <div class="aha-actions">${toggle}<button type="button" data-action="open-charts" class="btn quiet">เปรียบเทียบย่าน</button></div></section>`;
   }
@@ -247,9 +248,9 @@ export function renderOverview({trend = {html: '', source: ''}, insight, outlets
     ${zeroProvinces.length ? `<details class="zero-areas"><summary>ไม่พบในตัวกรองนี้ ${num(zeroProvinces.length)} จังหวัด</summary><p class="hint">${zeroProvinces.map(p => `<span>${esc(p.name)}</span>`).join(' · ')}</p></details>` : ''}
   </section>` : '';
   const narrowed = mode !== 'none' && count > 0 && summary.pos !== insight.totalPos;
-  const metrics = `<section class="metrics" aria-label="${narrowed ? 'ตัวเลขของย่านที่โฟกัส' : 'ตัวเลขรวมของข้อมูลที่เลือก'}">
-    ${metricTile(summary.brands, `แบรนด์${narrowed ? ' ในโฟกัส' : ''}`, 'brand')}
-    ${metricTile(summary.pos, `${measure.rows}${narrowed ? ' ในโฟกัส' : ''}`, 'store')}
+  const metrics = `<section class="metrics" aria-label="${narrowed ? 'ตัวเลขของย่านที่เลือก' : 'ตัวเลขรวมของข้อมูลที่เลือก'}">
+    ${metricTile(summary.brands, `แบรนด์${narrowed ? ' ในย่านที่เลือก' : ''}`, 'brand')}
+    ${metricTile(summary.pos, `${measure.rows}${narrowed ? ' ในย่านที่เลือก' : ''}`, 'store')}
     ${metricTile(summary.centers.length, 'สถานที่', 'venue')}
     ${metricTile(overview.areaCount, 'ย่าน', 'area')}
   </section>`;
@@ -258,7 +259,7 @@ export function renderOverview({trend = {html: '', source: ''}, insight, outlets
     <div class="section-heading">${heading('area', 'บริบทของพื้นที่', 'ctx-trend-title')}<span class="hint">ไม่ใช่จำนวนลูกค้า</span></div>${trend.html}</section>` : '';
   // One provenance line: dataset · source · date · boundary (and the context file's own source when it shows).
   const foot = [dataFoot({asOf, readOn}), esc(boundary), 'ย่านตามทะเบียนย่านกลาง CityMETER',
-    unplaced ? `ไม่มีพิกัด ${num(unplaced)} รายการ` : '', register.noProvince ? `ยังไม่ระบุจังหวัด ${num(register.noProvince)} รายการ` : ''].filter(Boolean).join(' · ');
+    unplaced ? `ไม่มีพิกัด ${num(unplaced)} สาขา` : '', register.noProvince ? `ยังไม่ระบุจังหวัด ${num(register.noProvince)} สาขา` : ''].filter(Boolean).join(' · ');
   return `${brandHead(brand)}${registerLine(register, {cohort})}${aha}${register.pos ? `${metrics}${areaList}${provinceList}${rankList}` : ''}${context}<p class="hint panel-foot"><span>${foot}</span>${trend.html && trend.source ? ` · <span class="trend-source">${esc(trend.source)}</span>` : ''}</p>`;
 }
 
@@ -267,12 +268,12 @@ export function renderOverview({trend = {html: '', source: ''}, insight, outlets
 export function renderNeighborhood(profile) {
   if (!profile) return '';
   const p = profile;
-  const statusText = 'ร่างจากทะเบียน รอยืนยันในพื้นที่';
+  const statusText = 'ขอบเขตร่าง รอยืนยันในพื้นที่';
   const cdLink = `${COMMERCIAL_DISTRICT}?${new URLSearchParams({...(p.provinceCode ? {at: p.provinceCode} : {}), 'f.neighborhood': p.id})}`;
   const rai = Number.isFinite(p.areaM2) ? Math.round(p.areaM2 / 1600) : null;
-  const outside = p.outsideVenues ? `<p class="hint">อีก ${num(p.outsideVenues)} รายการยังไม่ผูกกับศูนย์หรือสถานที่</p>` : '';
+  const outside = p.outsideVenues ? `<p class="hint">อีก ${num(p.outsideVenues)} สาขายังไม่ผูกกับศูนย์หรือสถานที่</p>` : '';
   const venues = p.venues.length ? `<section class="panel-section"><div class="section-heading">${heading('venue', 'สถานที่ในย่าน')}<span class="hint">${num(p.venues.length)} แห่ง</span></div>
-    <ul class="venue-list">${p.venues.slice(0, 12).map(v => `<li><button type="button" class="venue-row${getVenueLogo({mallId: v.mallId}) ? ' has-logo' : ''}" data-action="select-venue" data-id="${esc(v.mallId)}" data-value="${esc(v.name)}" aria-label="${esc(v.name)} ${num(v.brands)} แบรนด์ ${num(v.pos)} รายการ">
+    <ul class="venue-list">${p.venues.slice(0, 12).map(v => `<li><button type="button" class="venue-row${getVenueLogo({mallId: v.mallId}) ? ' has-logo' : ''}" data-action="select-venue" data-id="${esc(v.mallId)}" data-value="${esc(v.name)}" aria-label="${esc(v.name)} ${num(v.brands)} แบรนด์ ${num(v.pos)} สาขา">
       ${venueLogoMarkup({mallId: v.mallId}, {size: 'sm'})}<span class="venue-name">${esc(v.name)}<small>${esc(v.type || 'สถานที่')}</small></span>
       <span class="venue-count data-number">${num(v.brands)}<small>แบรนด์</small></span></button></li>`).join('')}</ul>
     ${p.venues.length > 12 ? `<p class="hint">+ อีก ${num(p.venues.length - 12)} แห่งในตาราง</p>` : ''}${outside}</section>` : (outside ? `<section class="panel-section"><div class="section-heading">${heading('venue', 'สถานที่ในย่าน')}<span class="hint">0 แห่ง</span></div>${outside}</section>` : '');
@@ -291,11 +292,11 @@ export function renderNeighborhood(profile) {
       <p class="eyebrow">ย่านจากทะเบียนย่านกลาง${p.rank ? ` · อันดับ ${num(p.rank)} จาก ${num(p.areaCount)}` : ''}</p>
       <h2>${esc(p.name)}</h2>${p.aliases.length ? `<p class="subtle">${esc(p.aliases.slice(0, 3).join(' · '))}</p>` : ''}
       ${registerLine(p, {press: false})}
-      <div class="metrics compact">${metricTile(p.brands, 'แบรนด์', 'brand')}${metricTile(p.pos, 'รายการ', 'store')}${metricTile(p.venues.length, 'สถานที่', 'venue')}${metricTile(p.exclusive.length, 'เฉพาะย่าน', 'exclusive')}</div>
+      <div class="metrics compact">${metricTile(p.brands, 'แบรนด์', 'brand')}${metricTile(p.pos, 'สาขา', 'store')}${metricTile(p.venues.length, 'สถานที่', 'venue')}${metricTile(p.exclusive.length, 'เฉพาะย่าน', 'exclusive')}</div>
 
-      <div class="detail-actions"><button type="button" class="btn" data-action="open-table">ดูรายการ</button><button type="button" class="btn quiet" data-action="open-charts">เปรียบเทียบย่าน</button></div>
+      <div class="detail-actions"><button type="button" class="btn" data-action="open-table">ดูสาขา</button><button type="button" class="btn quiet" data-action="open-charts">เปรียบเทียบย่าน</button></div>
     </section>
-    <section class="panel-section"><div class="section-heading">${heading('segment', 'กลุ่มร้าน')}<span class="hint">แบรนด์ / รายการ</span></div>${segmentBars(p.segmentMix)}</section>
+    <section class="panel-section"><div class="section-heading">${heading('segment', 'ประเภทธนาคาร')}<span class="hint">แบรนด์ / สาขา</span></div>${segmentBars(p.segmentMix)}</section>
     ${venues}${brands}
     <section class="panel-section boundary"><div class="section-heading"><h3>ขอบเขตย่าน</h3><span class="hint">${esc(statusText)}</span></div>
       <p class="subtle">${esc(p.id)}${rai ? ` · ประมาณ ${num(rai)} ไร่` : ''}</p>
@@ -315,11 +316,11 @@ export function renderVenue(v) {
       <p class="eyebrow">${esc(v.type || 'สถานที่')}${v.area ? ` · <button type="button" class="link-button" data-action="select-area" data-id="${esc(v.area.id)}">${esc(v.area.name)}</button>` : ''}${logo?.roleLabel ? ` · <span class="venue-logo-role">${esc(logo.roleLabel)}</span>` : ''}</p>
       <h2>${esc(v.name)}</h2>${v.nameEn ? `<p class="subtle venue-name-en" translate="no">${esc(v.nameEn)}</p>` : ''}<p class="subtle">${esc(provinceTh(v.province))}</p>
       ${registerLine(v, {press: false})}
-      <div class="metrics compact">${metricTile(v.brands, 'แบรนด์', 'brand')}${metricTile(v.pos, 'รายการ', 'store')}</div>
+      <div class="metrics compact">${metricTile(v.brands, 'แบรนด์', 'brand')}${metricTile(v.pos, 'สาขา', 'store')}</div>
       ${v.externalId || v.source ? `<p class="links">${v.externalId ? link(`${SHOPPING_CENTER}?e=${encodeURIComponent(`venue:${v.externalId}`)}`, 'ดูสถานที่นี้ใน Shopping Center') : ''} ${v.source ? link(v.source, 'ศูนย์การค้านี้ใน CityMETER') : ''}</p>` : ''}
     </section>
-    <section class="panel-section"><div class="section-heading">${heading('segment', 'กลุ่มร้าน')}<span class="hint">แบรนด์ / รายการ</span></div>${segmentBars(v.segmentMix)}</section>
-    <section class="panel-section"><div class="section-heading">${heading('store', 'รายการในสถานที่นี้')}<span class="hint">${num(v.rows.length)}</span></div><ul class="outlet-list">${withParts(v.rows).map(outletRow).join('')}</ul></section>`;
+    <section class="panel-section"><div class="section-heading">${heading('segment', 'ประเภทธนาคาร')}<span class="hint">แบรนด์ / สาขา</span></div>${segmentBars(v.segmentMix)}</section>
+    <section class="panel-section"><div class="section-heading">${heading('store', 'สาขาในสถานที่นี้')}<span class="hint">${num(v.rows.length)}</span></div><ul class="outlet-list">${withParts(v.rows).map(outletRow).join('')}</ul></section>`;
 }
 
 /* ---------- Store ---------- */
@@ -330,13 +331,13 @@ export function renderStore(d, {building = null, place = '', lang = 'th'} = {}) 
   const r = d.row;
   const logo = getBrandLogo(r.brand);
   const others = d.presence.stores.filter(s => s.id !== r.id);
-  const point = hasPoint(r) ? `<span class="data-number">${r.latitude.toFixed(6)}, ${r.longitude.toFixed(6)}</span><br><span class="hint" title="${esc(d.geometry.note)}">${esc(d.geometry.label)}${d.coLocated ? ` · ร่วมพิกัดกับอีก ${num(d.coLocated)} รายการ` : ''}</span>`
+  const point = hasPoint(r) ? `<span class="data-number">${r.latitude.toFixed(6)}, ${r.longitude.toFixed(6)}</span><br><span class="hint" title="${esc(d.geometry.note)}">${esc(d.geometry.label)}${d.coLocated ? ` · ร่วมพิกัดกับอีก ${num(d.coLocated)} สาขา` : ''}</span>`
     : `${esc(d.geometry.label)}<br><span class="hint">${esc(d.geometry.note)}</span>`;
   const unit = String(r.unitFloor || '').replace(/^ชั้น\s*(?=\S)/, '');
   const province = provinceByName(r.province);
   const notes = statusNotes(d.status);
-  const family = d.parent || d.parts.length ? `<section class="panel-section"><div class="section-heading">${heading('store', d.parent ? 'รายการหลักของรายการนี้' : 'ส่วนย่อยและรายการซ้ำ')}<span class="hint">${num(d.parent ? 1 : d.parts.length)} รายการ</span></div>
-      <ul class="outlet-list">${(d.parent ? [d.parent] : d.parts.slice(0, 10)).map(row => outletRow({row, part: !d.parent})).join('')}</ul>${!d.parent && d.parts.length > 10 ? `<p class="hint">+ อีก ${num(d.parts.length - 10)} รายการ</p>` : ''}</section>` : '';
+  const family = d.parent || d.parts.length ? `<section class="panel-section"><div class="section-heading">${heading('store', d.parent ? 'สาขาหลักของสาขานี้' : 'ส่วนย่อยและสาขาซ้ำ')}<span class="hint">${num(d.parent ? 1 : d.parts.length)} สาขา</span></div>
+      <ul class="outlet-list">${(d.parent ? [d.parent] : d.parts.slice(0, 10)).map(row => outletRow({row, part: !d.parent})).join('')}</ul>${!d.parent && d.parts.length > 10 ? `<p class="hint">+ อีก ${num(d.parts.length - 10)} สาขา</p>` : ''}</section>` : '';
   // A site whose links are withheld is named once, however many of the three point to it.
   const sites = new Set();
   const sources = [['source', 'หลักฐาน'], ['statusSource', 'สถานะ'], ['coordinateSource', 'พิกัด']].map(([field, label]) => {
@@ -351,22 +352,26 @@ export function renderStore(d, {building = null, place = '', lang = 'th'} = {}) 
       <p class="eyebrow">${esc(d.segment)}${logo?.roleLabel ? ` · <span class="venue-logo-role">${esc(logo.roleLabel)}</span>` : ''}</p>
       <h2>${esc(r.brand)}</h2>
       <p class="subtle">${esc(r.name || r.venue)}</p>
-      <p class="store-status">${statusPill(d.status)}${d.unverified ? `<span class="status-pill tone-pending">${esc(UNVERIFIED_LABEL)}</span>` : ''}</p>
+      ${statusPill(d.status) || d.unverified ? `<p class="store-status">${statusPill(d.status)}${d.unverified ? `<span class="status-pill tone-pending">${esc(UNVERIFIED_LABEL)}</span>` : ''}</p>` : ''}
       ${notes.length ? `<p class="hint status-notes">${notes.map(n => `<span>${esc(n)}</span>`).join(' · ')}</p>` : ''}
       <dl class="facts">
         <dt>สถานที่</dt><dd class="fact-venue">${r.venue ? venueLogoMarkup({mallId: r.mallId}, {size: 'md'}) : ''}<span>${r.venue ? (d.center ? `<button type="button" class="link-button" data-action="select-venue" data-id="${esc(r.mallId)}" data-value="${esc(r.venue)}">${esc(r.venue)}</button>` : esc(r.venue)) : esc(d.channel)}${unit ? ` · ชั้น/ยูนิต ${esc(unit)}` : ''}</span></dd>
         ${building == null ? '' : `<dt>${lang === 'en' ? 'Building' : 'อาคาร'}</dt><dd id="store-building" aria-live="polite">${esc(building)}</dd>`}
         <dt>พื้นที่</dt><dd>${[place || esc(districtWords(r)), province ? `<button type="button" class="link-button" data-action="select-province" data-id="${esc(province.code)}">${esc(province.th)}</button>` : esc(r.province || '')].filter(Boolean).join(' · ') || 'ยังไม่ระบุจังหวัด'}</dd>
-        <dt>ย่าน</dt><dd>${d.area ? `<button type="button" class="link-button" data-action="select-area" data-id="${esc(d.area.id)}">${esc(d.area.name)}</button>` : hasPoint(r) ? 'นอกย่านในทะเบียน' : 'ยังไม่มีพิกัด'}</dd>
-        <dt>แหล่ง</dt><dd>${esc(d.evidence || '—')}</dd>
-        <dt>พิกัด</dt><dd>${point}</dd>
-        <dt>ตรวจเมื่อ</dt><dd>${esc(thaiDate(r.checkedOn)) || '—'}</dd>
+        ${d.area ? `<dt>ย่าน</dt><dd><button type="button" class="link-button" data-action="select-area" data-id="${esc(d.area.id)}">${esc(d.area.name)}</button></dd>` : ''}
       </dl>
-      <p class="links">${sources.join(' ')} ${logo?.sourceURL ? link(logo.sourceURL, 'โลโก้') : ''}</p>
+      <details class="store-source"><summary>ที่มาของข้อมูล</summary>
+        <dl class="facts">
+          <dt>แหล่ง</dt><dd>${esc(d.evidence || '—')}</dd>
+          <dt>พิกัด</dt><dd>${point}</dd>
+          <dt>ตรวจเมื่อ</dt><dd>${esc(thaiDate(r.checkedOn)) || '—'}</dd>
+        </dl>
+        <p class="links">${sources.join(' ')} ${logo?.sourceURL ? link(logo.sourceURL, 'โลโก้') : ''}</p>
+      </details>
     </section>
     ${family}
     <section class="panel-section"><div class="section-heading">${heading('store', `สาขาอื่นของ ${r.brand}`)}${others.length ? `<span class="hint">${num(others.length)} สาขา${d.presence.venues ? ` · ${num(d.presence.venues)} สถานที่` : ''}</span>` : ''}</div>
-      ${others.length && d.presence.areas.length ? `<p class="subtle">${d.presence.areas.map(a => esc(a)).join(' · ')}</p>` : ''}
+      ${others.length && d.presence.areas.length ? `<details class="store-areas"><summary>${num(d.presence.areas.length)} ย่านที่มีแบรนด์นี้</summary><p class="subtle">${d.presence.areas.map(a => esc(a)).join(' · ')}</p></details>` : ''}
       ${others.length ? `<ul class="outlet-list">${others.slice(0, 10).map(s => `<li><button type="button" class="brand-row" data-action="select-store" data-id="${esc(s.id)}"><span><strong>${esc(s.venue || s.name)}</strong><br><span class="small muted">${s.venue ? `${esc(s.name || '')} · ` : ''}${esc(provinceTh(s.province) || 'ยังไม่ระบุจังหวัด')}</span></span></button></li>`).join('')}</ul>${others.length > 10 ? `<p class="hint">+ อีก ${num(others.length - 10)} สาขา</p>` : ''}` : '<p class="hint">ไม่พบสาขาอื่นในตัวกรองนี้</p>'}
       <div class="detail-actions"><button type="button" class="btn quiet" data-action="search-brand" data-value="${esc(r.brand)}">ดูเฉพาะแบรนด์นี้</button></div>
     </section>`;

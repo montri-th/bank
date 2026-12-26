@@ -19,9 +19,9 @@ const isEn = lang => lang === 'en';
 const count = (n, lang) => FORMAT[isEn(lang) ? 'en' : 'th'].format(n);
 const many = (n, one, more = `${one}s`) => (n === 1 ? one : more);
 /** The page's unit (js/model.js MEASURES rows) in its language. */
-export const unitWord = (unit, lang, n = 2) => (isEn(lang) ? (unit === 'สาขา' ? many(n, 'outlet') : many(n, 'listing')) : unit);
+export const unitWord = (unit, lang, n = 2) => (isEn(lang) ? many(n, 'branch', 'branches') : unit);
 /** What the shares are shares of: the dataset's own noun, or the outlets of the one brand left. */
-const wholeWord = (unit, lang) => (unit === 'สาขา' ? unitWord(unit, lang) : isEn(lang) ? DATASET.nounEn : DATASET.nounTh);
+const wholeWord = ({unit, one}, lang) => (one ? unitWord(unit, lang) : isEn(lang) ? DATASET.nounEn : DATASET.nounTh);
 const provinceName = (code, lang) => { const p = provinceByCode(code); return p ? (isEn(lang) ? p.en : p.th) : ''; };
 /** The area a level divides: its open district, else the province. */
 const placeName = (level, lang) => (level.above ? areaName(level.above, lang) : provinceName(level.province, lang));
@@ -32,7 +32,7 @@ const placeName = (level, lang) => (level.above ? areaName(level.above, lang) : 
  */
 export function levelWords(level, lang = 'th') {
   const f = levelFinding(level), en = isEn(lang), place = placeName(level, lang), k = f.areas.length, unit = level.unit, below = levelWord(level.level, level.province, lang);
-  const areas = n => (en ? many(n, below) : below), units = n => unitWord(unit, lang, n), whole = wholeWord(unit, lang), c = n => count(n, lang);
+  const areas = n => (en ? many(n, below) : below), units = n => unitWord(unit, lang, n), whole = wholeWord(level, lang), c = n => count(n, lang);
   if (f.kind === 'none') return {number: '', text: en ? `No ${unitWord(unit, lang)} in ${place} under this filter` : `ไม่พบ${unit}ใน${place}ตามตัวกรองนี้`, under: '', areas: []};
   if (f.kind === 'lost') return {number: c(f.n), text: en ? `${units(f.n)} in ${place} without a known ${below}` : `${unit}ใน${place}ยังไม่ระบุ${below}`, under: '', areas: []};
   if (f.kind === 'spread') return {number: c(f.n), text: en ? `${units(f.n)} in ${place} are spread over ${c(f.held)} ${areas(f.held)}` : `${unit}ใน${place}กระจายอยู่ใน ${c(f.held)} ${below}`,
@@ -89,12 +89,12 @@ export function subareaWords(p, lang = 'th') {
     under: p.lost ? (en ? `${c(p.lost)} ${unitWord(unit, lang, p.lost)} of ${district} ${many(p.lost, 'has', 'have')} no known ${word}` : `อีก ${c(p.lost)} ${unit}ของ${district}ยังไม่ระบุ${word}`) : ''};
   const rank = p.of > 1 ? (en ? `${p.tied ? 'joint ' : ''}rank ${c(p.rank)} of ${c(p.of)} ${many(p.of, word)}` : `${p.tied ? 'ร่วมอันดับ' : 'อันดับ'} ${c(p.rank)} จาก ${c(p.of)} ${word}`) : '';
   if (p.total < SHARE_MIN) return {number: en ? `${c(p.n)} of ${c(p.total)}` : `${c(p.n)} จาก ${c(p.total)}`, text: en ? `${unitWord(unit, lang, p.total)} in ${district} ${many(p.total, 'is', 'are')} in this ${word}` : `${unit}ใน${district}อยู่ใน${word}นี้`, under: rank};
-  return {number: shareText(p.n, p.total, lang), text: en ? `of the ${wholeWord(unit, lang)} found in ${district} are in this ${word}` : `ของ${wholeWord(unit, lang)}ที่พบใน${district}อยู่ใน${word}นี้`, under: [`${c(p.n)} ${en ? 'of' : 'จาก'} ${c(p.total)} ${unitWord(unit, lang, p.total)}`, rank].join(' · ')};
+  return {number: shareText(p.n, p.total, lang), text: en ? `of the ${wholeWord(p, lang)} found in ${district} are in this ${word}` : `ของ${wholeWord(p, lang)}ที่พบใน${district}อยู่ใน${word}นี้`, under: [`${c(p.n)} ${en ? 'of' : 'จาก'} ${c(p.total)} ${unitWord(unit, lang, p.total)}`, rank].join(' · ')};
 }
 /** The brands that lead an area, at most three and never cut inside a tie; '' when they say nothing (one brand, or a brand each). */
 export function topBrandWords(p, lang = 'th') {
   if (p.brands.length < 2 || !p.topBrands.length || p.topBrands[0].pos < 2) return '';
-  return `${isEn(lang) ? 'Most listings:' : 'แบรนด์ที่มีมากที่สุด:'} ${p.topBrands.map(b => `${b.name} ${count(b.pos, lang)}`).join(' · ')}`;
+  return `${isEn(lang) ? 'Most branches:' : 'แบรนด์ที่มีมากที่สุด:'} ${p.topBrands.map(b => `${b.name} ${count(b.pos, lang)}`).join(' · ')}`;
 }
 function subareaFinding(p, lang) {
   const w = subareaWords(p, lang), en = isEn(lang), brands = topBrandWords(p, lang);
@@ -120,20 +120,20 @@ export function renderArea({profile: p, lang = 'th', brand = '', people = null, 
   if (!p) return '';
   const en = isEn(lang), {area} = p, sub = area.level === 'S', word = levelWord(area.level, p.province, lang), c = n => count(n, lang), units = n => unitWord(p.unit, lang, n), province = provinceName(p.province, lang);
   const section = (kind, title, side, body) => `<section class="panel-section"><div class="section-heading">${heading(kind, title)}${side ? `<span class="hint">${side}</span>` : ''}</div>${body}</section>`;
-  const beside = !sub && p.n && p.total >= SHARE_MIN && people ? `<p class="aha-secondary">${esc(en ? `This district holds ${finer(p.share, lang)} of the ${wholeWord(p.unit, lang)} found in the province, ${peopleWords(people, lang)}` : `${word}นี้มี ${finer(p.share, lang)} ของ${wholeWord(p.unit, lang)}ที่พบในจังหวัด ${peopleWords(people, lang)}`)}</p>` : '';
+  const beside = !sub && p.n && p.total >= SHARE_MIN && people ? `<p class="aha-secondary">${esc(en ? `This district holds ${finer(p.share, lang)} of the ${wholeWord(p, lang)} found in the province, ${peopleWords(people, lang)}` : `${word}นี้มี ${finer(p.share, lang)} ของ${wholeWord(p, lang)}ที่พบในจังหวัด ${peopleWords(people, lang)}`)}</p>` : '';
   const finding = sub ? subareaFinding(p, lang) : levelFindingHtml(p.level, {lang}).replace('</section>', `${beside}</section>`);
   const metrics = p.n ? `<div class="metrics compact">${metricTile(p.brands.length, en ? many(p.brands.length, 'brand') : 'แบรนด์', 'brand')}${metricTile(venues.length, en ? many(venues.length, 'venue') : 'สถานที่', 'venue')}${sub ? '' : metricTile(p.finding.held, en ? many(p.finding.held, levelWord('S', p.province, lang)) : levelWord('S', p.province), 'area')}</div>` : '';
   const brands = !brand && p.brands.length ? section('brand', en ? `Brands in this ${word}` : `แบรนด์ใน${word}นี้`, `${c(p.brands.length)} ${en ? many(p.brands.length, 'brand') : 'แบรนด์'}`,
     `<ul class="area-brands">${p.brands.slice(0, BRANDS_SHOWN).map(b => `<li><button type="button" class="area-brand" data-action="search-brand" data-value="${esc(b.brand)}" aria-label="${esc(`${b.brand} ${c(b.n)} ${units(b.n)}, ${shareText(b.n, p.n, lang)}`)}">${brandLogoMarkup(b.brand)}<span class="area-brand-name">${esc(b.brand)}<small>${shareText(b.n, p.n, lang)}</small></span><span class="data-number">${c(b.n)}</span></button></li>`).join('')}</ul>
       ${p.brands.length > BRANDS_SHOWN ? `<p class="hint">${en ? `+ ${c(p.brands.length - BRANDS_SHOWN)} more brands` : `+ อีก ${c(p.brands.length - BRANDS_SHOWN)} แบรนด์`}</p>` : ''}`) : '';
-  const segments = p.segments.length > 1 ? section('segment', en ? 'Shop groups' : 'กลุ่มร้าน', en ? 'brands / listings' : 'แบรนด์ / รายการ', segmentBars(p.segments)) : '';
+  const segments = p.segments.length > 1 ? section('segment', en ? 'Types of bank' : 'ประเภทธนาคาร', en ? 'banks / branches' : 'แบรนด์ / สาขา', segmentBars(p.segments)) : '';
   const places = venues.length ? section('venue', en ? `Venues in this ${word}` : `สถานที่ใน${word}นี้`, `${c(venues.length)} ${en ? many(venues.length, 'place') : 'แห่ง'}`,
     `<ul class="venue-list">${venues.slice(0, VENUES_SHOWN).map(v => `<li><button type="button" class="venue-row${getVenueLogo({mallId: v.mallId}) ? ' has-logo' : ''}" data-action="select-venue" data-id="${esc(v.mallId)}" data-value="${esc(v.venue)}" aria-label="${esc(v.name)} ${c(v.pos)} ${units(v.pos)}">${venueLogoMarkup({mallId: v.mallId}, {size: 'sm'})}<span class="venue-name">${esc(v.name)}<small>${esc(v.type || 'สถานที่')}</small></span><span class="venue-count data-number">${c(v.pos)}<small>${units(v.pos)}</small></span></button></li>`).join('')}</ul>
       ${venues.length > VENUES_SHOWN ? `<p class="hint">${en ? `+ ${c(venues.length - VENUES_SHOWN)} more in the table` : `+ อีก ${c(venues.length - VENUES_SHOWN)} แห่งในตาราง`}</p>` : ''}`) : '';
   const near = hoods.length ? section('area', en ? `Neighbourhoods in this ${word}` : `ย่านใน${word}นี้`, `${c(hoods.length)} ${en ? many(hoods.length, 'neighbourhood') : 'ย่าน'}`,
     `<p class="subtle">${hoods.slice(0, 8).map(h => `<button type="button" class="link-button" data-action="select-area" data-id="${esc(h.id)}">${esc(h.name)}</button> <span class="data-number">${c(h.n)}</span>`).join(' · ')}${hoods.length > 8 ? ` · ${en ? `${c(hoods.length - 8)} more` : `อีก ${c(hoods.length - 8)} ย่าน`}` : ''}</p>`) : '';
-  const rows = p.shown.length ? section('store', en ? `Listings in this ${word}` : `รายการใน${word}นี้`, c(p.shown.length),
-    `<ul class="outlet-list">${p.shown.slice(0, ROWS_SHOWN).map(row => outletRow({row})).join('')}</ul><div class="detail-actions"><button type="button" class="btn" data-action="open-table">${p.shown.length > ROWS_SHOWN ? (en ? `See all ${c(p.shown.length)} in the table` : `ดูทั้ง ${c(p.shown.length)} รายการในตาราง`) : en ? 'See them in the table' : 'ดูในตาราง'}</button></div>`) : '';
+  const rows = p.shown.length ? section('store', en ? `Listings in this ${word}` : `สาขาใน${word}นี้`, c(p.shown.length),
+    `<ul class="outlet-list">${p.shown.slice(0, ROWS_SHOWN).map(row => outletRow({row})).join('')}</ul><div class="detail-actions"><button type="button" class="btn" data-action="open-table">${p.shown.length > ROWS_SHOWN ? (en ? `See all ${c(p.shown.length)} in the table` : `ดูทั้ง ${c(p.shown.length)} สาขาในตาราง`) : en ? 'See them in the table' : 'ดูในตาราง'}</button></div>`) : '';
   const context = trend.html ? `<section class="panel-section" id="ctx-trend" aria-labelledby="ctx-trend-title"><div class="section-heading">${heading('area', en ? 'Area context' : 'บริบทของพื้นที่', 'ctx-trend-title')}<span class="hint">${en ? 'not customers' : 'ไม่ใช่จำนวนลูกค้า'}</span></div>${trend.html}</section>` : '';
   const boundary = boundaryText(area, {district: p.above, provinceName: province, lang});
   return `<section class="detail-head"><button type="button" class="btn quiet back" data-action="back">${en ? 'Back' : 'กลับ'}</button>
@@ -148,7 +148,7 @@ export function renderArea({profile: p, lang = 'th', brand = '', people = null, 
 export function provinceWords(p, lang = 'th') {
   const en = isEn(lang), k = count(p.areas.length, lang);
   return {number: shareText(p.pos, p.total, lang), text: en ? `of the ${DATASET.nounEn} found are in these ${k} provinces` : `ของ${DATASET.nounTh}ที่พบอยู่ใน ${k} จังหวัดนี้`,
-    under: en ? `${count(p.pos, lang)} of ${count(p.total, lang)} listings` : `${count(p.pos, lang)} จาก ${count(p.total, lang)} รายการ`, areas: p.areas.map(a => ({code: a.id, short: en ? a.nameEn : a.name, n: a.pos}))};
+    under: en ? `${count(p.pos, lang)} of ${count(p.total, lang)} branches` : `${count(p.pos, lang)} จาก ${count(p.total, lang)} สาขา`, areas: p.areas.map(a => ({code: a.id, short: en ? a.nameEn : a.name, n: a.pos}))};
 }
 /** `insight`: the three neighbourhoods with most brands (summarizeAreaInsight), said under it: why they are not the finding. */
 export function provinceFindingHtml(p, insight, {lang = 'th', actions = ''} = {}) {

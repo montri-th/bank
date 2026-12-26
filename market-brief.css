@@ -1,0 +1,76 @@
+/* CityMETER · Bank — the market as cards (js/market-brief.js). Inks and surfaces are the theme's; the scale is the LDS
+   `count` table the module writes, the same HEX on both themes. No text under 12 px; every control is 44 px high. */
+.mk-peek[data-mb] { margin-block-start: 0; padding: 0; border: 0; }
+.detail-head > .mk-peek[data-mb] { margin-block: 10px 4px; }
+.mk-peek.is-tall[data-mb] { min-block-size: 0; }
+.mb { display: grid; gap: 8px; }
+.mb-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.mb-card { box-sizing: border-box; min-inline-size: 0; border: 1px solid var(--border-default); border-radius: var(--radius-sm, 10px); background: var(--surface-alt); }
+.mb-card:last-child:nth-child(odd), .mb-card[open] { grid-column: 1 / -1; }
+.mb-card > summary { display: grid; align-content: start; gap: 2px; box-sizing: border-box; min-block-size: 100%; padding: 10px 12px; border-radius: inherit; list-style: none; cursor: pointer; }
+.mb-card > summary::-webkit-details-marker { display: none; }
+.mb-card[open] > summary { min-block-size: 0; border-end-start-radius: 0; border-end-end-radius: 0; }
+.mb-card > summary:hover { background: var(--surface-soft); }
+.mb-kind { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--text-secondary); }
+.mb-kind .mk-ico { margin-inline-start: auto; }
+.is-fact .mk-cue, .is-check .mk-cue { rotate: none; border-radius: 50%; background: transparent; border-width: 2px; }
+.mb .mb-num { font-size: 24px; line-height: 1.2; }
+.mb-what { font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
+.mb-chart { display: block; margin-block-start: 8px; }
+.mb-cap { font-size: 13px; line-height: 1.4; color: var(--text-secondary); }
+.mb-ends { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; line-height: 1.4; color: var(--text-metadata); }
+.mb-ends > span:last-child:not(:first-child) { text-align: end; }
+.mb-ends b { font-size: 13px; }
+.mb-line + .mb-ends > span { display: grid; }
+
+.mb-ruler { position: relative; display: block; padding-block-start: 11px; }
+.mb-scale { display: flex; block-size: 10px; box-sizing: border-box; border: 1px solid var(--border-emphasis); border-radius: 5px; overflow: hidden; }
+.mb-scale i { flex: 1 1 0; }
+.mb-pin { position: absolute; inset-block-start: 0; inline-size: 12px; block-size: 24px; translate: -50% 0; }
+.mb-pin::before { content: ""; position: absolute; inset: 0 0 auto; block-size: 9px; background: var(--text-primary); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.mb-pin::after { content: ""; position: absolute; inset-block: 9px 1px; inset-inline-start: 4px; inline-size: 4px; box-sizing: border-box; border: 1px solid var(--surface-card); border-radius: 2px; background: var(--text-primary); }
+
+.mb-line { position: relative; display: block; block-size: 40px; margin-inline: 5px; }
+.mb-line svg { display: block; inline-size: 100%; block-size: 40px; overflow: visible; }
+.mb-line polyline { fill: none; stroke: var(--text-primary); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.mb-line .is-next { stroke-dasharray: 4 4; }
+.mb-dot { position: absolute; box-sizing: border-box; inline-size: 10px; block-size: 10px; translate: -50% -50%; border: 2px solid var(--surface-card); border-radius: 50%; background: var(--text-primary); }
+.mb-line .mb-dot.is-next { border-color: var(--text-primary); background: var(--surface-card); }
+
+.mb-share { display: block; block-size: 12px; box-sizing: border-box; border: 1px solid var(--border-emphasis); border-radius: 6px; overflow: hidden; }
+.mb-share i { display: block; block-size: 100%; background: var(--text-primary); }
+.mb-range { position: relative; display: block; block-size: 16px; margin-inline: 8px; }
+.mb-range::before { content: ""; position: absolute; inset: 7px -8px auto; block-size: 2px; background: var(--border-default); }
+.mb-band { position: absolute; inset-block: 3px; box-sizing: border-box; border: 1px solid var(--border-emphasis); border-radius: 5px; background: var(--surface-soft); }
+.mb-range .mb-dot { inset-block-start: 8px; inline-size: 14px; block-size: 14px; }
+.mb-cols { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; align-items: end; block-size: 48px; }
+.mb-cols.is-tiers { block-size: 32px; }
+.mb-cols > span { display: grid; justify-items: stretch; text-align: center; }
+.mb-cols i { box-sizing: border-box; border: 1px solid var(--text-metadata); border-radius: 3px 3px 0 0; }
+.mb-cols:not(.is-tiers) .is-on i { background: var(--text-primary); }
+.mb-cols small { font-size: 12px; line-height: 1.4; color: var(--text-secondary); }
+.mb-cols.is-tiers small { display: none; }
+.mb-icons { display: flex; flex-wrap: wrap; gap: 6px; }
+.mb-icons .mk-ico { color: var(--text-primary); }
+
+.mb-more { display: grid; gap: 8px; padding: 10px 12px 12px; border-block-start: 1px solid var(--border-hairline); font-size: 14px; line-height: 1.55; }
+.mb-more p:empty { display: none; }
+.mk .mb-more button, .mk button.mb-all { justify-self: start; min-block-size: 44px; padding: 0; border: 0; background: none; font-size: 14px; font-weight: 600; text-align: start; }
+.mk button.mb-all { padding-inline: 2px; }
+.mb.is-wait .mb-card { min-block-size: 176px; }
+
+/* the section */
+.mb-rank { display: grid; gap: 2px; }
+.mb-key { font-size: 13px; line-height: 1.5; color: var(--text-secondary); }
+.mk .mb-rows { gap: 4px; }
+.mk .mb-rows > li { display: block; }
+.mk .mb-rows a { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 0 8px; padding: 6px 8px; border-radius: var(--radius-sm, 10px); font-weight: 400; text-decoration: none; }
+.mk .mb-rows a:hover { background: var(--surface-alt); }
+.mb-rows .mb-name { font-size: 14px; line-height: 1.4; }
+.mb-rows .mb-name small { font-size: 12px; color: var(--text-metadata); }
+.mb-rows b { font-size: 16px; }
+.mb-rows .mb-ruler { grid-column: 2 / -1; }
+.mb-fold > summary::before { content: ""; inline-size: 6px; block-size: 6px; margin-inline: 2px 8px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: -45deg; }
+.mb-fold[open] > summary::before { rotate: 45deg; }
+.mb-fold > summary { display: flex; align-items: center; min-block-size: 44px; font-size: 13px; color: var(--text-secondary); cursor: pointer; }
+.mb-fold > :not(summary) { margin-block-end: 6px; }

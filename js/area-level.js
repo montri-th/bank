@@ -46,10 +46,10 @@ export const listingsIn = (rows, places, code) => (code ? rows.filter(r => isIn(
 /**
  * The areas of one level under the filters: the districts of a province, or the subdistricts of the open district.
  * {level: 'D' | 'S', areas, rows, total, counts: Map(code → listings), n(code), colorOf(code), classes, zeroCount,
- *  unplaced: {noPoint, outside, conflict}, lost, above (the open district, null for a province), province, unit}
+ *  unplaced: {noPoint, outside, conflict}, lost, above (the open district, null for a province), province, unit, one (the filters leave one brand)}
  * `total` and the lists are listings that enter totals; `lost`: how many of them stand in no area of this level.
  */
-export function buildLevel(rows, {store, places, province, district = '', unit = 'รายการ'} = {}) {
+export function buildLevel(rows, {store, places, province, district = '', unit = 'สาขา', one = false} = {}) {
   const above = district ? store.find(district) : null, areas = above ? above.units : store.districtsOf(province);
   if (!areas.length) return null;
   const members = listingsIn(rows, places, district).filter(isAdditive), counts = new Map(areas.map(a => [a.code, 0])), unplaced = {noPoint: 0, outside: 0, conflict: 0};
@@ -60,7 +60,7 @@ export function buildLevel(rows, {store, places, province, district = '', unit =
   }
   const classes = buildCountClasses([...counts.values()], {unit}), n = code => counts.get(code) || 0;
   return {level: above ? 'S' : 'D', areas, rows: members, total: members.length, counts, n, colorOf: code => classify(n(code), classes).fill, classes, zeroCount: [...counts.values()].filter(v => !v).length,
-    unplaced, lost: unplaced.noPoint + unplaced.outside + unplaced.conflict, above, province, unit};
+    unplaced, lost: unplaced.noPoint + unplaced.outside + unplaced.conflict, above, province, unit, one};
 }
 
 /**
@@ -110,7 +110,7 @@ export function buildAreaProfile({area, rows, places, level, overProvince}) {
   const order = [...base.areas].sort((a, b) => base.n(b.code) - base.n(a.code)), n = members.length, mix = brandMix(members);
   const segments = Object.entries(SEGMENTS).map(([id, name], i) => { const rs = members.filter(r => r.segment === id); return {id, name, index: i + 1, brands: new Set(rs.map(r => r.brand)).size, pos: rs.length}; }).filter(s => s.pos).sort((a, b) => b.brands - a.brands || b.pos - a.pos);
   return {
-    area, above: sub ? level.above : null, province: area.province, shown, members, n, total: base.total, share: base.total ? (n / base.total) * 100 : 0, unit: base.unit,
+    area, above: sub ? level.above : null, province: area.province, shown, members, n, total: base.total, share: base.total ? (n / base.total) * 100 : 0, unit: base.unit, one: base.one,
     rank: n ? order.findIndex(a => base.n(a.code) === n) + 1 : 0, tied: n ? order.filter(a => base.n(a.code) === n).length > 1 : false, of: base.areas.length, lost: base.lost,
     records: shown.length, listed: shown.filter(r => r.cohort === 'listed').length, apart: shown.length - members.length,
     brands: mix, topBrands: leadingGroups(mix.map(b => ({id: b.brand, name: b.brand, pos: b.n})), n), segments, finding: sub ? null : levelFinding(level), level: sub ? null : level,
