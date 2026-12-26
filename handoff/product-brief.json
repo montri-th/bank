@@ -2,7 +2,7 @@
   "schemaVersion": "1.3.0",
   "documentType": "product-brief",
   "productId": "citymeter-bank",
-  "productVersion": "0.4.0",
+  "productVersion": "0.4.1",
   "updatedOn": "2026-12-26",
   "language": "th-TH",
   "languages": [
@@ -13,9 +13,9 @@
   "repository": "https://github.com/montri-th/bank",
   "liveUrl": "https://montri-th.github.io/bank/",
   "citymeterPagesUrl": "https://citymeter.pages.dev/bank/",
-  "releaseTag": "20261226-r1",
+  "releaseTag": "20261226-r2",
   "delivery": {
-    "cacheTag": "?v=20261226-r1"
+    "cacheTag": "?v=20261226-r2"
   },
   "shell": {
     "name": "citymeter-shell",
@@ -68,9 +68,9 @@
     "listings": {
       "withProvince": 7271,
       "withDistrict": 7185,
-      "withSubdistrict": 6604,
+      "withSubdistrict": 6610,
       "withoutAUsablePoint": 608,
-      "pointInAnotherDistrict": 56,
+      "pointInAnotherDistrict": 51,
       "pointOutsideTheOutlines": 3
     }
   },
@@ -78,15 +78,15 @@
     "rule": "a listing outside every linked mall shows the building its own point stands in (3 m at a wall), else the nearest within 25 m, said as not confirmed (at the owner's request, release 0.3.0)",
     "module": "js/shell/venue-campus.js installPlaceBuildings",
     "measured": {
-      "on": "2026-12-25",
+      "on": "2026-12-26",
       "with": "CityMETER building footprints (V4); the page asks OpenStreetMap first, so a pin may read differently there",
-      "listingsOnTheirOwnPoint": 5794,
+      "listingsOnTheirOwnPoint": 5740,
       "noFootprintsThereToMeasure": 337,
-      "inside": 3361,
-      "nearestUpTo5m": 326,
-      "nearest5to10m": 599,
-      "nearest10to25m": 611,
-      "noneWithin25m": 560
+      "inside": 3332,
+      "nearestUpTo5m": 325,
+      "nearest5to10m": 592,
+      "nearest10to25m": 603,
+      "noneWithin25m": 551
     }
   },
   "firstAha": {
@@ -139,11 +139,11 @@
   },
   "venueLinks": {
     "rule": "by venue id, only where the research register records the link as confirmed; never a candidate, never a name",
-    "listings": 869,
-    "passTheCountRule": 869,
-    "confirmedByTheReviewOfPublicTenantRosters": 612,
-    "onTheVenuesReferencePoint": 136,
-    "venues": 225
+    "listings": 923,
+    "passTheCountRule": 921,
+    "confirmedByTheReviewOfPublicTenantRosters": 666,
+    "onTheVenuesReferencePoint": 163,
+    "venues": 238
   },
   "changes": {
     "from": "0.2.1",
@@ -162,8 +162,8 @@
     "master": {
       "title": "CityMETER Bank Thailand — BOT Registry & Venue Research Master",
       "tab": "02_VENUES",
-      "exportSha256": "89a137b2164c339998e33199836605292df76f3a1b545935697a48b0f867a4f6",
-      "exportedOn": "2026-12-25",
+      "exportSha256": "97cc2320add94ff3f87ff787fbcd89abd6ab56d87ec89aa01058159f7a3d17a3",
+      "exportedOn": "2026-12-26",
       "rows": 7280
     },
     "countRule": {
@@ -171,15 +171,15 @@
       "en": "One count per customer-serving branch or office of a bank, from the Bank of Thailand's branch list and the banks' own locators, with a province; mobile service stops, service points, representative offices and closed or temporarily closed branches are not counted."
     },
     "files": {
-      "data/shops.json": "fd715b60c4d712a1805d521d1ed51b5093137af4953151a45769023b51b7bb44",
-      "data/neighborhoods.geojson": "be854b471c0e5f22ad5cd0c5d32e8c165b15be8e6ddbca08fef6b42ef378b314",
-      "data/provinces.geojson": "136ca280e53e42bd6b2bf97ef927f52952c6b7e1fe2c97560d46d94c942562b4",
-      "data/venue-buildings.geojson": "6c83e1dbc5bb9b88a57f7f5f5c6313baad6007789a56b1388bf3b5751e5181c1",
-      "data/brand-logos.json": "e8018782378fdfdf0479a5461e77b7550648e81f58f1706506f1634b6272804c",
-      "data/venue-logos.json": "02f882133d1fc95ceaa8647c29827362a1098aab288e1a6116b19215e0d78daa",
+      "data/shops.json": "b3728623f01f8e727acf8b2a978b0b48866a08a8af79674ed2611619be20b88a",
+      "data/neighborhoods.geojson": "c23594a203fe210a89855261b423045022ed2042d66d3cdadac0094634579b30",
+      "data/provinces.geojson": "366d599b4b6233b787fcd19c6dbbfedeaec112da044eb88d85feba93cc4d1ceb",
+      "data/venue-buildings.geojson": "0a335a0bf26c05a1cf7dadb7dd78cea65f534d142c5824079072afc1b121ff33",
+      "data/brand-logos.json": "e423ec75f90f7a07aba8502b85a39181dee014654f959fe651e9d8d54479ebdb",
+      "data/venue-logos.json": "561c8f6e2e89ee252d19ae8d487f84d82e4d929232d4ef0d84fbf3f3251ff10f",
       "assets/brand-logos.svg": "cccaa8eb138b5e24da947ff9ecabd8ab37bbc01d63e2292a029f62752eafbf1e",
       "assets/venue-logos.svg": "83079fc157c2e7c2f2a39c7e99d85c1f5104a877df3ae72b32225853cd396ba0",
-      "assets/brand-logos-manifest.json": "cc4e4854715a1eb0e478883a4ba45a41d6289a3380a0a36baf20d6db4454cb85"
+      "assets/brand-logos-manifest.json": "c3310057d2cbca63cd89f230a976aa9796fab563e6e44ca24e623a7e490da8b7"
     },
     "counts": {
       "records": 7280,
@@ -189,16 +189,16 @@
       "outOfTotals": 0,
       "placed": 6663,
       "placedBy": {
-        "own": 6520,
-        "venue": 136,
+        "own": 6493,
+        "venue": 163,
         "host": 7
       },
       "brands": 100,
       "listedBrands": 40,
       "provinces": 77,
-      "venues": 225,
-      "neighbourhoods": 420,
-      "inNeighbourhoods": 1714,
+      "venues": 238,
+      "neighbourhoods": 421,
+      "inNeighbourhoods": 1713,
       "segments": {
         "ghb": 186,
         "baac": 970,
@@ -218,7 +218,7 @@
       "2026-10-22",
       "2026-10-22"
     ],
-    "exportedOn": "2026-12-25"
+    "exportedOn": "2026-12-26"
   },
   "areaContext": {
     "measure": "population",
@@ -240,7 +240,7 @@
     },
     "venues": {
       "withMark": 73,
-      "of": 225
+      "of": 238
     },
     "rights": "marks belong to their owners; collecting a file is not a trademark licence"
   },
