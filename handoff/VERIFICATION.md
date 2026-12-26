@@ -1,4 +1,6 @@
-# Verification record — release 0.4.0 (2026-12-26)
+# Verification record — release 0.4.1 (2026-12-26)
+
+**Release 0.4.1 (2026-12-26, cache tag `20261226-r2`):** citymeter-shell 0.10.0: 54 more listings are tied to the centre their own branch name names: 923 of 7,280 listings stand in a centre; 27 of them, whose source gives a point more than 1 km from that centre, now stand at the centre's own point; the research register was read again on 26 December 2026; no listing was added or removed. The whole test suite passes on this release. The data files were built again from the register read on 26 December 2026; everything below was recorded for the releases before unless it says otherwise.
 
 **Release 0.4.0 (2026-12-26, cache tag `20261226-r1`):** the market as cards with a chart each, the long text folded, and the reader's words in place of the register's. No data file changes.
 
@@ -16,7 +18,7 @@
 
 - `npm test`: 214 pass, 0 fail (run 2026-12-25 on the generated repository).
 - `check-new-demo.mjs` of the demo hub: every check passes (files, shell, discovery, languages, versions, identity, trend, trend-files, hygiene, campus, budget). It was run from a copy of the hub whose starter names citymeter-shell 0.8.0, beside a demo that carries that shell: the hub's own starter names 0.7.8 until the shell is released to the family, and its `shell` check stops on this release until then.
-- Data: the page's default view holds every listing of the export (7,280); 6,977 of them pass the sheet's count rule. The sheet was read on 2026-12-25; the export's SHA-256 is `89a137b2164c339998e33199836605292df76f3a1b545935697a48b0f867a4f6`.
+- Data: the page's default view holds every listing of the export (7,280); 6,977 of them pass the sheet's count rule. The sheet was read on 2026-12-26; the export's SHA-256 is `97cc2320add94ff3f87ff787fbcd89abd6ab56d87ec89aa01058159f7a3d17a3`.
 - Brand marks: 100 of 100 brands; every file used has the SHA-256 the research register records for that brand id, and the bytes in the sprite have the SHA-256 the manifest records.
 - Contact data: no published file carries a telephone number, an e-mail address or a LINE account, read percent-decoded too; 0 source links are withheld for that reason.
 

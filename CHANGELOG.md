@@ -2,6 +2,13 @@
 
 Newest first. Figures are listings in the research register on the day it was read, not a count of every shop in Thailand.
 
+## 0.4.1 — 2026-12-26
+
+- 54 more listings are tied to the centre their own branch name names: 923 of 7,280 listings stand in a centre.
+- 27 of them, whose source gives a point more than 1 km from that centre, now stand at the centre's own point.
+- The research register was read again on 26 December 2026.
+- No listing was added or removed.
+- The shared shell is citymeter-shell 0.10.0. The data were built again on 26 December 2026.
 ## 0.4.0 — 2026-12-26
 
 - The market is said in pictures first, at the owner's request: one card a finding (`js/market-brief.js`, `market-brief.css`) — its number, a few words and one small chart: a pin on the 41-sample scale of its peers, a line of the measured years with a broken one for the projection, the range of similar areas, columns by price or by day, a share. A card opens on its sentence, the comparison in numbers and the way to that part of the section. The rivals have a card of their own when no finding is about them. The analysis is unchanged: it is the shell's (`js/shell/market.js`).
