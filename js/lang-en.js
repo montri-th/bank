@@ -330,6 +330,7 @@ export default {
     [/^สาขาธนาคาร (.+)$/, (m, t) => { const p = t.part(m[1]); return p == null ? null : `Bank branches ${p}`; }],
     [/^ของแบรนด์อยู่ใน ([\d,]+) ย่านนี้$/, 'of brands are in these $1 neighbourhoods'],
     [new RegExp(`^${n}% ของแบรนด์อยู่ใน ${n} ย่าน$`), '$1% of brands are in $2 neighbourhoods'],
+    [/^ธ\.ก\.ส\. ([\d,]+ branch(?:es)?, .+)$/, 'BAAC $1'],
     [/^กำลังสำรวจ ([\d,]+) ย่าน$/, 'Exploring $1 neighbourhoods'],
     [/^โฟกัส ([\d,]+) ย่านนี้$/, 'Focus these $1 neighbourhoods'],
     [/^โฟกัส$/, 'Focus'],
