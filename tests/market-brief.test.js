@@ -1,9 +1,9 @@
-// The market as cards (js/market-brief.js, at the owner's request, 2026-12-26): a number, a few words and a small chart
+// The market as cards (js/shell/brief.js, at the owner's request, 2026-12-26): a number, a few words and a small chart
 // first, the sentence one press away; and no word of the register on a page people read.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, readdirSync} from 'node:fs';
-import {figure, among, ruler, cardsOf, briefHTML} from '../js/market-brief.js';
+import {figure, among, ruler, cardsOf, briefHTML} from '../js/shell/brief.js';
 import {LUT} from '../js/shell/market.js';
 import {describeStatus} from '../js/profile-model.js';
 import {statusPill} from '../js/panel.js';

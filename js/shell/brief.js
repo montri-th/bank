@@ -1,18 +1,19 @@
 /**
- * CityMETER · Bank — what the market says about the place on screen, as pictures first (at the owner's request, 2026-12-26).
+ * citymeter-shell · what the market says about the place on screen, as pictures first (0.11.0; tried on Bank and Non-bank).
  *
- * The analysis is the shared shell's and stays there (js/shell/market.js: `model`, its `verdict`). This file only says it:
- * one card a finding — a number, a few words, one small chart — and the sentence, the comparison and the sources one press
- * away. It reads what the shell writes and puts the cards in the shell's own strip, so loading, focus and the way down to
- * the section are the shell's. Tried here first: what the owner keeps moves into the shell for every demo.
+ * The analysis is js/shell/market.js: `model` and its `verdict`. This file only says it: one card a finding — a number, a
+ * few words, one small chart — and the sentence, the comparison and the sources one press away. It writes into the strip
+ * and the section the market module puts on the page, so loading, focus and the way down to the section stay there.
  *
- * Colour: a place among its peers stands on the LDS `count` table, all 41 samples (LUT of the shell); a line, a share and a
- * band wear the page's inks. Every mark has its number or its words beside it.
+ * Colour: a place among its peers stands on the LDS `count` table, all 41 samples (LUT of market.js); a line, a share and
+ * a band wear the page's inks. Every mark has its number or its words beside it.
+ *
+ * Part of the shared CityMETER demo shell: edit it in every repository at once (js/shell/manifest.json).
  */
-import {LANG} from './shell/i18n.js';
-import {DEMOS, demoUrl} from './shell/datasets.js';
-import {compactText, numberText} from './shell/trend.js';
-import {LUT, sampleOf, aheadChart, aheadOf, atEveryPlace, fieldValue, iconCode, pastOf, peerNoun, round3} from './shell/market.js';
+import {LANG} from './i18n.js';
+import {DEMOS, demoUrl} from './datasets.js';
+import {compactText, numberText, unitFor} from './trend.js';
+import {LUT, sampleOf, aheadChart, aheadOf, atEveryPlace, fieldValue, iconCode, pastOf, peerNoun, round3} from './market.js';
 
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const finite = Number.isFinite, clamp = v => Math.max(0, Math.min(100, v));
@@ -21,8 +22,9 @@ const DAYS = [['จ', 'M'], ['อ', 'T'], ['พ', 'W'], ['พฤ', 'T'], ['ศ',
 
 /** “อย่างน้อย 14 สาขาอื่น” → {num: '14+', unit: 'สาขาอื่น'}; “ยังไม่พบสาขาอื่นที่มีพิกัด” → {num: '0', unit: 'สาขาอื่น'}. */
 export function figure(lead) {
-  const m = /^(อย่างน้อย |At least )?([−+<≤]?\d[\d,.]*%?)\s*(.*)$/.exec(String(lead || ''));
-  return m ? {num: `${m[2]}${m[1] ? '+' : ''}`, unit: m[3]} : {num: '0', unit: String(lead || '').replace(/^(ยังไม่พบ|No )/, '').replace(/ที่มีพิกัด$| with a point$/, '')};
+  const m = /^(อย่างน้อย |At least )?([−+<≤]?(?:≈ )?\d[\d,.]*%?)\s*(.*)$/.exec(String(lead || ''));
+  const few = /^(?:ไม่ถึง|Under) (\d+)\s*(.*)$/.exec(String(lead || ''));
+  return few ? {num: `<${few[1]}`, unit: few[2]} : m ? {num: `${m[2]}${m[1] ? '+' : ''}`, unit: m[3]} : {num: '0', unit: String(lead || '').replace(/^(ยังไม่พบ|No )/, '').replace(/ที่มีพิกัด$| with a point$/, '')};
 }
 
 /** Where a place stands among its peers, the way people say it: under the middle it is “fewer than”, never “more than just”. */
@@ -83,6 +85,7 @@ export function cardsOf(m, lang = LANG) {
     if (head === 'ahead') { const past = pastOf(m.rec, key), a = aheadOf(m.rec, key); return {what: x.pre || L('คนอยู่ที่นี่', 'residents'), icon: 'people', chart: past.length ? line(past, a, lang) : '', cap: '', more: aheadChart(m.rec, key, lang)}; }
     if (head === 'day' && P) { const r = P.around.find(y => y.id === key); return {what: `${f.unit}${near}`, icon: key, ...rank(r?.p), more: `<p>${esc(spread(key, r?.w > 0, f.unit))}</p>`}; }
     if (head === 'day') { const g = m.tiles.flatMap(t => t.here).find(y => y.id === key); return {what: f.unit, icon: {st: 'school', un: 'university', fw: 'factory', rm: 'hotel'}[key] || 'people', ...rank(g?.p)}; }
+    if (head === 'homes' && P?.homes) { const h = P.homes, each = /ต่อ| for each /.test(x.line); return {what: each ? L(`คนอาศัยอยู่ใน ${here} ต่อ${m.cfg.th} 1 ${own}`, `people live within ${here} for each ${unitFor(1, m.cfg.unitEn || 'places', 'en')}`) : L(`คนอาศัยอยู่ใน ${here}`, `people live within ${here}`), icon: 'home', ...rank(each ? h.perP : h.p), more: `<p>${L('ค่าประมาณจากทะเบียนราษฎรและอาคาร ไม่ใช่คนที่เดินผ่าน', 'Estimated from the civil register and buildings; not the people passing by')}</p>`}; }
     if (head === 'count' && P) return {what: `${f.unit}${near}`, icon: m.id, ...rank(P.rivals.p), more: `<p>${esc(spread(m.id, false, own))}</p>`};
     if (head === 'count') return {what: f.unit, icon: m.id, chart: range(m.rivals, L, num), cap: m.rivals.side === 'over' ? L('มากกว่าพื้นที่ที่คล้ายกัน', 'more than similar areas') : L('น้อยกว่าพื้นที่ที่คล้ายกัน', 'fewer than similar areas')};
     if (head === 'price') { const p = m.prices.shown.find(y => y.key === key); const kind = !x.pre ? f.unit : lang === 'en' || x.pre.startsWith(f.unit) ? x.pre : `${f.unit}${x.pre}`; return {what: `${kind} ${p?.hero || ''}`.trim(), icon: p?.d || 'fee', chart: p?.tiers ? columns(p.tiers.map((t, i) => ({n: t.n, word: '', title: `${t.word} ${num(t.n)}`, on: t.upper, color: sampleOf('price', (i * 100) / Math.max(1, p.tiers.length - 1))})), ' is-tiers') + `<span class="mb-ends" aria-hidden="true"><span>${L('ถูก', 'low')}</span><span>${L('แพง', 'high')}</span></span>` : ruler(p?.p) + ends(L), cap: among(p?.p, peers, lang)}; }
@@ -145,9 +148,9 @@ function plain(root) {
 }
 
 /**
- * One per page, beside the shell's reader: call `after(panel, view)` right after `market.mount(panel, view)`. The shell
+ * One per page, made by `createMarket` (js/shell/market.js), which calls `after(panel, view)` when it has mounted a view. It
  * writes its strip and its section again when a file comes or a control is pressed; each time the cards are put back before
- * the browser paints.
+ * the browser paints. A page that answers for itself (`view.answer === false`) keeps its own answer and gets no cards.
  */
 export function createBrief(market, {lang = LANG} = {}) {
   const open = new Set(), seen = new WeakSet(), lean = () => Boolean(navigator.connection?.saveData || document.documentElement.dataset.lean);
@@ -167,7 +170,7 @@ export function createBrief(market, {lang = LANG} = {}) {
   }
   const watch = typeof MutationObserver === 'function' ? new MutationObserver(paint) : null;
   return {after(panel, next) {
-    view = next; turn++;
+    view = next?.answer === false ? null : next; turn++;
     host = panel?.querySelector('.mk-host') || null; strip = panel?.querySelector('.mk-peek') || null;
     for (const e of [host, strip]) if (e && !seen.has(e)) { seen.add(e); watch?.observe(e, {childList: true}); }
     if (strip && !strip.dataset.mb) {
@@ -175,6 +178,6 @@ export function createBrief(market, {lang = LANG} = {}) {
       strip.addEventListener('toggle', e => { const id = e.target.dataset?.id; if (id) { if (e.target.open) open.add(id); else open.delete(id); } }, true);
       document.fonts?.load?.('300 20px "CityMETER Market Icons"', '\uE80C').then(l => l.length && strip.classList.add('has-icons')).catch(() => {});
     }
-    if (next) paint();
+    if (view) paint();
   }};
 }
