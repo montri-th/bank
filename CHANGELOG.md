@@ -2,6 +2,10 @@
 
 Newest first. Figures are listings in the research register on the day it was read, not a count of every shop in Thailand.
 
+## 0.4.7 — 2027-01-01
+
+- citymeter-shell 0.15.0. A map that cannot start says why in plain words, a part of the page whose files a site does not hold leaves itself out, the market section says where a register does not reach, and a new block in it lists what opens, grows or closes near the place, each row with its year and the page it was read from. No data file changes.
+
 ## 0.4.6 — 2027-01-01
 
 - Where the page is published its register arrives in parts: the whole country at once, with every point to about a kilometre, and the exact point and the sources of a place when a reader looks at its province.
